@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from datetime import datetime, timedelta, timezone
-from urllib.parse import quote
 
 from . import config
 from .db import connect
@@ -65,10 +65,11 @@ def check_alerts(conn, dry_run: bool = False) -> int:
 
         label = row["label"] or alert["segment_key"]
         word = "ниже" if alert["direction"] == "below" else "выше"
+        slug = hashlib.sha1(alert["segment_key"].encode("utf-8")).hexdigest()[:12]
         text = (
             f"🔔 FPLC: {label}\n"
             f"Медиана {median:.2f} ₽ — {word} порога {alert['threshold']:.2f} ₽.\n"
-            f"{config.PUBLIC_URL}/c/{alert['category_id']}/s/{quote(alert['segment_key'])}"
+            f"{config.SITE_URL}/c/{alert['category_id']}/s/{slug}.html"
         )
 
         if dry_run:
