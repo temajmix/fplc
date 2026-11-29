@@ -24,8 +24,12 @@ def fetch_html(url: str, session: requests.Session | None = None,
     for attempt in range(1, retries + 1):
         try:
             response = session.get(url, timeout=REQUEST_TIMEOUT)
+            if response.status_code == 404:
+                raise FileNotFoundError(url)
             response.raise_for_status()
             return response.text
+        except FileNotFoundError:
+            raise
         except Exception as error:  # noqa: BLE001 - retry on any transport error
             last_error = error
             log.warning("fetch %s failed (%s/%s): %s", url, attempt, retries, error)
