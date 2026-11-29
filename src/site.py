@@ -136,6 +136,8 @@ CSS += """
 }
 """
 
+CSS = (config.ROOT / "src/templates/site.css").read_text(encoding="utf-8")
+
 IMPORT_MAP = '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>'
 
 APP_JS = r"""
@@ -157,17 +159,18 @@ function verdict(price, p25, median, p75) {
 function renderVerdict(box, price, seg) {
   const v = verdict(price, seg.p25, seg.median, seg.p75);
   if (!v) { box.innerHTML = '<div class="empty">Введи цену больше нуля.</div>'; return; }
+  const fmt = (value) => Math.round(value).toLocaleString("ru-RU");
   const diff = ((price - seg.median) / seg.median) * 100;
   const pos = Math.max(0, Math.min(100, ((price - seg.p25) / Math.max(seg.p75 - seg.p25, 1)) * 100));
   box.className = "result " + v.tone;
   box.innerHTML = `
     <h3>${v.title}</h3>
     <p>${v.text}</p>
-    <div class="big">${price.toLocaleString("ru-RU")} ₽</div>
-    <p class="muted">Медиана ${seg.median.toLocaleString("ru-RU")} ₽ · p25 ${seg.p25.toLocaleString("ru-RU")} ₽ · p75 ${seg.p75.toLocaleString("ru-RU")} ₽</p>
+    <div class="big">${fmt(price)} ₽</div>
+    <p class="muted">Медиана ${fmt(seg.median)} ₽ · p25 ${fmt(seg.p25)} ₽ · p75 ${fmt(seg.p75)} ₽</p>
     <p class="muted">Отклонение от медианы: ${diff >= 0 ? "+" : ""}${diff.toFixed(1)}%</p>
-    <div class="bar"><i style="width:${pos}%"></i></div>
-    <p class="muted">Лотов в сегменте: ${seg.lots}. <a href="${root}c/${seg.category_id}/s/${seg.slug}.html">Открыть сегмент →</a></p>`;
+    <div class="meter"><i style="width:${pos}%"></i></div>
+    <p class="muted">Лотов в сегменте: ${seg.lots}. <a href="${root}c/${seg.category_id}/s/${seg.slug}.html">Открыть сегмент</a></p>`;
 }
 
 function initChecker() {
@@ -249,12 +252,12 @@ function initCalc() {
     const margin = price > 0 ? net / price * 100 : 0;
     out.innerHTML = `
       <div class="kv">
-        <div><span>Комиссия</span><strong>${fee.toLocaleString("ru-RU")} ₽</strong></div>
-        <div><span>Налог</span><strong>${taxAmount.toLocaleString("ru-RU")} ₽</strong></div>
-        <div><span>Чистая прибыль</span><strong>${net.toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Комиссия</span><strong>${Math.round(fee).toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Налог</span><strong>${Math.round(taxAmount).toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Чистая прибыль</span><strong>${Math.round(net).toLocaleString("ru-RU")} ₽</strong></div>
         <div><span>Маржа</span><strong>${margin.toFixed(1)}%</strong></div>
       </div>
-      <div class="bar"><i style="width:${Math.max(0, Math.min(100, margin))}%; background:${margin < 0 ? "var(--down)" : "var(--up)"}"></i></div>`;
+      <div class="meter"><i style="width:${Math.max(0, Math.min(100, margin))}%; background:${margin < 0 ? "var(--down)" : "var(--up)"}"></i></div>`;
   };
   form.addEventListener("input", update);
   update();
@@ -271,55 +274,11 @@ function initGameFilter() {
   });
 }
 
-function initReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    items.forEach((el) => el.classList.add("in"));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
-}
-
-function initTilt() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) return;
-  document.querySelectorAll(".card").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-2px)`;
-    });
-    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-  });
-}
-
-function initProgress() {
-  const bar = document.getElementById("progress");
-  if (!bar) return;
-  const update = () => {
-    const height = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = height > 0 ? `${(window.scrollY / height) * 100}%` : "0%";
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  update();
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   initChecker();
   initSearch();
   initCalc();
   initGameFilter();
-  initReveal();
-  initTilt();
-  initProgress();
 });
 """
 
@@ -335,7 +294,7 @@ if (canvas && hero) {
   const data = window.FPLC_3D || [];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = window.matchMedia("(max-width: 760px)").matches;
-  const radius = isMobile ? 20 : 17;
+  let viewRadius = isMobile ? 22 : 16;
   let paused = reduced;
   let hovered = null;
   let renderer;
@@ -348,7 +307,7 @@ if (canvas && hero) {
   const target = { x: 0, y: 0 };
   const bars = [];
 
-  scene.fog = new THREE.FogExp2(0x0e1116, 0.03);
+  scene.fog = new THREE.FogExp2(0x101010, 0.04);
 
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -365,56 +324,58 @@ if (canvas && hero) {
     }
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    const aspect = width / height;
+    viewRadius = aspect < 0.8 ? 22 : aspect < 1.0 ? 19 : 16;
   }
 
   if (renderer && data.length) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     size();
 
-    scene.add(new THREE.AmbientLight(0x8aa4c8, 0.55));
-    const key = new THREE.DirectionalLight(0xffffff, 1.4);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const key = new THREE.DirectionalLight(0xffffff, 2.0);
     key.position.set(6, 12, 8);
     scene.add(key);
-    const rim = new THREE.PointLight(0x58a6ff, 18, 30, 2);
-    rim.position.set(-8, 5, 6);
+    const rim = new THREE.PointLight(0xD32F2F, 15, 28, 2);
+    rim.position.set(-7, 5, 6);
     scene.add(rim);
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(80, 80),
-      new THREE.MeshStandardMaterial({ color: 0x090d12, roughness: 1, metalness: 0 })
+      new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 1, metalness: 0 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.03;
     scene.add(floor);
 
-    const grid = new THREE.GridHelper(60, 60, 0x2b3b50, 0x16212e);
+    const grid = new THREE.GridHelper(60, 60, 0x3a3a3a, 0x1e1e1e);
     grid.material.transparent = true;
     grid.material.opacity = 0.55;
     scene.add(grid);
 
     const maxLots = Math.max(...data.map((item) => item.lots || 1), 1);
     data.forEach((item, index) => {
-      const height = 1.6 + Math.sqrt((item.lots || 1) / maxLots) * 5.4;
-      const geometry = new THREE.BoxGeometry(1.5, height, 1.5);
-      const color = new THREE.Color(item.color || "#58a6ff");
+      const height = 1.4 + Math.sqrt((item.lots || 1) / maxLots) * 4.8;
+      const geometry = new THREE.BoxGeometry(1.2, height, 1.2);
+      const color = new THREE.Color(item.color || "#E8E4DB");
       const material = new THREE.MeshStandardMaterial({
-        color, emissive: color, emissiveIntensity: 0.36, roughness: 0.32, metalness: 0.55,
+        color, emissive: color, emissiveIntensity: 0.08, roughness: 0.55, metalness: 0.12,
       });
       const mesh = new THREE.Mesh(geometry, material);
-      const x = (index - (data.length - 1) / 2) * 3.0;
+      const x = (index - (data.length - 1) / 2) * 2.4;
       mesh.position.set(x, height / 2, 0);
-      mesh.userData = { id: item.id, name: item.name, median: item.median, height, baseX: x, phase: index * 1.7 };
+      mesh.userData = { id: item.id, name: item.name, median: item.median, height, baseX: x, phase: index * 1.7, grow: 0 };
       const edges = new THREE.LineSegments(
         new THREE.EdgesGeometry(geometry),
-        new THREE.LineBasicMaterial({ color: color.clone().offsetHSL(0, 0, 0.28), transparent: true, opacity: 0.85 })
+        new THREE.LineBasicMaterial({ color: color.clone().offsetHSL(0, 0, 0.35), transparent: true, opacity: 0.45 })
       );
       mesh.add(edges);
       scene.add(mesh);
       bars.push(mesh);
 
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(1.15, 1.42, 56),
-        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, side: THREE.DoubleSide })
+        new THREE.RingGeometry(1.0, 1.22, 56),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.18, side: THREE.DoubleSide })
       );
       ring.rotation.x = -Math.PI / 2;
       ring.position.set(x, 0.015, 0);
@@ -423,7 +384,7 @@ if (canvas && hero) {
 
     const core = new THREE.Mesh(
       new THREE.IcosahedronGeometry(2.5, 1),
-      new THREE.MeshBasicMaterial({ color: 0x58a6ff, wireframe: true, transparent: true, opacity: 0.13 })
+      new THREE.MeshBasicMaterial({ color: 0xD32F2F, wireframe: true, transparent: true, opacity: 0.10 })
     );
     core.position.set(0, 6.4, -2.5);
     scene.add(core);
@@ -439,7 +400,7 @@ if (canvas && hero) {
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     const particles = new THREE.Points(
       particleGeometry,
-      new THREE.PointsMaterial({ color: 0x8ab4ff, size: 0.055, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false })
+      new THREE.PointsMaterial({ color: 0xE8E4DB, size: 0.045, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })
     );
     scene.add(particles);
 
@@ -475,29 +436,39 @@ if (canvas && hero) {
     });
 
     function renderStatic() {
-      camera.position.set(0, 7.8, radius);
-      camera.lookAt(0, 2.2, 0);
+      bars.forEach((bar) => {
+        bar.userData.grow = 1;
+        bar.scale.y = 1;
+        bar.position.y = bar.userData.height / 2;
+      });
+      camera.position.set(0, 7.2, viewRadius);
+      camera.lookAt(0, 2.4, 0);
       renderer.render(scene, camera);
     }
 
     function frame() {
       requestAnimationFrame(frame);
       if (paused || document.hidden) return;
-      const t = clock.getElapsedTime();
-      const angle = t * 0.075;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      const angle = Math.sin(t * 0.16) * 0.2;
       const scroll = Math.min(window.scrollY / 700, 1);
-      camera.position.x += (Math.sin(angle) * radius + target.x * 2.2 - camera.position.x) * 0.035;
-      camera.position.z += (Math.cos(angle) * radius - camera.position.z) * 0.035;
-      camera.position.y += (7.6 + target.y * 1.1 + scroll * 3.2 - camera.position.y) * 0.035;
-      camera.lookAt(0, 2.1 + scroll * 1.6, 0);
+      camera.position.x += (Math.sin(angle) * viewRadius + target.x * 1.9 - camera.position.x) * 0.04;
+      camera.position.z += (Math.cos(angle) * viewRadius - camera.position.z) * 0.04;
+      camera.position.y += (7.2 + target.y * 1.0 + scroll * 2.6 - camera.position.y) * 0.04;
+      camera.lookAt(0, 2.3 + scroll * 1.4, 0);
 
       bars.forEach((bar, index) => {
-        bar.position.y = bar.userData.height / 2 + Math.sin(t * 0.7 + bar.userData.phase) * 0.08;
-        bar.rotation.y = Math.sin(t * 0.2 + index) * 0.05;
+        const grow = Math.min(1, (bar.userData.grow || 0) + dt * 1.15);
+        bar.userData.grow = grow;
+        const eased = 1 - Math.pow(1 - grow, 3);
+        bar.scale.y = eased;
+        bar.position.y = bar.userData.height * eased / 2 + Math.sin(t * 0.7 + bar.userData.phase) * 0.04 * eased;
+        bar.rotation.y = Math.sin(t * 0.18 + index) * 0.04;
       });
-      particles.rotation.y = t * 0.015;
-      core.rotation.y = t * 0.16;
-      core.rotation.x = Math.sin(t * 0.22) * 0.18;
+      particles.rotation.y = t * 0.012;
+      core.rotation.y = t * 0.14;
+      core.rotation.x = Math.sin(t * 0.18) * 0.15;
       renderer.render(scene, camera);
     }
 
@@ -505,11 +476,11 @@ if (canvas && hero) {
     frame();
 
     if (toggle) {
-      toggle.textContent = paused ? "Включить 3D" : "Пауза 3D";
+      toggle.textContent = paused ? "Включить" : "Пауза";
       toggle.setAttribute("aria-pressed", String(paused));
       toggle.addEventListener("click", () => {
         paused = !paused;
-        toggle.textContent = paused ? "Включить 3D" : "Пауза 3D";
+        toggle.textContent = paused ? "Включить" : "Пауза";
         toggle.setAttribute("aria-pressed", String(paused));
         if (paused) renderStatic();
       });
@@ -569,23 +540,26 @@ def page(title: str, content: str, root: str, description: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
 {IMPORT_MAP}
-<script>document.documentElement.classList.add("js");</script>
 <style>{CSS}</style>
 </head>
 <body data-root="{root}">
-<div id="progress"></div>
 <header class="topbar">
   <div class="wrap bar">
-    <a class="brand" href="{root}index.html">FPLC <span>index</span></a>
+    <a class="brand" href="{root}index.html">FPLC<span class="brand-dot">.</span></a>
     <nav>{nav(root)}</nav>
   </div>
 </header>
 <main class="wrap">{content}</main>
-<footer class="wrap">
-  FPLC · публичные лоты FunPay · обновлено {datetime.now():%Y-%m-%d %H:%M} ·
-  <a href="{BOT_URL}">бот</a> · <a href="{root}about/">о проекте</a> ·
-  <a href="{root}api/">API</a>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>FPLC — альманах цен FunPay</div>
+    <div>Публичные лоты · обновлено {datetime.now():%d.%m.%Y %H:%M}</div>
+    <div><a href="{root}about/">О проекте</a> · <a href="{BOT_URL}">Бот</a> · <a href="{root}api/">API</a></div>
+  </div>
 </footer>
 <script src="{root}assets/app.js"></script>
 </body>
@@ -598,6 +572,10 @@ def line_chart(values: list[float], labels: list[str] | None = None,
     if len(values) < 2:
         return '<div class="empty">История только началась — график появится через пару снимков.</div>'
     low, high = min(values), max(values)
+    if high == low:
+        margin = max(abs(low) * 0.02, 1.0)
+        low -= margin
+        high += margin
     span = high - low or 1.0
     pad_l, pad_r, pad_t, pad_b = 58, 18, 18, 30
     plot_w = width - pad_l - pad_r
@@ -608,7 +586,6 @@ def line_chart(values: list[float], labels: list[str] | None = None,
         y = pad_t + (1 - (value - low) / span) * plot_h
         points.append((x, y))
     polyline = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    area = f"{pad_l},{pad_t + plot_h} " + polyline + f" {pad_l + plot_w},{pad_t + plot_h}"
     grid = []
     for level in (low, (low + high) / 2, high):
         y = pad_t + (1 - (level - low) / span) * plot_h
@@ -618,7 +595,9 @@ def line_chart(values: list[float], labels: list[str] | None = None,
             f'<text x="{pad_l - 8}" y="{y + 3:.1f}" text-anchor="end" '
             f'fill="var(--muted)" font-size="10">{level:,.0f}</text>'.replace(",", " ")
         )
-    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="var(--accent)"/>' for x, y in points)
+    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2" fill="var(--ink)"/>' for x, y in points[:-1])
+    last_x, last_y = points[-1]
+    dots += f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="4" fill="var(--red)"/>'
     date_labels = ""
     if labels:
         date_labels = (
@@ -629,8 +608,7 @@ def line_chart(values: list[float], labels: list[str] | None = None,
     return (
         f'<svg class="chart" viewBox="0 0 {width} {height}" preserveAspectRatio="xMidYMid meet" role="img">'
         f'{"".join(grid)}'
-        f'<polygon points="{area}" fill="rgba(88,166,255,.12)"/>'
-        f'<polyline points="{polyline}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>'
+        f'<polyline points="{polyline}" fill="none" stroke="var(--ink)" stroke-width="2"/>'
         f'{dots}{date_labels}</svg>'
     )
 
@@ -638,7 +616,7 @@ def line_chart(values: list[float], labels: list[str] | None = None,
 def card_html(card: dict, root: str) -> str:
     snapshot = card["snapshot"]
     metrics = card["metrics"]
-    return f"""<a class="card reveal" data-game="{esc(card['category'].game)}" href="{root}c/{card['category'].id}/">
+    return f"""<a class="card" data-game="{esc(card['category'].game)}" href="{root}c/{card['category'].id}/">
   <header>
     <div>
       <h2>{esc(card['category'].game)} <span class="muted">/ {esc(card['category'].section)}</span></h2>
@@ -711,7 +689,7 @@ def movers_table(conn, root: str = "") -> str:
 
 def index_page(conn) -> str:
     card_items = cards(conn)
-    colors = {1906: "#58a6ff", 967: "#d29922", 972: "#f85149", 401: "#3fb950", 696: "#a371f7"}
+    colors = {1906: "#D9D4CA", 967: "#D32F2F", 972: "#A6A29A", 401: "#C9C4BA", 696: "#8F8B84"}
     scene = [
         {
             "id": card["category"].id,
@@ -728,44 +706,48 @@ def index_page(conn) -> str:
     )
     scene_json = json.dumps(scene, ensure_ascii=False).replace("</", "<\\/")
     content = f"""
-<section class="hero3d" id="hero3d">
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-grain" aria-hidden="true"></div>
-  <div class="hero-overlay">
-    <span class="kicker">FPLC · MARKET INDEX</span>
-    <h1>Индекс рынка<br><span class="grad">цифровых товаров</span></h1>
-    <p>Цены, сегменты и история публичных лотов FunPay. Смотрим не на отдельный лот, а на рынок целиком.</p>
-    {example_html(conn)}
-    <div class="hero-actions">
-      <a class="btn" href="{BOT_URL}">Открыть бота</a>
-      <a class="btn ghost" href="tools/check/">Проверить цену</a>
+<section class="cover">
+  <div class="cover-inner">
+    <div class="cover-copy">
+      <div class="cover-rule" aria-hidden="true"></div>
+      <p class="cover-kicker">Выпуск {datetime.now():%d.%m.%Y}</p>
+      <h1>Цена<br>рынка</h1>
+      <p class="cover-lead">Медианы, сегменты и история цен на FunPay. Сравни свой лот с рынком, а не с соседом по чату.</p>
+      <div class="cover-actions">
+        <a class="btn" href="tools/check/">Проверить цену</a>
+        <a class="btn ghost" href="{BOT_URL}">Открыть бота</a>
+      </div>
+      <div class="cover-example">{example_html(conn)}</div>
+      <div class="cover-legend">{legend}</div>
     </div>
-    <div class="hero-legend">
-      {legend}
-      <button id="hero-toggle" class="hero-toggle" type="button" aria-pressed="false">Пауза 3D</button>
+    <div class="cover-visual" id="hero3d">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="cover-index" aria-hidden="true">01</div>
+      <div class="cover-fig">Медиана и объём<br>по нишам FunPay</div>
+      <button id="hero-toggle" class="hero-toggle" type="button" aria-pressed="false">Пауза</button>
+      <div id="hero-tip" class="hero-tip" aria-hidden="true"></div>
     </div>
   </div>
-  <div id="hero-tip" class="hero-tip" aria-hidden="true"></div>
 </section>
 
-<div class="grid">{''.join(card_html(card, '') for card in card_items)}</div>
+<div class="grid grid-{len(card_items)}">{''.join(card_html(card, '') for card in card_items)}</div>
 
 <h3>Инструменты</h3>
 <div class="tool-grid">
-  <a class="tool reveal" href="tools/check/"><h4>Проверка цены</h4><p>Введи цену — покажу, дёшево это, в рынке или дорого.</p></a>
-  <a class="tool reveal" href="tools/calc/"><h4>Калькулятор маржи</h4><p>Комиссия, налог, закупка — сколько останется на руки.</p></a>
-  <a class="tool reveal" href="market/"><h4>Движения рынка</h4><p>Где цена просела, а где выросла за последний снимок.</p></a>
-  <a class="tool reveal" href="api/"><h4>JSON API</h4><p>Срезы и история для ботов и таблиц.</p></a>
+  <a class="tool" href="tools/check/"><h4>Проверка цены</h4><p>Введи цену — покажу, дёшево это, в рынке или дорого.</p></a>
+  <a class="tool" href="tools/calc/"><h4>Калькулятор маржи</h4><p>Комиссия, налог, закупка — сколько останется на руки.</p></a>
+  <a class="tool" href="market/"><h4>Движения рынка</h4><p>Где цена просела, а где выросла за последний снимок.</p></a>
+  <a class="tool" href="api/"><h4>JSON API</h4><p>Срезы и история для ботов и таблиц.</p></a>
 </div>
 
 <h3>Движения рынка</h3>
 {movers_table(conn)}
 
-<h3 id="how">Как этим пользоваться</h3>
+<h3 id="how">Как читать рынок</h3>
 <div class="scenario">
-  <div class="reveal"><h4>Продавцу</h4><p>Найди свой сегмент, сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
-  <div class="reveal"><h4>Оптовику</h4><p>Смотри движения: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
-  <div class="reveal"><h4>Покупателю</h4><p>Проверь, не просят ли с тебя выше p75. Дешёвые лоты видны на странице сегмента.</p></div>
+  <div><h4>Продавцу</h4><p>Найди свой сегмент, сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
+  <div><h4>Оптовику</h4><p>Смотри движения: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
+  <div><h4>Покупателю</h4><p>Проверь, не просят ли с тебя выше p75. Дешёвые лоты видны на странице сегмента.</p></div>
 </div>
 
 <script>window.FPLC_3D = {scene_json};</script>
@@ -775,12 +757,13 @@ def index_page(conn) -> str:
 
 
 def games_page(conn) -> str:
+    game_cards = cards(conn)
     content = f"""
 <div class="crumb"><a href="../index.html">Обзор</a> / Игры</div>
 <h1>Игры и ниши</h1>
 <p class="muted">Пять рынков, которые собираются каждый час. Выбери нишу — увидишь сегменты и цены.</p>
 <input id="game-filter" class="search" placeholder="Фильтр по игре…" autocomplete="off">
-<div class="grid">{''.join(card_html(card, '../') for card in cards(conn))}</div>
+<div class="grid grid-{len(game_cards)}">{''.join(card_html(card, '../') for card in game_cards)}</div>
 """
     return page("Игры — FPLC", content, "../", "Каталог игр и ниш FunPay.")
 
@@ -803,7 +786,13 @@ def category_page(conn, category) -> str:
     previous = rows[1] if len(rows) > 1 else None
     segments, segments_ts = latest_segments(conn, category.id)
     metrics = category_metrics(conn, category.id)
-    history = median_history(conn, category.id)
+    series = conn.execute(
+        "SELECT ts, median FROM snapshots WHERE category_id = ? AND median IS NOT NULL "
+        "ORDER BY id ASC",
+        (category.id,),
+    ).fetchall()
+    history = [row["median"] for row in series][-60:]
+    history_labels = [short_ts(row["ts"]) for row in series][-60:]
     sellers = top_sellers(conn, category.id)
 
     segment_rows = "".join(
@@ -846,7 +835,7 @@ def category_page(conn, category) -> str:
 </div>
 
 <h3>История медианы</h3>
-{line_chart(history, labels=[short_ts(row['ts']) for row in snapshots(conn, category.id)] if False else [])}
+{line_chart(history, labels=history_labels)}
 
 <h3>Сегменты</h3>
 <input id="search" class="search" placeholder="Поиск по сегментам…" autocomplete="off">
