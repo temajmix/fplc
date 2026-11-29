@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Движения — FPLC</title>
 <meta name="description" content="Движения цен и структура рынка FunPay.">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>document.documentElement.classList.add("js");</script>
 <style>
   :root {
     color-scheme: dark;
@@ -143,9 +145,75 @@
 .search-results a { display:block; padding:10px 12px; border-bottom:1px solid var(--line); }
 .search-results a:hover { background:var(--panel); }
 .search-results small { color:var(--muted); }
+.hero3d {
+  position:relative; min-height:640px; margin:6px 0 28px; border:1px solid var(--line);
+  border-radius:20px; overflow:hidden;
+  background:
+    radial-gradient(1200px 500px at 72% 18%, rgba(88,166,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 18% 82%, rgba(163,113,247,.14), transparent 60%),
+    linear-gradient(180deg, #0b0f14, #0e1116 60%, #0b0f14);
+}
+#hero-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.hero-grain {
+  position:absolute; inset:0; pointer-events:none; opacity:.45;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 62% 42%, black, transparent 72%);
+}
+.hero-overlay {
+  position:relative; z-index:2; padding:56px 48px; max-width:690px; pointer-events:none;
+  background:linear-gradient(90deg, rgba(11,15,20,.92) 0%, rgba(11,15,20,.62) 58%, transparent 100%);
+}
+.hero-overlay a, .hero-overlay button { pointer-events:auto; }
+.kicker { display:inline-block; font-size:11px; letter-spacing:.18em; color:var(--accent); text-transform:uppercase; margin-bottom:14px; }
+.hero3d h1 { font-size:clamp(34px, 5vw, 64px); line-height:1.02; letter-spacing:-.04em; margin:0 0 14px; }
+.hero3d h1 .grad {
+  background:linear-gradient(90deg, #58a6ff, #a371f7 60%, #3fb950);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero3d p { max-width:520px; color:#b7c2d0; font-size:16px; }
+.hero-legend { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:22px; }
+.legend-item { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; }
+.legend-item i { width:8px; height:8px; border-radius:2px; background:var(--c); box-shadow:0 0 10px var(--c); }
+.hero-toggle {
+  background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--muted);
+  border-radius:999px; padding:5px 10px; font:inherit; font-size:11px; cursor:pointer;
+}
+.hero-toggle:hover { color:var(--text); border-color:#3a4656; }
+.hero-tip {
+  position:absolute; z-index:3; pointer-events:none; padding:7px 10px; border-radius:9px;
+  background:rgba(10,14,20,.94); border:1px solid var(--line); color:var(--text);
+  font-size:12px; opacity:0; transform:translate(-50%,-120%); transition:opacity .15s ease;
+  white-space:nowrap;
+}
+.hero-tip.show { opacity:1; }
+#progress {
+  position:fixed; top:0; left:0; height:2px; width:0; z-index:60;
+  background:linear-gradient(90deg, #58a6ff, #a371f7); transition:width .1s linear;
+}
+.reveal { opacity:1; }
+.js .reveal { opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { opacity:1; transform:none; }
+.card { transform-style:preserve-3d; will-change:transform; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@view-transition { navigation:auto; }
+@media (max-width:760px) {
+  .hero3d { min-height:560px; }
+  .hero-overlay { padding:30px 22px; background:linear-gradient(180deg, rgba(11,15,20,.92), rgba(11,15,20,.55) 72%, transparent); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .js .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+  .hero-tip { transition:none; }
+  #progress { transition:none; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
 </style>
 </head>
 <body data-root="../">
+<div id="progress"></div>
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="../index.html">FPLC <span>index</span></a>
@@ -158,99 +226,71 @@
 <p class="muted">Сводка по нишам и самые заметные изменения медианы между снимками.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Ниша</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Медиана</th><th class="num">p25–p75</th><th class="num">Онлайн</th><th class="num">Δ</th></tr></thead>
-<tbody><tr><td>Counter-Strike 2</td><td class='num'>3715</td><td class='num'>563</td><td class='num'>454.00 ₽</td><td class='num'>102.55–3068.00</td><td class='num'>83%</td><td class='num'><span class="delta down">-0.7%</span></td></tr><tr><td>Brawl Stars</td><td class='num'>1693</td><td class='num'>171</td><td class='num'>1247.82 ₽</td><td class='num'>559.61–3959.27</td><td class='num'>96%</td><td class='num'><span class="delta down">-0.8%</span></td></tr><tr><td>Clash of Clans</td><td class='num'>1793</td><td class='num'>201</td><td class='num'>1520.07 ₽</td><td class='num'>489.68–5142.86</td><td class='num'>97%</td><td class='num'><span class="delta up">+0.5%</span></td></tr><tr><td>Genshin Impact</td><td class='num'>3507</td><td class='num'>1484</td><td class='num'>2443.99 ₽</td><td class='num'>1096.74–5104.62</td><td class='num'>50%</td><td class='num'><span class="delta flat">+0.0%</span></td></tr></tbody></table></div>
+<tbody><tr><td>Counter-Strike 2</td><td class='num'>3725</td><td class='num'>555</td><td class='num'>453.36 ₽</td><td class='num'>102.99–3061.78</td><td class='num'>83%</td><td class='num'><span class="delta down">-0.1%</span></td></tr><tr><td>Brawl Stars</td><td class='num'>1680</td><td class='num'>169</td><td class='num'>1271.05 ₽</td><td class='num'>565.41–4012.52</td><td class='num'>96%</td><td class='num'><span class="delta up">+1.9%</span></td></tr><tr><td>Clash of Clans</td><td class='num'>1799</td><td class='num'>200</td><td class='num'>1512.51 ₽</td><td class='num'>489.33–5142.34</td><td class='num'>97%</td><td class='num'><span class="delta down">-0.5%</span></td></tr><tr><td>Genshin Impact</td><td class='num'>3510</td><td class='num'>1484</td><td class='num'>2443.99 ₽</td><td class='num'>1098.73–5115.17</td><td class='num'>49%</td><td class='num'><span class="delta flat">+0.0%</span></td></tr></tbody></table></div>
 <h3>Движения</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Ниша</th><th>Сегмент</th><th class="num">Лоты</th><th class="num">Было</th><th class="num">Стало</th><th class="num">Δ</th></tr></thead>
 <tbody><tr>
-          <td class="muted">Counter-Strike 2</td>
-          <td class="title"><a href="../c/1906/s/c6e0ec8352a3.html">glock-18 | Кролик в тени (после полевых испытаний)</a></td>
-          <td class="num">5</td>
-          <td class="num">76.37</td>
-          <td class="num"><strong>70.16</strong></td>
-          <td class="num"><span class="delta down">-8.1%</span></td>
-        </tr><tr>
           <td class="muted">Genshin Impact</td>
           <td class="title"><a href="../c/696/s/3c669df6ac3f.html">AR 45+ · стартовый · без примогемов</a></td>
-          <td class="num">206</td>
-          <td class="num">2443.99</td>
-          <td class="num"><strong>2260.90</strong></td>
-          <td class="num"><span class="delta down">-7.5%</span></td>
+          <td class="num">208</td>
+          <td class="num">2260.90</td>
+          <td class="num"><strong>2382.89</strong></td>
+          <td class="num"><span class="delta up">+5.4%</span></td>
         </tr><tr>
           <td class="muted">Counter-Strike 2</td>
-          <td class="title"><a href="../c/1906/s/ac329d9e338c.html">awp | Капилляры (после полевых испытаний)</a></td>
-          <td class="num">6</td>
-          <td class="num">82.04</td>
-          <td class="num"><strong>76.10</strong></td>
-          <td class="num"><span class="delta down">-7.2%</span></td>
-        </tr><tr>
-          <td class="muted">Genshin Impact</td>
-          <td class="title"><a href="../c/696/s/8c6adb86e8c5.html">AR 1–24 · стартовый · без примогемов</a></td>
-          <td class="num">332</td>
-          <td class="num">855.40</td>
-          <td class="num"><strong>907.94</strong></td>
-          <td class="num"><span class="delta up">+6.1%</span></td>
-        </tr><tr>
-          <td class="muted">Genshin Impact</td>
-          <td class="title"><a href="../c/696/s/18a781507802.html">AR 35–44 · стартовый · без примогемов</a></td>
-          <td class="num">171</td>
-          <td class="num">830.73</td>
-          <td class="num"><strong>794.30</strong></td>
-          <td class="num"><span class="delta down">-4.4%</span></td>
+          <td class="title"><a href="../c/1906/s/65bacebf4c5c.html">g3sg1 | Красная яшма (после полевых испытаний)</a></td>
+          <td class="num">5</td>
+          <td class="num">5.70</td>
+          <td class="num"><strong>6.00</strong></td>
+          <td class="num"><span class="delta up">+5.3%</span></td>
         </tr><tr>
           <td class="muted">Brawl Stars</td>
           <td class="title"><a href="../c/967/s/c6441cae6d67.html">60 гемов</a></td>
-          <td class="num">8</td>
-          <td class="num">345.80</td>
-          <td class="num"><strong>332.40</strong></td>
-          <td class="num"><span class="delta down">-3.9%</span></td>
+          <td class="num">7</td>
+          <td class="num">332.40</td>
+          <td class="num"><strong>319.00</strong></td>
+          <td class="num"><span class="delta down">-4.0%</span></td>
         </tr><tr>
-          <td class="muted">Genshin Impact</td>
-          <td class="title"><a href="../c/696/s/87594bff0f4d.html">AR 45+ · стартовый · 1–4 999 прим.</a></td>
-          <td class="num">22</td>
-          <td class="num">2260.69</td>
-          <td class="num"><strong>2199.59</strong></td>
+          <td class="muted">Brawl Stars</td>
+          <td class="title"><a href="../c/967/s/5f69803f0f8e.html">95 гемов</a></td>
+          <td class="num">7</td>
+          <td class="num">427.60</td>
+          <td class="num"><strong>416.00</strong></td>
           <td class="num"><span class="delta down">-2.7%</span></td>
         </tr><tr>
           <td class="muted">Brawl Stars</td>
-          <td class="title"><a href="../c/967/s/5c9dd7d2dba8.html">90 гемов</a></td>
-          <td class="num">35</td>
-          <td class="num">126.43</td>
-          <td class="num"><strong>123.86</strong></td>
-          <td class="num"><span class="delta down">-2.0%</span></td>
+          <td class="title"><a href="../c/967/s/36207a321000.html">30 гемов</a></td>
+          <td class="num">163</td>
+          <td class="num">231.60</td>
+          <td class="num"><strong>236.01</strong></td>
+          <td class="num"><span class="delta up">+1.9%</span></td>
         </tr><tr>
-          <td class="muted">Counter-Strike 2</td>
-          <td class="title"><a href="../c/1906/s/135bf2802899.html">ak-47 | Slate (после полевых испытаний)</a></td>
-          <td class="num">7</td>
-          <td class="num">415.83</td>
-          <td class="num"><strong>410.19</strong></td>
-          <td class="num"><span class="delta down">-1.4%</span></td>
+          <td class="muted">Brawl Stars</td>
+          <td class="title"><a href="../c/967/s/5c9dd7d2dba8.html">90 гемов</a></td>
+          <td class="num">34</td>
+          <td class="num">123.86</td>
+          <td class="num"><strong>125.86</strong></td>
+          <td class="num"><span class="delta up">+1.6%</span></td>
         </tr><tr>
           <td class="muted">Clash of Clans</td>
           <td class="title"><a href="../c/972/s/cfce698abbed.html">3700 гемов</a></td>
-          <td class="num">95</td>
-          <td class="num">2932.97</td>
-          <td class="num"><strong>2969.45</strong></td>
-          <td class="num"><span class="delta up">+1.2%</span></td>
-        </tr><tr>
-          <td class="muted">Counter-Strike 2</td>
-          <td class="title"><a href="../c/1906/s/a8c9ee14244a.html">m4a1-s | Чёрный лотос (после полевых испытаний)</a></td>
-          <td class="num">9</td>
-          <td class="num">382.12</td>
-          <td class="num"><strong>377.80</strong></td>
-          <td class="num"><span class="delta down">-1.1%</span></td>
+          <td class="num">96</td>
+          <td class="num">2969.45</td>
+          <td class="num"><strong>2932.97</strong></td>
+          <td class="num"><span class="delta down">-1.2%</span></td>
         </tr><tr>
           <td class="muted">Brawl Stars</td>
           <td class="title"><a href="../c/967/s/1664b2498df1.html">160 гемов</a></td>
-          <td class="num">11</td>
-          <td class="num">860.39</td>
-          <td class="num"><strong>850.79</strong></td>
-          <td class="num"><span class="delta down">-1.1%</span></td>
+          <td class="num">9</td>
+          <td class="num">850.79</td>
+          <td class="num"><strong>842.20</strong></td>
+          <td class="num"><span class="delta down">-1.0%</span></td>
         </tr></tbody>
 </table></div>
 </main>
 <footer class="wrap">
-  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:42 ·
+  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:51 ·
   <a href="https://t.me/FunPayExtAnalyticBot">бот</a> · <a href="../about/">о проекте</a> ·
   <a href="../api/">API</a>
 </footer>
