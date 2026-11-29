@@ -128,6 +128,18 @@ def index_page(conn) -> str:
             "metrics": category_metrics(conn, category.id),
         })
 
+    example = conn.execute(
+        "SELECT label, p25, median, p75 FROM segment_stats "
+        "WHERE category_id = 967 AND label LIKE '170%' ORDER BY ts DESC LIMIT 1"
+    ).fetchone()
+    example_html = ""
+    if example:
+        example_html = (
+            f'<p class="note">Пример: <b>{esc(example["label"])}</b> — '
+            f'p25 {money_out(example["p25"])} ₽, медиана {money_out(example["median"])} ₽, '
+            f'p75 {money_out(example["p75"])} ₽. Выше p75 — дорого, ниже p25 — дёшево.</p>'
+        )
+
     movers = segment_movers(conn, limit=12)
     mover_rows = "".join(
         f"""<tr>
@@ -145,6 +157,7 @@ def index_page(conn) -> str:
 <section class="hero">
   <h1>Индекс рынка цифровых товаров</h1>
   <p>Цены, сегменты и история публичных лотов FunPay. Смотрим не на отдельный лот, а на рынок целиком.</p>
+  {example_html}
   <div class="hero-actions">
     <a class="btn" href="{BOT_URL}">Открыть бота</a>
     <a class="btn" href="#how" style="background:var(--panel);color:var(--text);border:1px solid var(--line)">Как пользоваться</a>
@@ -318,9 +331,14 @@ def write_json(path: Path, payload) -> None:
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    if SITE_DIR.exists():
-        shutil.rmtree(SITE_DIR)
-    (SITE_DIR / "assets").mkdir(parents=True)
+    for name in ("assets", "c", "api"):
+        target = SITE_DIR / name
+        if target.is_dir():
+            shutil.rmtree(target, ignore_errors=True)
+    index = SITE_DIR / "index.html"
+    if index.exists():
+        index.unlink()
+    (SITE_DIR / "assets").mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "assets/style.css").write_text(CSS, encoding="utf-8")
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 

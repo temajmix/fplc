@@ -73,6 +73,8 @@ def build_digest(conn) -> str:
                 )
 
     lines.append("")
+    lines.append(f"🌐 {config.SITE_URL}/")
+    lines.append("🔔 Алерты: @FunPayExtAnalyticBot")
     lines.append("_Данные: публичные лоты FunPay. Не является инвестиционной рекомендацией._")
     return "\n".join(lines)
 

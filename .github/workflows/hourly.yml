@@ -1,0 +1,69 @@
+name: FPLC hourly
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      send_digest:
+        description: "Send the Telegram digest"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fplc-hourly
+  cancel-in-progress: false
+
+env:
+  FPLC_SITE_URL: https://temajmix.github.io/fplc
+  FPLC_TELEGRAM_CHAT: ${{ secrets.FPLC_TELEGRAM_CHAT }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore market database
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/market.db
+            data/market.db-wal
+            data/market.db-shm
+          key: fplc-db-${{ github.run_id }}
+          restore-keys: |
+            fplc-db-
+
+      - name: Crawl FunPay
+        run: python -m src.crawl --all
+
+      - name: Build static site
+        run: python -m src.site
+
+      - name: Publish site to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          user_name: "fplc-bot"
+          user_email: "fplc-bot@users.noreply.github.com"
+
+      - name: Send hourly digest
+        if: ${{ env.FPLC_TELEGRAM_CHAT != '' && (github.event_name == 'schedule' || inputs.send_digest) }}
+        env:
+          FPLC_TELEGRAM_TOKEN: ${{ secrets.FPLC_TELEGRAM_TOKEN }}
+        run: python -m src.telegram --send

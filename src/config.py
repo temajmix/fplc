@@ -8,6 +8,7 @@ RAW_DIR = DATA_DIR / "raw"
 REPORTS_DIR = ROOT / "reports"
 DB_PATH = DATA_DIR / "market.db"
 PUBLIC_URL = os.environ.get("FPLC_PUBLIC_URL", "http://127.0.0.1:8010").rstrip("/")
+SITE_URL = os.environ.get("FPLC_SITE_URL", "https://temajmix.github.io/fplc").rstrip("/")
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

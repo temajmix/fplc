@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import os
 import re
@@ -16,6 +17,8 @@ from .digest import build_digest
 
 ENV_PATH = config.ROOT / ".env"
 API_URL = "https://api.telegram.org/bot{token}/{method}"
+SITE_URL = config.SITE_URL
+PENDING: dict[int, tuple[int, str, str]] = {}
 
 
 def load_env(path: Path = ENV_PATH) -> None:
@@ -56,7 +59,7 @@ def call(method: str, **params):
         response = requests.post(
             API_URL.format(token=token(), method=method),
             json=params,
-            timeout=35,
+            timeout=40,
         )
         data = response.json()
     except Exception as error:  # noqa: BLE001
@@ -73,14 +76,26 @@ def to_telegram_html(text: str) -> str:
     return escaped
 
 
-def send(chat_id, text: str) -> dict:
-    return call(
-        "sendMessage",
-        chat_id=chat_id,
-        text=to_telegram_html(text),
-        parse_mode="HTML",
-        disable_web_page_preview=True,
-    )
+def send(chat_id, text: str, reply_markup: dict | None = None) -> dict:
+    params = {
+        "chat_id": chat_id,
+        "text": to_telegram_html(text),
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
+    if reply_markup:
+        params["reply_markup"] = reply_markup
+    return call("sendMessage", **params)
+
+
+def answer_callback(callback_id: str, text: str | None = None) -> None:
+    params = {"callback_query_id": callback_id}
+    if text:
+        params["text"] = text
+    try:
+        call("answerCallbackQuery", **params)
+    except SystemExit:
+        pass
 
 
 def discover_chats() -> dict[int, tuple]:
@@ -131,52 +146,452 @@ def setup_help() -> None:
     print("4. Запусти: python -m src.telegram --discover")
     print("5. Привяжи канал: python -m src.telegram --set-chat <chat_id>")
     print("6. Опубликуй дайджест: python -m src.telegram --send")
-    print("Дальше: python -m src.telegram --run — бот слушает /id и /post.")
+    print("Дальше: python -m src.telegram --run — команды /market /top /alerts /help.")
+
+
+# ---------------------------------------------------------------------------
+# Data helpers
+# ---------------------------------------------------------------------------
+
+def _money(value) -> str:
+    if value is None:
+        return "—"
+    return f"{float(value):,.0f}".replace(",", " ")
+
+
+def _delta(latest, previous) -> float | None:
+    if not previous or not previous["median"] or not latest["median"]:
+        return None
+    return (latest["median"] - previous["median"]) / previous["median"] * 100
+
+
+def _snapshots(conn, cid: int):
+    return conn.execute(
+        "SELECT * FROM snapshots WHERE category_id = ? ORDER BY id DESC LIMIT 2",
+        (cid,),
+    ).fetchall()
+
+
+def _latest_segments(conn, cid: int, limit: int = 8):
+    ts = conn.execute(
+        "SELECT MAX(ts) FROM segment_stats WHERE category_id = ?", (cid,)
+    ).fetchone()[0]
+    if not ts:
+        return [], None
+    return conn.execute(
+        "SELECT * FROM segment_stats WHERE category_id = ? AND ts = ? "
+        "ORDER BY lots DESC LIMIT ?",
+        (cid, ts, limit),
+    ).fetchall(), ts
+
+
+def _segment_row(conn, cid: int, key: str):
+    return conn.execute(
+        "SELECT * FROM segment_stats WHERE category_id = ? AND segment_key = ? "
+        "ORDER BY ts DESC LIMIT 1",
+        (cid, key),
+    ).fetchone()
+
+
+def _slug(key: str) -> str:
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
+
+
+def _resolve_slug(conn, cid: int, slug_value: str) -> str | None:
+    for row in conn.execute(
+        "SELECT DISTINCT segment_key FROM segment_stats WHERE category_id = ?", (cid,)
+    ):
+        if _slug(row[0]) == slug_value:
+            return row[0]
+    return None
+
+
+def _movers(conn, limit: int = 5) -> list[dict]:
+    result: list[dict] = []
+    for category in config.CATEGORIES:
+        stamps = [
+            row[0]
+            for row in conn.execute(
+                "SELECT DISTINCT ts FROM segment_stats WHERE category_id = ? "
+                "ORDER BY ts DESC LIMIT 2",
+                (category.id,),
+            )
+        ]
+        if len(stamps) < 2:
+            continue
+        latest_ts, previous_ts = stamps
+        latest = {
+            row["segment_key"]: row
+            for row in conn.execute(
+                "SELECT * FROM segment_stats WHERE category_id = ? AND ts = ?",
+                (category.id, latest_ts),
+            )
+        }
+        previous = {
+            row["segment_key"]: row
+            for row in conn.execute(
+                "SELECT * FROM segment_stats WHERE category_id = ? AND ts = ?",
+                (category.id, previous_ts),
+            )
+        }
+        for key, row in latest.items():
+            old = previous.get(key)
+            if not old or not old["median"] or not row["median"] or row["lots"] < 5:
+                continue
+            change = (row["median"] - old["median"]) / old["median"] * 100
+            if abs(change) < 1:
+                continue
+            result.append({
+                "category": category,
+                "key": key,
+                "label": row["label"],
+                "old": old["median"],
+                "new": row["median"],
+                "change": change,
+            })
+    result.sort(key=lambda item: abs(item["change"]), reverse=True)
+    return result[:limit]
+
+
+def _truncate(text: str, limit: int = 42) -> str:
+    return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+# ---------------------------------------------------------------------------
+# Bot screens
+# ---------------------------------------------------------------------------
+
+def _welcome(conn, chat_id: int) -> None:
+    text = (
+        "👋 **FPLC — индекс рынка FunPay**\n\n"
+        "Смотрю цены и сегменты публичных лотов: медиана, p25–p75, история.\n\n"
+        "**Команды**\n"
+        "/market — обзор пяти ниш\n"
+        "/top — движения за последний снимок\n"
+        "/alerts — твои алерты\n"
+        "/help — как пользоваться\n\n"
+        f"Сайт: {SITE_URL}/"
+    )
+    keyboard = {
+        "inline_keyboard": [
+            [{"text": "📊 Обзор рынка", "callback_data": "menu:market"},
+             {"text": "🔥 Движения", "callback_data": "menu:top"}],
+            [{"text": "🔔 Мои алерты", "callback_data": "menu:alerts"},
+             {"text": "❓ Помощь", "callback_data": "menu:help"}],
+            [{"text": "🌐 Открыть сайт", "url": f"{SITE_URL}/"}],
+        ]
+    }
+    send(chat_id, text, keyboard)
+
+
+def _market(conn, chat_id: int) -> None:
+    lines = ["📊 **Рынок FunPay**", ""]
+    for category in config.CATEGORIES:
+        rows = _snapshots(conn, category.id)
+        if not rows:
+            continue
+        latest = rows[0]
+        previous = rows[1] if len(rows) > 1 else None
+        delta = _delta(latest, previous)
+        delta_text = "" if delta is None else f" ({delta:+.1f}%)"
+        lines.append(
+            f"**{category.game}**: {_money(latest['median'])} ₽{delta_text}, "
+            f"{latest['lots']} лотов, {latest['sellers']} продавцов"
+        )
+    buttons = [
+        [{"text": category.game, "callback_data": f"cat:{category.id}"}]
+        for category in config.CATEGORIES
+    ]
+    buttons.append([{"text": "🌐 Открыть сайт", "url": f"{SITE_URL}/"}])
+    send(chat_id, "\n".join(lines), {"inline_keyboard": buttons})
+
+
+def _category(conn, chat_id: int, cid: int) -> None:
+    category = next((c for c in config.CATEGORIES if c.id == cid), None)
+    if not category:
+        send(chat_id, "Ниша не найдена.")
+        return
+    rows = _snapshots(conn, cid)
+    if not rows:
+        send(chat_id, "По этой нише пока нет данных.")
+        return
+    latest = rows[0]
+    segments, _ts = _latest_segments(conn, cid, limit=8)
+
+    lines = [
+        f"📊 **{category.game} / {category.section}**",
+        f"Медиана {_money(latest['median'])} ₽ · p25–p75 "
+        f"{_money(latest['p25'])}–{_money(latest['p75'])}",
+        f"{latest['lots']} лотов · {latest['sellers']} продавцов",
+        "",
+        "**Топ сегментов**",
+    ]
+    buttons = []
+    for index, item in enumerate(segments, start=1):
+        lines.append(
+            f"{index}. {_truncate(item['label'], 46)} — "
+            f"{_money(item['median'])} ₽ ({item['lots']} лотов)"
+        )
+        buttons.append([{
+            "text": _truncate(item["label"], 42),
+            "callback_data": f"seg:{cid}:{_slug(item['segment_key'])}",
+        }])
+    buttons.append([{"text": "⬅️ К рынку", "callback_data": "menu:market"}])
+    send(chat_id, "\n".join(lines), {"inline_keyboard": buttons})
+
+
+def _segment_view(conn, chat_id: int, cid: int, slug_value: str) -> None:
+    key = _resolve_slug(conn, cid, slug_value)
+    if not key:
+        send(chat_id, "Сегмент не найден.")
+        return
+    row = _segment_row(conn, cid, key)
+    if not row:
+        send(chat_id, "Нет данных по сегменту.")
+        return
+    category = next((c for c in config.CATEGORIES if c.id == cid), None)
+    label = row["label"] or key
+    text = (
+        f"**{label}**\n"
+        f"{category.game if category else ''}\n\n"
+        f"Медиана: **{_money(row['median'])} ₽**\n"
+        f"p25–p75: {_money(row['p25'])}–{_money(row['p75'])} ₽\n"
+        f"Лоты: {row['lots']} · продавцы: {row['sellers']}\n\n"
+        "Поставить алерт?"
+    )
+    keyboard = {
+        "inline_keyboard": [
+            [{"text": "⬇️ Ниже порога", "callback_data": f"dir:{cid}:{slug_value}:below"},
+             {"text": "⬆️ Выше порога", "callback_data": f"dir:{cid}:{slug_value}:above"}],
+            [{"text": "🌐 Открыть на сайте", "url": f"{SITE_URL}/c/{cid}/s/{slug_value}.html"}],
+            [{"text": "⬅️ К нише", "callback_data": f"cat:{cid}"}],
+        ]
+    }
+    send(chat_id, text, keyboard)
+
+
+def _ask_threshold(conn, chat_id: int, cid: int, slug_value: str, direction: str) -> None:
+    key = _resolve_slug(conn, cid, slug_value)
+    if not key:
+        send(chat_id, "Сегмент не найден.")
+        return
+    row = _segment_row(conn, cid, key)
+    label = row["label"] if row else key
+    median = _money(row["median"]) if row else "—"
+    PENDING[chat_id] = (cid, key, direction)
+    word = "ниже" if direction == "below" else "выше"
+    send(
+        chat_id,
+        f"Порог для **{label}**\n"
+        f"Сейчас медиана: {median} ₽\n\n"
+        f"Напиши цену числом — алерт сработает, когда медиана будет **{word}** порога.",
+    )
+
+
+def _save_alert(conn, chat_id: int, text: str) -> None:
+    pending = PENDING.pop(chat_id, None)
+    if not pending:
+        send(chat_id, "Не понял. Открой /market и выбери сегмент.")
+        return
+    cid, key, direction = pending
+    try:
+        threshold = float(text.replace(",", "."))
+        if threshold <= 0:
+            raise ValueError
+    except ValueError:
+        PENDING[chat_id] = pending
+        send(chat_id, "Нужна цена числом, например 4500. Попробуй ещё раз.")
+        return
+
+    from .alerts import create_alert
+
+    create_alert(conn, str(chat_id), cid, key, direction, threshold)
+    row = _segment_row(conn, cid, key)
+    label = row["label"] if row else key
+    word = "ниже" if direction == "below" else "выше"
+    send(
+        chat_id,
+        f"✅ Алерт создан.\n"
+        f"**{label}**: медиана {word} {_money(threshold)} ₽.\n\n"
+        "Проверка — после каждого снимка, не чаще раза в 6 часов. /alerts — список.",
+    )
+
+
+def _alerts(conn, chat_id: int) -> None:
+    rows = conn.execute(
+        "SELECT * FROM alerts WHERE chat_id = ? AND active = 1 ORDER BY id",
+        (str(chat_id),),
+    ).fetchall()
+    if not rows:
+        send(
+            chat_id,
+            "🔔 Алертов пока нет.\n\nОткрой сегмент на сайте и нажми «Алерт в Telegram» "
+            f"или выбери нишу: {SITE_URL}/",
+        )
+        return
+    lines = ["🔔 **Твои алерты**", ""]
+    buttons = []
+    for row in rows:
+        segment = _segment_row(conn, row["category_id"], row["segment_key"])
+        label = segment["label"] if segment else row["segment_key"]
+        word = "ниже" if row["direction"] == "below" else "выше"
+        lines.append(f"#{row['id']} · {_truncate(label, 42)} — {word} {_money(row['threshold'])} ₽")
+        buttons.append([{"text": f"🗑 Удалить #{row['id']}", "callback_data": f"del:{row['id']}"}])
+    send(chat_id, "\n".join(lines), {"inline_keyboard": buttons})
+
+
+def _help(conn, chat_id: int) -> None:
+    send(
+        chat_id,
+        "**Как пользоваться**\n\n"
+        "1. Открой сайт и выбери нишу.\n"
+        "2. Найди свой сегмент: медиана — рынок, p25 — дешёвая треть, p75 — дорогая.\n"
+        "3. Если твоя цена выше p75 — тебя обходят. Если ниже p25 — ты демпингуешь.\n"
+        "4. Нажми «Алерт в Telegram» и укажи порог.\n\n"
+        "**Команды**\n"
+        "/market — ниши и медианы\n"
+        "/top — движения за снимок\n"
+        "/alerts — мои алерты\n\n"
+        f"Сайт: {SITE_URL}/",
+    )
+
+
+def handle_message(conn, message: dict) -> None:
+    chat = message.get("chat") or {}
+    chat_id = chat.get("id")
+    if chat_id is None:
+        return
+    text = (message.get("text") or "").strip()
+    is_channel = chat.get("type") == "channel"
+
+    if is_channel and text.split("@")[0] == "/post":
+        send(chat_id, build_digest(conn))
+        return
+    if text.split("@")[0] == "/id":
+        send(chat_id, f"chat_id: {chat_id}")
+        return
+    if text.startswith("/start"):
+        payload = text.split(maxsplit=1)[1] if " " in text else ""
+        if payload.startswith("alert_"):
+            parts = payload.split("_")
+            if len(parts) == 3:
+                _, cid_text, slug_value = parts
+                if cid_text.isdigit():
+                    _segment_view(conn, chat_id, int(cid_text), slug_value)
+                    return
+        _welcome(conn, chat_id)
+        return
+    if chat_id in PENDING and re.fullmatch(r"\d+(?:[.,]\d+)?", text):
+        _save_alert(conn, chat_id, text)
+        return
+    if text.split("@")[0] == "/market":
+        _market(conn, chat_id)
+    elif text.split("@")[0] == "/top":
+        _top(conn, chat_id)
+    elif text.split("@")[0] == "/alerts":
+        _alerts(conn, chat_id)
+    elif text.split("@")[0] == "/help":
+        _help(conn, chat_id)
+    else:
+        _welcome(conn, chat_id)
+
+
+def _top(conn, chat_id: int) -> None:
+    movers = _movers(conn, limit=5)
+    if not movers:
+        send(chat_id, "За последний снимок движений больше 1% нет.")
+        return
+    lines = ["🔥 **Движения за последний снимок**", ""]
+    buttons = []
+    for item in movers:
+        arrow = "▲" if item["change"] > 0 else "▼"
+        lines.append(
+            f"{arrow} {_truncate(item['label'], 40)}: "
+            f"{_money(item['old'])} → {_money(item['new'])} ({item['change']:+.1f}%)"
+        )
+        buttons.append([{
+            "text": f"{arrow} {_truncate(item['label'], 36)}",
+            "callback_data": f"seg:{item['category'].id}:{_slug(item['key'])}",
+        }])
+    send(chat_id, "\n".join(lines), {"inline_keyboard": buttons})
+
+
+def handle_callback(conn, query: dict) -> None:
+    answer_callback(query["id"])
+    message = query.get("message") or {}
+    chat_id = (message.get("chat") or {}).get("id")
+    data = query.get("data") or ""
+    if chat_id is None:
+        return
+    if data == "menu:market":
+        _market(conn, chat_id)
+    elif data == "menu:top":
+        _top(conn, chat_id)
+    elif data == "menu:alerts":
+        _alerts(conn, chat_id)
+    elif data == "menu:help":
+        _help(conn, chat_id)
+    elif data.startswith("cat:"):
+        _category(conn, chat_id, int(data.split(":")[1]))
+    elif data.startswith("seg:"):
+        _, cid, slug_value = data.split(":", 2)
+        _segment_view(conn, chat_id, int(cid), slug_value)
+    elif data.startswith("dir:"):
+        _, cid, slug_value, direction = data.split(":", 3)
+        _ask_threshold(conn, chat_id, int(cid), slug_value, direction)
+    elif data.startswith("del:"):
+        alert_id = int(data.split(":")[1])
+        cursor = conn.execute(
+            "DELETE FROM alerts WHERE id = ? AND chat_id = ?", (alert_id, str(chat_id))
+        )
+        conn.commit()
+        send(chat_id, "Удалено." if cursor.rowcount else "Не нашёл такой алерт.")
 
 
 def run_bot() -> None:
-    chat_id = os.environ.get("FPLC_TELEGRAM_CHAT")
-    print("Bot is running. Commands in the channel: /id, /post.")
+    load_env()
+    conn = connect()
     offset = None
+    print("FPLC bot is running. Commands: /market /top /alerts /help")
     while True:
         try:
-            updates = call("getUpdates", offset=offset, timeout=20)
+            params = {
+                "timeout": 25,
+                "allowed_updates": ["message", "callback_query", "channel_post"],
+            }
+            if offset is not None:
+                params["offset"] = offset
+            updates = call("getUpdates", **params)
         except SystemExit as error:
             print(error)
             time.sleep(5)
             continue
         for update in updates:
             offset = update["update_id"] + 1
-            payload = update.get("message") or update.get("channel_post")
-            if not payload:
-                continue
-            text = (payload.get("text") or "").strip()
-            current_chat = payload["chat"]["id"]
-            if text == "/id":
-                call("sendMessage", chat_id=current_chat, text=f"chat_id: {current_chat}")
-            elif text in ("/post", f"/post@{os.environ.get('FPLC_BOT_USERNAME', '')}"):
-                send(current_chat, build_digest(connect()))
-            elif text.startswith("/start"):
-                call(
-                    "sendMessage",
-                    chat_id=current_chat,
-                    text="FPLC: /id — узнать chat_id, /post — опубликовать дайджест.",
-                )
-        time.sleep(1)
+            try:
+                if "callback_query" in update:
+                    handle_callback(conn, update["callback_query"])
+                elif "message" in update:
+                    handle_message(conn, update["message"])
+                elif "channel_post" in update:
+                    handle_message(conn, update["channel_post"])
+            except Exception as error:  # noqa: BLE001
+                print("handler error:", type(error).__name__, error)
+        time.sleep(0.3)
 
 
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     load_env()
 
-    parser = argparse.ArgumentParser(description="FPLC Telegram publisher")
+    parser = argparse.ArgumentParser(description="FPLC Telegram bot")
     parser.add_argument("--check", action="store_true", help="show bot identity")
     parser.add_argument("--setup", action="store_true", help="print channel setup steps")
     parser.add_argument("--discover", action="store_true", help="list chats from recent updates")
     parser.add_argument("--set-chat", metavar="ID_OR_@USERNAME", help="verify and save chat")
     parser.add_argument("--send", action="store_true", help="post the digest")
     parser.add_argument("--chat", help="override chat for --send")
-    parser.add_argument("--run", action="store_true", help="poll for /id and /post commands")
+    parser.add_argument("--run", action="store_true", help="run the interactive bot")
     args = parser.parse_args(argv)
 
     if args.check:
@@ -225,7 +640,7 @@ def main(argv: list[str] | None = None) -> int:
         print("sent:", result.get("message_id"), "to", result.get("chat", {}).get("title") or chat_id)
         return 0
 
-    print("Dry run. Use --send, --check, --discover, --set-chat or --run.\n")
+    print("Dry run. Use --send, --check, --setup, --discover, --set-chat or --run.\n")
     print(digest)
     return 0
 
