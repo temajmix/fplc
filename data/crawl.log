@@ -1,0 +1,24 @@
+2026-11-29 23:36:21,144 INFO fetching https://funpay.com/lots/1906/
+2026-11-29 23:36:30,466 INFO parsed 4000 lots (3738 on sale)
+2026-11-29 23:36:30,561 INFO saved snapshot #10 for Counter-Strike 2 / Skins
+2026-11-29 23:36:35,566 INFO fetching https://funpay.com/lots/967/
+2026-11-29 23:36:39,991 INFO parsed 2000 lots (1774 on sale)
+2026-11-29 23:36:40,033 INFO saved snapshot #11 for Brawl Stars / Gems
+2026-11-29 23:36:45,039 INFO fetching https://funpay.com/lots/401/
+2026-11-29 23:36:50,679 INFO parsed 3000 lots (2920 on sale)
+2026-11-29 23:36:50,732 INFO saved snapshot #12 for Roblox / Accounts
+[1906] Counter-Strike 2 / Skins: lots=3738 sellers=556 median=461.54 RUB new=22 gone=22 up=30 down=27
+[967] Brawl Stars / Gems: lots=1774 sellers=176 median=1265.75 RUB new=17 gone=1 up=5 down=15
+[401] Roblox / Accounts: lots=2920 sellers=1202 median=199.54 RUB new=14 gone=14 up=0 down=0
+2026-11-29 23:39:07,777 INFO fetching https://funpay.com/lots/1906/
+2026-11-29 23:39:19,103 INFO parsed 4000 lots (3734 on sale)
+2026-11-29 23:39:19,248 INFO saved snapshot #13 for Counter-Strike 2 / Skins
+2026-11-29 23:39:24,254 INFO fetching https://funpay.com/lots/967/
+2026-11-29 23:39:29,640 INFO parsed 2000 lots (1774 on sale)
+2026-11-29 23:39:29,704 INFO saved snapshot #14 for Brawl Stars / Gems
+2026-11-29 23:39:34,710 INFO fetching https://funpay.com/lots/401/
+2026-11-29 23:39:43,771 INFO parsed 3000 lots (2920 on sale)
+2026-11-29 23:39:43,871 INFO saved snapshot #15 for Roblox / Accounts
+[1906] Counter-Strike 2 / Skins: lots=3734 sellers=558 median=474.95 RUB new=15 gone=19 up=8 down=4
+[967] Brawl Stars / Gems: lots=1774 sellers=176 median=1279.62 RUB new=22 gone=22 up=5 down=11
+[401] Roblox / Accounts: lots=2920 sellers=1205 median=199.09 RUB new=7 gone=7 up=0 down=0
