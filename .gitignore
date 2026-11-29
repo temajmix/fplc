@@ -7,3 +7,4 @@ data/raw/
 data/*.log
 reports/
 .venv/
+site/
