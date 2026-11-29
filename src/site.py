@@ -745,7 +745,7 @@ def index_page(conn) -> str:
       <button id="hero-toggle" class="hero-toggle" type="button" aria-pressed="false">Пауза 3D</button>
     </div>
   </div>
-  <div id="hero-tip" class="hero-tip" role="status" aria-live="polite"></div>
+  <div id="hero-tip" class="hero-tip" aria-hidden="true"></div>
 </section>
 
 <div class="grid">{''.join(card_html(card, '') for card in card_items)}</div>

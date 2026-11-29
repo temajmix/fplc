@@ -92,6 +92,15 @@ python -m src.web --port 8010
 - `/market/`, `/search/`, `/about/`, `/faq/`, `/api/` — рынок, поиск, описание, FAQ, JSON API.
 - `sitemap.xml`, `robots.txt`, `404.html` — SEO и служебные страницы.
 
+## 3D и motion
+
+- Главная: Three.js-герой — пять баров рынка, сетка, частицы, орбита камеры.
+- Hover по бару показывает нишу и медиану, клик ведёт на страницу ниши.
+- Кнопка «Пауза 3D» и `prefers-reduced-motion`: движение опционально.
+- Reveal-анимации, наклон карточек, progress bar; тайминги 0.18–0.30 s на вход,
+  0.10–0.18 s на выход, без overshoot.
+- Принципы и источники: [docs/design.md](docs/design.md).
+
 ## Алерты и Telegram
 
 Бот: `@FunPayExtAnalyticBot`.
