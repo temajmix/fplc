@@ -351,6 +351,8 @@ def main() -> int:
     for category in config.CATEGORIES:
         rows = snapshots(conn, category.id)
         if not rows:
+            write(SITE_DIR / f"c/{category.id}/index.html", category_page(conn, category))
+            pages += 1
             continue
         latest = rows[0]
         previous = rows[1] if len(rows) > 1 else None

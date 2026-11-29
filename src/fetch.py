@@ -13,6 +13,7 @@ def make_session() -> requests.Session:
     session.headers.update(HEADERS)
     # FunPay keeps the display currency in the "cy" cookie; lowercase rub = RUB.
     session.cookies.set("cy", "rub")
+    session.cookies.set("locale", "ru")
     return session
 
 

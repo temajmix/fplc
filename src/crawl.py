@@ -70,20 +70,30 @@ def main(argv: list[str] | None = None) -> int:
     session = make_session()
 
     total = len(categories)
+    succeeded = 0
+    failed = []
     for index, category in enumerate(categories, start=1):
-        stats = crawl_category(conn, session, category, save_raw=args.save_raw)
-        print(
-            f"[{category.id}] {category.slug}: "
-            f"lots={stats['lots']} sellers={stats['sellers']} "
-            f"median={money(stats['median'])} {stats['currency']} "
-            f"new={stats['new_lots']} gone={stats['gone_lots']} "
-            f"up={stats['price_up']} down={stats['price_down']} "
-            f"segments={stats.get('segments', 0)}"
-        )
+        try:
+            stats = crawl_category(conn, session, category, save_raw=args.save_raw)
+            succeeded += 1
+            print(
+                f"[{category.id}] {category.slug}: "
+                f"lots={stats['lots']} sellers={stats['sellers']} "
+                f"median={money(stats['median'])} {stats['currency']} "
+                f"new={stats['new_lots']} gone={stats['gone_lots']} "
+                f"up={stats['price_up']} down={stats['price_down']} "
+                f"segments={stats.get('segments', 0)}"
+            )
+        except Exception as error:  # noqa: BLE001 - one bad category must not stop the run
+            failed.append(category)
+            log.error("category %s failed: %s", category.slug, error)
         if index < total:
             time.sleep(config.RATE_LIMIT_SECONDS)
 
-    return 0
+    if failed:
+        print("failed categories:", ", ".join(category.slug for category in failed))
+
+    return 0 if succeeded else 1
 
 
 if __name__ == "__main__":
