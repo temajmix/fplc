@@ -44,7 +44,7 @@ data/
   raw/          сырой HTML для отладки (не в git)
 reports/        отчёты, дайджест, dashboard.html (не в git)
 run_once.bat    один цикл: crawl → alerts → items → insights → report → digest → dashboard
-web.bat         локальный веб-продукт на http://127.0.0.1:8000
+web.bat         локальный веб-продукт на http://127.0.0.1:8010
 bot.bat         бот в режиме /id и /post
 ```
 
@@ -58,10 +58,10 @@ python -m src.insights
 python -m src.items --persist
 python -m src.digest
 python -m src.dashboard
-python -m src.web --port 8000
+python -m src.web --port 8010
 ```
 
-Веб-продукт: `http://127.0.0.1:8000` (или `web.bat`).
+Веб-продукт: `http://127.0.0.1:8010` (или `web.bat`).
 Статический дашборд: `A:\FPLC\reports\dashboard.html`.
 
 ## Веб-продукт
@@ -141,7 +141,7 @@ schtasks /Delete /TN "FPLC Snapshot" /F   # остановить сбор
 
 ## Ограничения текущего MVP
 
-- Веб-сервер локальный (`127.0.0.1:8000`), без авторизации и платежей.
+- Веб-сервер локальный (`127.0.0.1:8010`), без авторизации и платежей.
 - Алерты принимают `chat_id` вручную; пользователи ещё не заведены в БД.
 - Flask dev server не предназначен для продакшена — перед деплоем нужен gunicorn/waitress
   и reverse proxy.

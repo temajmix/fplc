@@ -133,6 +133,56 @@ def segment_history(conn, cid: int, key: str):
     ).fetchall()
 
 
+def segment_movers(conn, limit: int = 12) -> list[dict]:
+    movers: list[dict] = []
+    for category in config.CATEGORIES:
+        stamps = [
+            row[0]
+            for row in conn.execute(
+                "SELECT DISTINCT ts FROM segment_stats WHERE category_id = ? "
+                "ORDER BY ts DESC LIMIT 2",
+                (category.id,),
+            )
+        ]
+        if len(stamps) < 2:
+            continue
+        latest_ts, previous_ts = stamps
+        latest = {
+            row["segment_key"]: row
+            for row in conn.execute(
+                "SELECT * FROM segment_stats WHERE category_id = ? AND ts = ?",
+                (category.id, latest_ts),
+            )
+        }
+        previous = {
+            row["segment_key"]: row
+            for row in conn.execute(
+                "SELECT * FROM segment_stats WHERE category_id = ? AND ts = ?",
+                (category.id, previous_ts),
+            )
+        }
+        for key, row in latest.items():
+            old = previous.get(key)
+            if not old or not old["median"] or not row["median"]:
+                continue
+            if row["lots"] < 5:
+                continue
+            change = (row["median"] - old["median"]) / old["median"] * 100
+            if abs(change) < 1:
+                continue
+            movers.append({
+                "category": category,
+                "key": key,
+                "label": row["label"],
+                "lots": row["lots"],
+                "old": old["median"],
+                "new": row["median"],
+                "change": change,
+            })
+    movers.sort(key=lambda item: abs(item["change"]), reverse=True)
+    return movers[:limit]
+
+
 def segment_lots(conn, cid: int, key: str, limit: int = 100):
     return conn.execute(
         "SELECT offer_id, title, price, seller_name, online, qty FROM lots "
@@ -159,7 +209,7 @@ def index():
             "history": median_history(conn, category.id),
             "metrics": category_metrics(conn, category.id),
         })
-    return render_template("index.html", cards=cards)
+    return render_template("index.html", cards=cards, movers=segment_movers(conn))
 
 
 @app.route("/c/<int:cid>")
@@ -311,7 +361,7 @@ def api_segment(cid: int, key: str):
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="FPLC web product")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=8010)
     args = parser.parse_args(argv)
     app.run(host=args.host, port=args.port, debug=False)
     return 0

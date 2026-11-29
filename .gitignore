@@ -4,5 +4,6 @@ __pycache__/
 data/market.db
 data/market.db-*
 data/raw/
+data/*.log
 reports/
 .venv/

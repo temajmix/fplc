@@ -7,7 +7,7 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 REPORTS_DIR = ROOT / "reports"
 DB_PATH = DATA_DIR / "market.db"
-PUBLIC_URL = os.environ.get("FPLC_PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/")
+PUBLIC_URL = os.environ.get("FPLC_PUBLIC_URL", "http://127.0.0.1:8010").rstrip("/")
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

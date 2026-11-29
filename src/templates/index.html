@@ -34,4 +34,34 @@
 </div>
 
 <p class="note">Медиана — по активным лотам продажи. «Куплю» и аренда отфильтрованы. История копится каждые 30 минут.</p>
+
+{% if movers %}
+<h3>Движения рынка</h3>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Ниша</th>
+        <th>Сегмент</th>
+        <th class="num">Лоты</th>
+        <th class="num">Было</th>
+        <th class="num">Стало</th>
+        <th class="num">Δ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in movers %}
+      <tr>
+        <td class="muted">{{ m.category.game }}</td>
+        <td class="title"><a href="{{ url_for('segment', cid=m.category.id, key=m.key) }}">{{ m.label }}</a></td>
+        <td class="num">{{ m.lots }}</td>
+        <td class="num">{{ m.old|money }}</td>
+        <td class="num"><strong>{{ m.new|money }}</strong></td>
+        <td class="num"><span class="delta {{ 'up' if m.change > 0 else 'down' }}">{{ "%+.1f"|format(m.change) }}%</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
 {% endblock %}
