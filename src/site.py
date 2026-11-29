@@ -541,6 +541,14 @@ def page(title: str, content: str, root: str, description: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#D8D5CF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="https://temajmix.github.io/fplc/">
+<meta property="og:image" content="https://temajmix.github.io/fplc/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
@@ -1133,6 +1141,13 @@ def main() -> int:
     (SITE_DIR / "assets/style.css").write_text(CSS, encoding="utf-8")
     (SITE_DIR / "assets/app.js").write_text(APP_JS, encoding="utf-8")
     (SITE_DIR / "assets/hero3d.js").write_text(HERO_JS, encoding="utf-8")
+    (SITE_DIR / "favicon.svg").write_text(
+        (config.ROOT / "src/templates/favicon.svg").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    og_image = config.ROOT / "src/templates/og.png"
+    if og_image.exists():
+        shutil.copyfile(og_image, SITE_DIR / "assets/og.png")
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     conn = connect()
