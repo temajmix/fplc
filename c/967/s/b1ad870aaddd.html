@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1310 гемов — FPLC</title>
+<meta name="description" content="История цен: 1310 гемов.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0e1116; --panel: #151a21; --panel2: #11161c; --line: #242c37;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --up: #3fb950; --down: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(14, 17, 22, .82); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 18px; }
+  .brand { font-weight: 750; letter-spacing: -.02em; font-size: 18px; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; gap: 15px; overflow-x: auto; scrollbar-width: none; }
+  nav a { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  nav a:hover { color: var(--text); }
+  main { padding: 30px 0 56px; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 0 40px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.03em; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  h3 { font-size: 18px; margin: 34px 0 12px; }
+  .muted, .sub { color: var(--muted); }
+  .sub { margin: 0; font-size: 12px; }
+  .hero { margin: 10px 0 26px; }
+  .hero p { max-width: 640px; color: var(--muted); margin: 6px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .card {
+    display: block; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px; transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: #3a4656; transform: translateY(-1px); }
+  .card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 8px; }
+  .metric span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .metric strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .delta { font-variant-numeric: tabular-nums; font-weight: 650; padding: 4px 9px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+  .delta.up { color: var(--up); background: rgba(63, 185, 80, .12); }
+  .delta.down { color: var(--down); background: rgba(248, 81, 73, .12); }
+  .delta.flat { color: var(--muted); background: rgba(139, 148, 158, .12); }
+  .spark { width: 100%; height: 54px; color: var(--accent); opacity: .9; margin-top: 4px; }
+  .crumb { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .crumb a { color: var(--muted); }
+  .crumb a:hover { color: var(--text); }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+  .head-stats { display: flex; gap: 22px; flex-wrap: wrap; }
+  .head-stats span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .head-stats strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .search {
+    width: 100%; max-width: 420px; margin: 18px 0 10px; padding: 10px 12px;
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--text); font: inherit; outline: none;
+  }
+  .search:focus { border-color: #3a4656; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 650; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.title { max-width: 430px; }
+  td.title a { color: var(--text); }
+  td.title a:hover { color: var(--accent); }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; white-space: nowrap; }
+  .tag.on { color: var(--up); background: rgba(63, 185, 80, .12); }
+  .tag.off { color: var(--muted); background: rgba(139, 148, 158, .12); }
+  .empty { padding: 22px; text-align: center; color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  .form { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .form input, .form select {
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+    padding: 9px 11px; border-radius: 9px; font: inherit; outline: none;
+  }
+  .form input:focus, .form select:focus { border-color: #3a4656; }
+  .form button {
+    background: var(--accent); color: #08111d; border: 0; border-radius: 9px;
+    padding: 9px 14px; font: inherit; font-weight: 650; cursor: pointer;
+  }
+  .alert-box {
+    background: rgba(63, 185, 80, .12); border: 1px solid rgba(63, 185, 80, .3);
+    color: var(--up); padding: 10px 12px; border-radius: 10px; margin: 10px 0; font-size: 13px;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .head-stats { gap: 16px; }
+  }
+
+.btn {
+  display: inline-block; background: var(--accent); color: #08111d;
+  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
+}
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
+.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.scenario h4 { margin: 0 0 6px; font-size: 14px; }
+.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html">FPLC <span>index</span></a>
+    <nav><a href="../../../c/1906/">Counter-Strike 2</a><a href="../../../c/967/">Brawl Stars</a><a href="../../../c/972/">Clash of Clans</a><a href="../../../c/401/">Roblox</a><a href="../../../c/696/">Genshin Impact</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="crumb"><a href="../../../index.html">Обзор</a> / <a href="../"> Brawl Stars</a> / 1310 гемов</div>
+<section class="head">
+  <div>
+    <h1>1310 гемов</h1>
+    <p class="sub">Brawl Stars / Gems · последний снимок 11-29 17:06</p>
+  </div>
+  <div class="head-stats">
+    <div><span>Медиана</span><strong>6792.86 ₽</strong></div>
+    <div><span>p25–p75</span><strong>6364.58 – 7187.25</strong></div>
+    <div><span>Лоты</span><strong>60</strong></div>
+    <div><span>Продавцы</span><strong>56</strong></div>
+  </div>
+</section>
+
+<a class="btn" href="https://t.me/FunPayExtAnalyticBot?start=alert_967_b1ad870aaddd">🔔 Алерт в Telegram</a>
+<p class="note">Бот спросит направление и порог, а потом напишет, когда медиана сегмента его пересечёт.</p>
+
+<svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,4.0 130.0,52.0 258.0,52.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+
+<h3>История</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Снимок</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">Медиана</th><th class="num">Макс</th></tr></thead>
+<tbody><tr>
+          <td>11-29 17:06</td>
+          <td class="num">60</td>
+          <td class="num">56</td>
+          <td class="num">2268.23</td>
+          <td class="num"><strong>6792.86</strong></td>
+          <td class="num">8775.25</td>
+        </tr><tr>
+          <td>11-29 17:03</td>
+          <td class="num">60</td>
+          <td class="num">56</td>
+          <td class="num">2268.23</td>
+          <td class="num"><strong>6792.86</strong></td>
+          <td class="num">8775.25</td>
+        </tr><tr>
+          <td>11-29 16:53</td>
+          <td class="num">60</td>
+          <td class="num">56</td>
+          <td class="num">2268.45</td>
+          <td class="num"><strong>6804.89</strong></td>
+          <td class="num">8775.25</td>
+        </tr></tbody>
+</table></div>
+
+<h3>Сейчас в продаже</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Лот</th><th>Продавец</th><th>Статус</th><th class="num">Наличие</th><th class="num">Цена</th><th></th></tr></thead>
+<tbody><tr>
+          <td class="title">╰┈➤ 1310⭐ ГЕМОВ BRAWL STARS⭐ ВСЕ РЕГИОНЫ ⭐ГДЕ ЦЕНА до 18$⭐ЕСЛИ ЦЕНА ВЫШЕ ПИСАТЬ В ЛС⭐</td>
+          <td>VIPGAMESVIP</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>2268.23 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=65941893" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔥 1310 ГЕМОВ BRAWL STARS 🔥 ВСЕ РЕГИОНЫ 🔥 ГДЕ ЦЕНА17.99$ 🔥 ЕСЛИ ЦЕНА ВЫШЕ УТОЧНИТЕ ЦЕНУ🔥</td>
+          <td>MARKET24H</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>2268.27 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=67673308" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💎 1310 Гемов | ⚡ Мгновенное выполнение ⏱️ | 🌍 Для регионов с ценой 30$ – если выше → лот в описании</td>
+          <td>kabachekt433434</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>3049.98 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=66911255" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔴1310 Гемов | 🧧Мгновенное выполнение | 🏮Для регионов с ценой 30$ — если выше → лот в описании 🌹</td>
+          <td>vanylka</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>3050.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=68296797" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">▫️◽️◻️⬜️1310 ГЕМОВ ★ ЕСЛИ ЦЕНА НЕ БОЛЕЕ 42$ / 4000₽ ★ ЕСЛИ БОЛЬШЕ БЕРИТЕ 2ШТ⬜️◻️◽️▫️</td>
+          <td>RustEva</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>3308.60 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=65166507" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔻✅⎫⎫𒆜1310 Гемов (Если цена 34.99$ ~ Если цена 69.99$ Покупайте х2 лота)𒆜⎧⎧🔻✅</td>
+          <td>Yura09</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>3308.62 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=66396661" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⚔️ 1310 ГЕМОВ ⚔️ 🏆BRAWL STARS🏆⭐ГДЕ ЦЕНА 34.99$⭐ЕСЛИ ЦЕНА 69.98$ ТО БЕРИТЕ 2 ШТ⭐</td>
+          <td>MisterNyamStore</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>3409.37 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=33901323" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">✅1310+131 ГЕМОВ✅🔥ОФИЦИАЛЬНО🔥✅ЕСЛИ ЦЕНА 34.99$✅ЕСЛИ ЦЕНА 69.98$ ТО БЕРИТЕ 2 ШТ✅🔥БЫСТРО🔥</td>
+          <td>ASMLS</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>4069.25 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=49226216" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⭐🔴 1310+131 ГЕМОВ для аккаунтов с ценой 38.99$ / ЕСЛИ 69.99$ ТО БЕРИТЕ 2 ШТ (РОССИЯ +ВСЕ РЕГИ) 🔴⭐</td>
+          <td>Pineapple123456</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>4272.84 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=24935201" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🇺🇦ТОЛЬКО UA⚫️⚫️🌟1310 Гемов / без отката / РФ/РБ ССЫЛКА В ОПИСАНИИ🏆Supercell ID⚫️🇺🇦ТОЛЬКО UA</td>
+          <td>Sellaccount00</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>5388.11 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=54306801" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⭐ 1310 гемов ⭐ Только на UA/KZ аккаунты ⭐ (RU не работают!) ⭐</td>
+          <td>Eresenin</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>5671.92 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=56871056" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">➔ ⬛ 1310 ГЕМОВ ⬛ 69.99$ ⬛ КРИСТАЛЛЫ ⬛ ЛЮБОЙ АККАУНТ ⬛ ЛУЧШАЯ ЦЕНА ⬛ ☚</td>
+          <td>Znats</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6144.57 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=28321462" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔥 1310 Gems для Brawl Stars доступны 🔥 💎 Мгновенная доставка</td>
+          <td>Bigsell1</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6144.58 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=69493859" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔥𝐁𝐫𝐚𝐰𝐥 𝐒𝐭𝐚𝐫𝐬🔥 💎𝟏.𝟑𝟏𝟎 𝐆𝐄𝐌𝐒 НА ВАШ АКК💎 ✔️ЛЮБОЙ РЕГИОН✔️</td>
+          <td>Neyrotoxin</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6267.86 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=35850745" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">✦【 𝐁𝐑𝐀𝐖𝐋 𝐒𝐓𝐀𝐑𝐒 】🧊🥶► 1310 GEMS|ДЛЯ ВСЕХ СТРАН🌏ВЫПОЛНЕНИЕ - 10 МИНУТ❄️</td>
+          <td>Aquvilon</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6345.31 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=43199063" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⚡👑1310 ГЕМОВ💎💎💎👑⚡+ ПОДАРОК🎁🔥ДЛЯ ЛЮБЫХ СТРАН 🚀🚀 ВЫДАЧА ЗА 5 МИНУТ 🌟🌟 НАДЁЖНЫЙ ПРОДАВЕЦ🫡</td>
+          <td>BaronShop</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6371.01 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=29112220" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">[ 1310 ГЕМОВ🍀 ] • БЫСТРОЕ ВЫПОЛНЕНИЕ | З ЗАХОДОМ НА АККАУНТ</td>
+          <td>xBarbosa</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6390.83 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=23438958" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">╰┈➤ 1310 ⭐ ГЕМОВ BRAWL STARS⭐ ВСЕ РЕГИОНЫ ⭐БЕЗ ОЧЕРЕДИ</td>
+          <td>VIPGAMESVIP</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6400.81 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=67116993" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">♦️ 1310 — ГЕМОВ ⚡SUPERSELL ID🔴</td>
+          <td>LiMon699</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6428.17 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=29561247" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⭐️⭐️1310 ГЕМОВ BRAWL STARS⭐️⭐️Со входом в аккаунт | Быстро и официально⭐️⭐️</td>
+          <td>IPoc</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6522.70 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=39615351" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🟢 1310 гемов 🟢 Любая страна 🟢</td>
+          <td>HelloKitty00</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6565.24 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=59737134" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💎 1.310 ГЕМОВ 💎 ◆✔️ ДОСТУПНО ДЛЯ РФ И БР АККАУНТОВ ✔️◆ ⚡️Быстрое выполнение, 100% гарантия⚡️</td>
+          <td>CheapeGameShop</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6565.78 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=21171120" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💎1310 гемов💎 | 💎Любой регион💎 • 💎Быстрое выполнение💎</td>
+          <td>TheCoolMaxLend</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6591.71 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=79588705" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">1310 гемов</td>
+          <td>SerVop1</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6598.78 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=26387201" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🍀🌿🍀1310 Гемов 🍀🌿🍀 Быстро выполнение 🍀🌿🍀 Подойдет для ВСЕХ РЕГИОНОВ🍀🌿🍀</td>
+          <td>m1foman</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6665.28 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=31756815" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🟢1310 ГЕМОВ🟢💖БЫСТРО и ВЕЖЛИВО💖🔒БЕЗОПАСНО🔒✅ЛЮБОЙ РЕГИОН✅</td>
+          <td>uasa2010</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6668.07 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=34605848" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💠1310 ГЕМОВ 🎇❗️ Любой регион (РФ, РБ И ДР.)❗️🚀БЫСТРО🚀✅ОФИЦИАЛЬНО✅⭐ГАРАНТИЯ КАЧЕСТВА💠</td>
+          <td>Asweris</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6684.26 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72908637" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">1310</td>
+          <td>Kebabich</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6711.77 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=16635452" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💛⚡️💛 [ 1310 ГЕМОВ ] 💛⚡️💛 БЫСТРОЕ ВЫПОЛНЕНИЕ | С ЗАХОДОМ НА АККАУНТ 💛⚡️💛</td>
+          <td>frendell</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6763.75 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=26809344" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">▪️◾️◼️⬛️1310 ГЕМОВ ★ 2 минуты 24/7 ★ Круглосуточно⬛️◼️◾️▪️</td>
+          <td>Shop4U</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6792.85 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=31049839" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔫🎉🔥🤖1310 Гемов🎉🔥🤖ПО ВХОДУ🎉🔥🤖ЧЕРЕЗ SUPERCELL ID🎉🔥🤖ДЛЯ ЛЮБОГО РЕГИОНА, ДАЖЕ РФ🎉🔥🤖</td>
+          <td>Killerok1</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6792.86 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=21494883" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⏩⏩🟥🔥𝐁𝐑𝐀𝐖𝐋 𝐒𝐓𝐀𝐑𝐒 1310 ГЕМОВ🔥🟥🌍ДОСТУПНО ДЛЯ ЛЮБОГО РЕГИОНА🌍✅БЕЗОПАСНО✅</td>
+          <td>SendrouShop</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6816.92 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=38259502" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💎⚡ 1310 ГЕМОВ ⚡💎 ОФИЦИАЛЬНО • ЛЮБОЙ АККАУНТ • ВЕСЬ МИР 🌍 🚀 ONLINE 24/7</td>
+          <td>DIma28102</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6847.43 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=68965660" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💲 1310 гемов через официальный магазин в игре</td>
+          <td>simaglobys</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6875.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82549681" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💦💎[ BRAWL STARS ] 1310 ГЕМОВ 💦💎 | ✅ БЕЗОПАСНО ✅</td>
+          <td>Just1ckStore</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6928.72 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=30116717" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⋆˖⁺‧₊☽◯❇️🍏〖 1310 ГЕМОВ 〗☘️НИЗКАЯ ЦЕНА☘️5 МИНУТ☘️ГАРАНТИЯ 100%🍏❇️◯☾₊‧⁺˖⋆</td>
+          <td>PlayNikBrazer</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>6928.72 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=71184335" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">✅1310 ГЕМОВ✅ОФИЦИАЛЬНО✅🌐ДОСТУПНО ДЛЯ ВСЕХ СТРАН🌐✅ДЛЯ РФ и РБ ТОЖЕ✅РОССИЯ✅❗БЫСТРО❗</td>
+          <td>Hoju56785643</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7019.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=29621826" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔴 1310 Гемов | 🧧 Мгновенное выполнение | 🏮 Доступно для всех регионов 🌹</td>
+          <td>vanylka</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7034.90 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=68227175" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">{ 💎 1.310 ГЕМОВ } • БЫСТРОЕ ВЫПОЛНЕНИЕ | С ЗАХОДОМ НА АККАУНТ 💎</td>
+          <td>Silentium18</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7039.82 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=29645294" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🩷🦋 1310 ГЕМОВ 🦋🩷❗️ Любой регион (РФ, РБ И ДР.)❗️🎥ВИДЕО ВЫХОДА🎥🚀БЫСТРО🚀✅ОФИЦИАЛЬНО✅⭐ГАРАНТИЯ⭐</td>
+          <td>Kislyakk</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7089.90 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=68637410" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🧩🌊 1310 ГЕМОВ НА ВАШ АККАУНТ 🧩🌊 ОФИЦИАЛЬНОЕ ПОПОЛНЕНИЕ 🧩🌊</td>
+          <td>ravestore</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7089.90 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=20827505" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⏩⏩ 𝐁𝐑𝐀𝐖𝐋 𝐒𝐓𝐀𝐑𝐒 💜💠 1310 ГЕМОВ 💜💠 | ✅ БЕЗОПАСНО ✅</td>
+          <td>glock35</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7093.69 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=31514739" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔵🔵🔵&lt;&lt; 1310 ▪︎ ГЕМОВ &gt;&gt;🔵🔵🔵</td>
+          <td>RusyaSmile</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7148.68 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=12557711" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💎 1310 Гемов | ⚡ Мгновенное выполнение ⏱️ | 🌍 Доступно для разных регионов</td>
+          <td>kabachekt433434</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7148.68 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=66908378" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">✅⚡ 1310 ▪︎ ГЕМОВ ⚡</td>
+          <td>BestRmtShop</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7148.81 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=19547686" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🟩🟩🟩1310 гемов🟩🟩🟩</td>
+          <td>Scorpions0462</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7302.59 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=16755639" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🍋 1310 ГЕМОВ — МГНОВЕННО В ИНВЕНТАРЬ ⚡ НЕ ЖДИ, ЛУТАЙ 🍋</td>
+          <td>Joizz</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7372.55 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=48650440" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💗BRAWL STARS💎1310 ГЕМОВ💎МОМЕНТАЛЬНАЯ ВЫДАЧА💗ПОЖИЗНЕННАЯ ГАРАНТИЯ💗ДЛЯ РОССИЯ И БЕЛОРУСИ💗</td>
+          <td>FemidaBoost</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7569.90 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=27840354" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🏅СКРИН ВЫХОДА С АККА🏅1310 ГЕМОВ 🏅 ВСЕ РЕГИОНЫ 🏅ГДЕ ЦЕНА 18$ 🏅ЕСЛИ ЦЕНА ВЫШЕ ТО ПИШИТЕ В ЛС🏅</td>
+          <td>eternalwinner</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7698.57 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=67540049" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔥 【•1310 𝐆𝐄𝐌𝐒】Россия + Любая страна/регион (ЛЮБАЯ)💥【через Supercell Store】💎</td>
+          <td>menma888</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>7843.31 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=68034734" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🎁⚡🔴 1310 ГЕМОВ С ЗАХОДОМ НА АККАУНТ ⭐ ОФИЦИАЛЬНЫЙ ДОНАТ 🎁⚡🔴</td>
+          <td>Bigshalkji789</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8064.81 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=14908639" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💣🕷️1310 + 131 Гемов🕷️💣💥Supercell store💥✔Большая Выгода✔</td>
+          <td>wnz1x</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8190.52 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=73902892" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔹💫🔹 1310 ГЕМОВ | ОФИЦИАЛЬНО 🔹💫🔹 РАБОТАЕМ 𝟐𝟒/𝟕 🔹💫🔹</td>
+          <td>QKirillQ</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8233.73 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=24111240" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">▪️◾️◼️⬛️1310 Гемов ★ Быстро выполнение ★ Подойдет для России и РБ⬛️◼️◾️▪️</td>
+          <td>Kutabaru</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8248.47 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=31078692" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⭐⭐ ⚪🔵 [GEMS] 1310 ГЕМОВ 🔵⚪ ⭐⭐</td>
+          <td>MatveyCrueliti</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8358.45 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=33589098" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🔹💠🔹【 1310 ГЕМОВ 】💠【 ЦЕНА В ИГРЕ 34.99$ | 35$ - ЕСЛИ БОЛЬШЕ БЕРИТЕ 2ШТ 】💠【 ЛЮБОЙ РЕГИОН 】🔹💠🔹</td>
+          <td>Krosh777</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8373.85 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=73830216" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🟢1310 ГЕМОВ🟢🚀БЫСТРО🚀🔒БЕЗОПАСНО🔒☑️ЛЮБОЙ РЕГИОН☑️</td>
+          <td>Zopiax</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8471.65 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=35244029" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💗BRAWL STARS💎1310 ГЕМОВ💎МОМЕНТАЛЬНАЯ ВЫДАЧА💗ПОЖИЗНЕННАЯ ГАРАНТИЯ💗ДЛЯ РОССИЯ И БЕЛОРУСИ💗</td>
+          <td>MatveyCrueliti</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8615.41 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=79626632" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">💣🕷️1310 + 131 Гемов🕷️💣💥Supercell store💥✔Большая Выгода✔</td>
+          <td>shevard107</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8652.24 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=43073478" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">✅✅✅ Brawl Stars ✅ 1310 Гемов [ Gems ] ✅ С ЗАХОДОМ НА АККАУНТ ✅ Быстрое выполнение ✅✅✅</td>
+          <td>Spektraaa</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>8775.25 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=28429793" target="_blank" rel="noopener">FunPay</a></td>
+        </tr></tbody>
+</table></div>
+<p class="note">До 100 самых дешёвых активных лотов сегмента.</p>
+</main>
+<footer class="wrap">
+  FPLC · публичные лоты FunPay · обновлено 2026-11-30 00:11 ·
+  <a href="https://t.me/FunPayExtAnalyticBot">бот</a>
+</footer>
+</body>
+</html>

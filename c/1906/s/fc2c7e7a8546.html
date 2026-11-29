@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m4a4 | Злобный даймё (немного поношенное) — FPLC</title>
+<meta name="description" content="История цен: m4a4 | Злобный даймё (немного поношенное).">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0e1116; --panel: #151a21; --panel2: #11161c; --line: #242c37;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --up: #3fb950; --down: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(14, 17, 22, .82); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 18px; }
+  .brand { font-weight: 750; letter-spacing: -.02em; font-size: 18px; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; gap: 15px; overflow-x: auto; scrollbar-width: none; }
+  nav a { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  nav a:hover { color: var(--text); }
+  main { padding: 30px 0 56px; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 0 40px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.03em; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  h3 { font-size: 18px; margin: 34px 0 12px; }
+  .muted, .sub { color: var(--muted); }
+  .sub { margin: 0; font-size: 12px; }
+  .hero { margin: 10px 0 26px; }
+  .hero p { max-width: 640px; color: var(--muted); margin: 6px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .card {
+    display: block; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px; transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: #3a4656; transform: translateY(-1px); }
+  .card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 8px; }
+  .metric span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .metric strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .delta { font-variant-numeric: tabular-nums; font-weight: 650; padding: 4px 9px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+  .delta.up { color: var(--up); background: rgba(63, 185, 80, .12); }
+  .delta.down { color: var(--down); background: rgba(248, 81, 73, .12); }
+  .delta.flat { color: var(--muted); background: rgba(139, 148, 158, .12); }
+  .spark { width: 100%; height: 54px; color: var(--accent); opacity: .9; margin-top: 4px; }
+  .crumb { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .crumb a { color: var(--muted); }
+  .crumb a:hover { color: var(--text); }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+  .head-stats { display: flex; gap: 22px; flex-wrap: wrap; }
+  .head-stats span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .head-stats strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .search {
+    width: 100%; max-width: 420px; margin: 18px 0 10px; padding: 10px 12px;
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--text); font: inherit; outline: none;
+  }
+  .search:focus { border-color: #3a4656; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 650; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.title { max-width: 430px; }
+  td.title a { color: var(--text); }
+  td.title a:hover { color: var(--accent); }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; white-space: nowrap; }
+  .tag.on { color: var(--up); background: rgba(63, 185, 80, .12); }
+  .tag.off { color: var(--muted); background: rgba(139, 148, 158, .12); }
+  .empty { padding: 22px; text-align: center; color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  .form { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .form input, .form select {
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+    padding: 9px 11px; border-radius: 9px; font: inherit; outline: none;
+  }
+  .form input:focus, .form select:focus { border-color: #3a4656; }
+  .form button {
+    background: var(--accent); color: #08111d; border: 0; border-radius: 9px;
+    padding: 9px 14px; font: inherit; font-weight: 650; cursor: pointer;
+  }
+  .alert-box {
+    background: rgba(63, 185, 80, .12); border: 1px solid rgba(63, 185, 80, .3);
+    color: var(--up); padding: 10px 12px; border-radius: 10px; margin: 10px 0; font-size: 13px;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .head-stats { gap: 16px; }
+  }
+
+.btn {
+  display: inline-block; background: var(--accent); color: #08111d;
+  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
+}
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
+.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.scenario h4 { margin: 0 0 6px; font-size: 14px; }
+.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html">FPLC <span>index</span></a>
+    <nav><a href="../../../c/1906/">Counter-Strike 2</a><a href="../../../c/967/">Brawl Stars</a><a href="../../../c/972/">Clash of Clans</a><a href="../../../c/401/">Roblox</a><a href="../../../c/696/">Genshin Impact</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="crumb"><a href="../../../index.html">Обзор</a> / <a href="../"> Counter-Strike 2</a> / m4a4 | Злобный даймё (немного поношенное)</div>
+<section class="head">
+  <div>
+    <h1>m4a4 | Злобный даймё (немного поношенное)</h1>
+    <p class="sub">Counter-Strike 2 / Skins · последний снимок 11-29 17:06</p>
+  </div>
+  <div class="head-stats">
+    <div><span>Медиана</span><strong>549.07 ₽</strong></div>
+    <div><span>p25–p75</span><strong>464.52 – 633.63</strong></div>
+    <div><span>Лоты</span><strong>2</strong></div>
+    <div><span>Продавцы</span><strong>2</strong></div>
+  </div>
+</section>
+
+<a class="btn" href="https://t.me/FunPayExtAnalyticBot?start=alert_1906_fc2c7e7a8546">🔔 Алерт в Telegram</a>
+<p class="note">Бот спросит направление и порог, а потом напишет, когда медиана сегмента его пересечёт.</p>
+
+<svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,52.0 130.0,52.0 258.0,52.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+
+<h3>История</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Снимок</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">Медиана</th><th class="num">Макс</th></tr></thead>
+<tbody><tr>
+          <td>11-29 17:06</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">379.96</td>
+          <td class="num"><strong>549.07</strong></td>
+          <td class="num">718.19</td>
+        </tr><tr>
+          <td>11-29 17:03</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">379.96</td>
+          <td class="num"><strong>549.07</strong></td>
+          <td class="num">718.19</td>
+        </tr><tr>
+          <td>11-29 16:56</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">379.96</td>
+          <td class="num"><strong>549.07</strong></td>
+          <td class="num">718.19</td>
+        </tr></tbody>
+</table></div>
+
+<h3>Сейчас в продаже</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Лот</th><th>Продавец</th><th>Статус</th><th class="num">Наличие</th><th class="num">Цена</th><th></th></tr></thead>
+<tbody><tr>
+          <td class="title">🟣 M4A4 | Злобный даймё</td>
+          <td>lilyas</td>
+          <td><span class="tag off">offline</span></td>
+          <td class="num">1</td>
+          <td class="num"><strong>379.96 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=70588952" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">M4A4 | Злобный даймё + Волк Комбо</td>
+          <td>dmtiriq</td>
+          <td><span class="tag off">offline</span></td>
+          <td class="num">1</td>
+          <td class="num"><strong>718.19 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=42471280" target="_blank" rel="noopener">FunPay</a></td>
+        </tr></tbody>
+</table></div>
+<p class="note">До 100 самых дешёвых активных лотов сегмента.</p>
+</main>
+<footer class="wrap">
+  FPLC · публичные лоты FunPay · обновлено 2026-11-30 00:11 ·
+  <a href="https://t.me/FunPayExtAnalyticBot">бот</a>
+</footer>
+</body>
+</html>

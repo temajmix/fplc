@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPLC — индекс рынка цифровых товаров</title>
+<meta name="description" content="Цены, сегменты и история публичных лотов FunPay.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0e1116; --panel: #151a21; --panel2: #11161c; --line: #242c37;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --up: #3fb950; --down: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(14, 17, 22, .82); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 18px; }
+  .brand { font-weight: 750; letter-spacing: -.02em; font-size: 18px; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; gap: 15px; overflow-x: auto; scrollbar-width: none; }
+  nav a { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  nav a:hover { color: var(--text); }
+  main { padding: 30px 0 56px; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 0 40px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.03em; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  h3 { font-size: 18px; margin: 34px 0 12px; }
+  .muted, .sub { color: var(--muted); }
+  .sub { margin: 0; font-size: 12px; }
+  .hero { margin: 10px 0 26px; }
+  .hero p { max-width: 640px; color: var(--muted); margin: 6px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .card {
+    display: block; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px; transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: #3a4656; transform: translateY(-1px); }
+  .card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 8px; }
+  .metric span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .metric strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .delta { font-variant-numeric: tabular-nums; font-weight: 650; padding: 4px 9px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+  .delta.up { color: var(--up); background: rgba(63, 185, 80, .12); }
+  .delta.down { color: var(--down); background: rgba(248, 81, 73, .12); }
+  .delta.flat { color: var(--muted); background: rgba(139, 148, 158, .12); }
+  .spark { width: 100%; height: 54px; color: var(--accent); opacity: .9; margin-top: 4px; }
+  .crumb { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .crumb a { color: var(--muted); }
+  .crumb a:hover { color: var(--text); }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+  .head-stats { display: flex; gap: 22px; flex-wrap: wrap; }
+  .head-stats span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .head-stats strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .search {
+    width: 100%; max-width: 420px; margin: 18px 0 10px; padding: 10px 12px;
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--text); font: inherit; outline: none;
+  }
+  .search:focus { border-color: #3a4656; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 650; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.title { max-width: 430px; }
+  td.title a { color: var(--text); }
+  td.title a:hover { color: var(--accent); }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; white-space: nowrap; }
+  .tag.on { color: var(--up); background: rgba(63, 185, 80, .12); }
+  .tag.off { color: var(--muted); background: rgba(139, 148, 158, .12); }
+  .empty { padding: 22px; text-align: center; color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  .form { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .form input, .form select {
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+    padding: 9px 11px; border-radius: 9px; font: inherit; outline: none;
+  }
+  .form input:focus, .form select:focus { border-color: #3a4656; }
+  .form button {
+    background: var(--accent); color: #08111d; border: 0; border-radius: 9px;
+    padding: 9px 14px; font: inherit; font-weight: 650; cursor: pointer;
+  }
+  .alert-box {
+    background: rgba(63, 185, 80, .12); border: 1px solid rgba(63, 185, 80, .3);
+    color: var(--up); padding: 10px 12px; border-radius: 10px; margin: 10px 0; font-size: 13px;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .head-stats { gap: 16px; }
+  }
+
+.btn {
+  display: inline-block; background: var(--accent); color: #08111d;
+  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
+}
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
+.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.scenario h4 { margin: 0 0 6px; font-size: 14px; }
+.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">FPLC <span>index</span></a>
+    <nav><a href="c/1906/">Counter-Strike 2</a><a href="c/967/">Brawl Stars</a><a href="c/972/">Clash of Clans</a><a href="c/401/">Roblox</a><a href="c/696/">Genshin Impact</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero">
+  <h1>Индекс рынка цифровых товаров</h1>
+  <p>Цены, сегменты и история публичных лотов FunPay. Смотрим не на отдельный лот, а на рынок целиком.</p>
+  <div class="hero-actions">
+    <a class="btn" href="https://t.me/FunPayExtAnalyticBot">Открыть бота</a>
+    <a class="btn" href="#how" style="background:var(--panel);color:var(--text);border:1px solid var(--line)">Как пользоваться</a>
+  </div>
+</section>
+
+<div class="grid"><a class="card" href="c/1906/">
+  <header>
+    <div>
+      <h2>Counter-Strike 2 <span class="muted">/ Skins</span></h2>
+      <p class="sub">снимок 11-29 17:06</p>
+    </div>
+    <span class="delta flat">+0.0%</span>
+  </header>
+  <div class="metrics">
+    <div class="metric"><span>Медиана</span><strong>469.55 ₽</strong></div>
+    <div class="metric"><span>Лоты</span><strong>3717</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>556</strong></div>
+    <div class="metric"><span>Онлайн</span><strong>80%</strong></div>
+    <div class="metric"><span>Топ-10</span><strong>11%</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>107.94 – 3199.57</strong></div>
+  </div>
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,4.0 27.6,4.0 53.2,47.5 78.8,52.0 104.4,43.8 130.0,37.6 155.6,42.4 181.2,37.1 206.8,37.1 232.4,47.1 258.0,47.1" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+</a><a class="card" href="c/967/">
+  <header>
+    <div>
+      <h2>Brawl Stars <span class="muted">/ Gems</span></h2>
+      <p class="sub">снимок 11-29 17:06</p>
+    </div>
+    <span class="delta up">+0.0%</span>
+  </header>
+  <div class="metrics">
+    <div class="metric"><span>Медиана</span><strong>1264.77 ₽</strong></div>
+    <div class="metric"><span>Лоты</span><strong>1731</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>170</strong></div>
+    <div class="metric"><span>Онлайн</span><strong>96%</strong></div>
+    <div class="metric"><span>Топ-10</span><strong>12%</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>561.63 – 3959.27</strong></div>
+  </div>
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,4.0 30.4,4.3 58.9,38.6 87.3,40.0 115.8,30.8 144.2,37.8 172.7,37.8 201.1,52.0 229.6,40.7 258.0,40.7" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+</a><a class="card" href="c/972/">
+  <header>
+    <div>
+      <h2>Clash of Clans <span class="muted">/ Gems</span></h2>
+      <p class="sub">снимок 11-29 17:06</p>
+    </div>
+    <span class="delta up">+0.0%</span>
+  </header>
+  <div class="metrics">
+    <div class="metric"><span>Медиана</span><strong>1520.17 ₽</strong></div>
+    <div class="metric"><span>Лоты</span><strong>1810</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>202</strong></div>
+    <div class="metric"><span>Онлайн</span><strong>96%</strong></div>
+    <div class="metric"><span>Топ-10</span><strong>11%</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>489.24 – 5141.82</strong></div>
+  </div>
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,52.0 66.0,12.7 130.0,12.6 194.0,4.1 258.0,4.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+</a><a class="card" href="c/401/">
+  <header>
+    <div>
+      <h2>Roblox <span class="muted">/ Accounts</span></h2>
+      <p class="sub">снимок 11-29 17:06</p>
+    </div>
+    <span class="delta down">-0.4%</span>
+  </header>
+  <div class="metrics">
+    <div class="metric"><span>Медиана</span><strong>199.09 ₽</strong></div>
+    <div class="metric"><span>Лоты</span><strong>2910</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>1188</strong></div>
+    <div class="metric"><span>Онлайн</span><strong>73%</strong></div>
+    <div class="metric"><span>Топ-10</span><strong>7%</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>67.21 – 855.40</strong></div>
+  </div>
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,52.0 30.4,52.0 58.9,4.0 87.3,8.6 115.8,13.2 144.2,13.2 172.7,4.5 201.1,8.6 229.6,5.0 258.0,13.2" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+</a><a class="card" href="c/696/">
+  <header>
+    <div>
+      <h2>Genshin Impact <span class="muted">/ Accounts</span></h2>
+      <p class="sub">снимок 11-29 17:07</p>
+    </div>
+    <span class="delta flat">+0.0%</span>
+  </header>
+  <div class="metrics">
+    <div class="metric"><span>Медиана</span><strong>2443.99 ₽</strong></div>
+    <div class="metric"><span>Лоты</span><strong>3518</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>1484</strong></div>
+    <div class="metric"><span>Онлайн</span><strong>52%</strong></div>
+    <div class="metric"><span>Топ-10</span><strong>6%</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>1038.70 – 5059.48</strong></div>
+  </div>
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,52.0 66.0,52.0 130.0,52.0 194.0,52.0 258.0,52.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+</a></div>
+
+<h3>Движения рынка</h3>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Ниша</th><th>Сегмент</th><th class="num">Лоты</th><th class="num">Было</th><th class="num">Стало</th><th class="num">Δ</th></tr></thead>
+    <tbody><tr>
+          <td class="muted">Clash of Clans</td>
+          <td class="title"><a href="c/972/s/813edaeb5c6b.html">200 гемов</a></td>
+          <td class="num">5</td>
+          <td class="num">241.94</td>
+          <td class="num"><strong>231.05</strong></td>
+          <td class="num"><span class="delta down">-4.5%</span></td>
+        </tr></tbody>
+  </table>
+</div>
+
+<h3 id="how">Как этим пользоваться</h3>
+<div class="scenario">
+  <div><h4>Продавцу</h4><p>Открой нишу, найди свой сегмент и сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
+  <div><h4>Оптовику</h4><p>Смотри «Движения рынка»: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
+  <div><h4>Алерты</h4><p>На странице сегмента нажми «Алерт в Telegram». Бот спросит порог и напишет, когда медиана его пересечёт.</p></div>
+</div>
+</main>
+<footer class="wrap">
+  FPLC · публичные лоты FunPay · обновлено 2026-11-30 00:11 ·
+  <a href="https://t.me/FunPayExtAnalyticBot">бот</a>
+</footer>
+</body>
+</html>

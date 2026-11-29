@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR 35–44 · нероленный · 10 000+ прим. — FPLC</title>
+<meta name="description" content="История цен: AR 35–44 · нероленный · 10 000+ прим..">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0e1116; --panel: #151a21; --panel2: #11161c; --line: #242c37;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff;
+    --up: #3fb950; --down: #f85149;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(14, 17, 22, .82); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 18px; }
+  .brand { font-weight: 750; letter-spacing: -.02em; font-size: 18px; }
+  .brand span { color: var(--accent); }
+  nav { display: flex; gap: 15px; overflow-x: auto; scrollbar-width: none; }
+  nav a { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  nav a:hover { color: var(--text); }
+  main { padding: 30px 0 56px; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 0 40px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.03em; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  h3 { font-size: 18px; margin: 34px 0 12px; }
+  .muted, .sub { color: var(--muted); }
+  .sub { margin: 0; font-size: 12px; }
+  .hero { margin: 10px 0 26px; }
+  .hero p { max-width: 640px; color: var(--muted); margin: 6px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .card {
+    display: block; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px; transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: #3a4656; transform: translateY(-1px); }
+  .card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 8px; }
+  .metric span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .metric strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .delta { font-variant-numeric: tabular-nums; font-weight: 650; padding: 4px 9px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+  .delta.up { color: var(--up); background: rgba(63, 185, 80, .12); }
+  .delta.down { color: var(--down); background: rgba(248, 81, 73, .12); }
+  .delta.flat { color: var(--muted); background: rgba(139, 148, 158, .12); }
+  .spark { width: 100%; height: 54px; color: var(--accent); opacity: .9; margin-top: 4px; }
+  .crumb { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .crumb a { color: var(--muted); }
+  .crumb a:hover { color: var(--text); }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+  .head-stats { display: flex; gap: 22px; flex-wrap: wrap; }
+  .head-stats span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .head-stats strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .search {
+    width: 100%; max-width: 420px; margin: 18px 0 10px; padding: 10px 12px;
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--text); font: inherit; outline: none;
+  }
+  .search:focus { border-color: #3a4656; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 650; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.title { max-width: 430px; }
+  td.title a { color: var(--text); }
+  td.title a:hover { color: var(--accent); }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; white-space: nowrap; }
+  .tag.on { color: var(--up); background: rgba(63, 185, 80, .12); }
+  .tag.off { color: var(--muted); background: rgba(139, 148, 158, .12); }
+  .empty { padding: 22px; text-align: center; color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  .form { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  .form input, .form select {
+    background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+    padding: 9px 11px; border-radius: 9px; font: inherit; outline: none;
+  }
+  .form input:focus, .form select:focus { border-color: #3a4656; }
+  .form button {
+    background: var(--accent); color: #08111d; border: 0; border-radius: 9px;
+    padding: 9px 14px; font: inherit; font-weight: 650; cursor: pointer;
+  }
+  .alert-box {
+    background: rgba(63, 185, 80, .12); border: 1px solid rgba(63, 185, 80, .3);
+    color: var(--up); padding: 10px 12px; border-radius: 10px; margin: 10px 0; font-size: 13px;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 23px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .head-stats { gap: 16px; }
+  }
+
+.btn {
+  display: inline-block; background: var(--accent); color: #08111d;
+  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
+}
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
+.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.scenario h4 { margin: 0 0 6px; font-size: 14px; }
+.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html">FPLC <span>index</span></a>
+    <nav><a href="../../../c/1906/">Counter-Strike 2</a><a href="../../../c/967/">Brawl Stars</a><a href="../../../c/972/">Clash of Clans</a><a href="../../../c/401/">Roblox</a><a href="../../../c/696/">Genshin Impact</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="crumb"><a href="../../../index.html">Обзор</a> / <a href="../"> Genshin Impact</a> / AR 35–44 · нероленный · 10 000+ прим.</div>
+<section class="head">
+  <div>
+    <h1>AR 35–44 · нероленный · 10 000+ прим.</h1>
+    <p class="sub">Genshin Impact / Accounts · последний снимок 11-29 17:07</p>
+  </div>
+  <div class="head-stats">
+    <div><span>Медиана</span><strong>457.95 ₽</strong></div>
+    <div><span>p25–p75</span><strong>384.99 – 466.36</strong></div>
+    <div><span>Лоты</span><strong>42</strong></div>
+    <div><span>Продавцы</span><strong>15</strong></div>
+  </div>
+</section>
+
+<a class="btn" href="https://t.me/FunPayExtAnalyticBot?start=alert_696_e99e8e475c07">🔔 Алерт в Telegram</a>
+<p class="note">Бот спросит направление и порог, а потом напишет, когда медиана сегмента его пересечёт.</p>
+
+<svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,52.0 130.0,52.0 258.0,52.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+
+<h3>История</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Снимок</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">Медиана</th><th class="num">Макс</th></tr></thead>
+<tbody><tr>
+          <td>11-29 17:07</td>
+          <td class="num">42</td>
+          <td class="num">15</td>
+          <td class="num">207.74</td>
+          <td class="num"><strong>457.95</strong></td>
+          <td class="num">134394.67</td>
+        </tr><tr>
+          <td>11-29 17:04</td>
+          <td class="num">42</td>
+          <td class="num">15</td>
+          <td class="num">207.74</td>
+          <td class="num"><strong>457.95</strong></td>
+          <td class="num">134394.67</td>
+        </tr><tr>
+          <td>11-29 16:54</td>
+          <td class="num">42</td>
+          <td class="num">15</td>
+          <td class="num">207.74</td>
+          <td class="num"><strong>457.95</strong></td>
+          <td class="num">134394.67</td>
+        </tr></tbody>
+</table></div>
+
+<h3>Сейчас в продаже</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Лот</th><th>Продавец</th><th>Статус</th><th class="num">Наличие</th><th class="num">Цена</th><th></th></tr></thead>
+<tbody><tr>
+          <td class="title">💙  [АВТОВЫДАЧА]  【✦ 18000+ ГЕМОВ 】₊˚⊹♡ БЕЗОПАСНО 【✦ 10200 ЧИСТЫМИ + 8000 В КРУТКАХ 】</td>
+          <td>kITtygal3</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>207.74 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=80198652" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">❄️[17K+ ГЕМОВ] | [150+ КРУТОК] | [ПОЛНАЯ ПЕРЕПРИВЯЗКА] [АВТОМАТИЧЕСКАЯ ВЫДАЧА]❄️</td>
+          <td>Whitekorg</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>250.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=79867390" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⚡АВТОВЫДАЧА⚡🌟🌟【 15.500 ПРИМОГЕМОВ - 10891 ПРИМОГЕМОВ + 29 КРУТКИ 】🌟🌟 №2</td>
+          <td>BoberEbaniy</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>274.95 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=58621109" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⚡АВТОВЫДАЧА⚡🌟🌟【 21.000 ПРИМОГЕМОВ - 12527 ПРИМОГЕМОВ + 53 КРУТКИ 】🌟🌟 №5</td>
+          <td>BoberEbaniy</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>281.06 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=57840814" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|⭐| АВТОВЫДАЧА |⭐| 25200+ГЕМОВ | 18000 ЧИСТЫХ ГЕМОВ И 7200 В КРУТКАХ  |⭐| СТАНДАРТ ЛЕГА НА ВЫБОР |⭐|</td>
+          <td>Stainexx</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>299.39 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=71659003" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|⭐| АВТОВЫДАЧА |⭐| 25200+ГЕМОВ | 18000 ЧИСТЫХ ГЕМОВ И 7200 В КРУТКАХ  |⭐| СТАНДАРТ ЛЕГА НА ВЫБОР |⭐|</td>
+          <td>Stainexx</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>299.99 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=65744393" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">【🔥 30600+ ГЕМОВ ВСЕГО 🔥】➔ 💎 200+ Кр. [21000+ чистых + 9600+ в крутках] 🚀АВТОВЫДАЧА🚀</td>
+          <td>Vaimyr</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>305.50 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83264637" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⚡️АВТОВЫДАЧА⚡️ 28.300+ примогемов 🌟 (16.800 чистых гемов + 11.500 в крутках) 🌟 ВСЕГО 177+ КРУТОК 🌠</td>
+          <td>k0sti4ek</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>359.99 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81392259" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🟣【АВТОВЫДАЧА】🟣【26 300+ ЧИСТЫХ ПРИМОГЕМОВ】🟣【2 + 50+ КРУТОК 【31 200+ В ОБЩЕМ ПРИМОГЕМОВ】🟣</td>
+          <td>bayr9</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>370.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82342561" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">[💙АВТОВЫДАЧА💙]🔥 💎 29 700+ ПРИМОГЕМОВ【18 500+ ЧИСТЫХ ГЕМОВ И 11 200+ В КРУТКАХ】💎 ВСЕГО 185 + КРУТОК💎</td>
+          <td>M4t1e</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>379.99 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=78443659" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">[💙АВТОВЫДАЧА💙]🔥 💎 29 700+ ПРИМОГЕМОВ【18 500+ ЧИСТЫХ ГЕМОВ И 11 200+ В КРУТКАХ】💎 ВСЕГО 185 + КРУТОК💎</td>
+          <td>M4t1e</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>379.99 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=78443652" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🍕🍔🥸 СТАРТОВЫЙ АККАУНТ (14К+ ГЕМОВ / AR 25 -&gt; 40+) ВСЕ ТП И СТАТУИ ⚡️⚡️⚡️ 🍕🍔🥸</td>
+          <td>HIOxaIO</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>400.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82217847" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">Авто-выдача𖤝【Любой персонаж】𖤝 【Всего 170+ КРУТОК 】17.500+ чистых гемов🩵почта Rambler</td>
+          <td>FYHTIX</td>
+          <td><span class="tag off">offline</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>440.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=73967728" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⚡️АВТОВЫДАЧА⚡️ 33.100+ примогемов 🌟 (20.700 чистых гемов + 12.400 в крутках) 🌟 ВСЕГО 207+ КРУТОК 🌠</td>
+          <td>k0sti4ek</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>449.99 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81392263" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">⚡️АВТОВЫДАЧА⚡️ 33.100+ примогемов 🌟 (20.700 чистых гемов + 12.400 в крутках) 🌟 ВСЕГО 207+ КРУТОК 🌠</td>
+          <td>k0sti4ek</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>449.99 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81392260" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 28 589 ГЕМОВ | 18 989 ЧИСТЫХ ГЕМОВ И 9 600 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>451.65 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112719" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 28 613 ГЕМОВ | 18 853 ЧИСТЫХ ГЕМОВ И 9 760 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>451.65 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112058" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 28 874 ГЕМОВ | 18 794 ЧИСТЫХ ГЕМОВ И 10 080 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>453.75 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112729" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 28 868 ГЕМОВ | 18 948 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>453.75 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112168" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 198 ГЕМОВ | 19 278 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>456.90 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112069" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 285 ГЕМОВ | 19 365 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>457.95 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112759" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 333 ГЕМОВ | 19 413 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>457.95 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112740" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 326 ГЕМОВ | 19 406 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>457.95 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112160" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 300 ГЕМОВ | 19 380 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>457.95 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112125" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 316 ГЕМОВ | 19 396 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>457.95 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112114" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 421 ГЕМОВ | 19 501 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>459.01 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112102" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">[🐶ЕВРОПА🐱] 😌 16000+ ПРИМОГЕМОВ 😌 ВСЕГО 98 КРУТОК 🥥</td>
+          <td>ToliaTolia</td>
+          <td><span class="tag off">offline</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>460.06 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=62752675" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 849 ГЕМОВ | 19 609 ЧИСТЫХ ГЕМОВ И 10 240 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>462.16 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112081" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 951 ГЕМОВ | 20 031 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>463.21 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112837" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 29 987 ГЕМОВ | 19 907 ЧИСТЫХ ГЕМОВ И 10 080 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>463.21 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112471" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 30 366 ГЕМОВ | 20 286 ЧИСТЫХ ГЕМОВ И 10 080 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>466.36 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112751" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 30 318 ГЕМОВ | 20 398 ЧИСТЫХ ГЕМОВ И 9 920 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>466.36 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112137" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 30 311 ГЕМОВ | 20 231 ЧИСТЫХ ГЕМОВ И 10 080 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>466.36 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112092" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 30 686 ГЕМОВ | 20 606 ЧИСТЫХ ГЕМОВ И 10 080 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>469.51 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112148" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">|🖤| БЕЗ ОШИБОК | 30 902 ГЕМОВ | 20 822 ЧИСТЫХ ГЕМОВ И 10 080 В КРУТКАХ | СТАНДАРТ ЛЕГА НА ВЫБОР |🖤|</td>
+          <td>Elor1a</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>470.56 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83112075" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🍕🍔🥸 СОЗДАНИЕ АККАУНТА С НУЛЯ (14К+ ГЕМОВ / AR 40+) НА ВАШУ ПОЧТУ С ПО ⚡️⚡️⚡️ 🍕🍔🥸</td>
+          <td>HIOxaIO</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>500.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82296009" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🟨🔥「  АВТОВЫДАЧА 」⚡️🟨⚡️【22 242 ПРИМОГЕМОВ】⚡️🟨⚡️【139+ КРУТОК】⚡️🟨⚡️ 16 002 ЧИСТЫХ | 6240 В КРУТКАХ 🔥🟨</td>
+          <td>iivolker</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>899.00 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72975662" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">🌟🌟🌟40 ЛВЛ🌟ЕВРОПА🌟13636 ПРИМОГЕМОВ🌟4.3М МОНЕТ🌟ПОЛНАЯ ПЕРЕДАЧА 🌟🌟🌟</td>
+          <td>RickGrimesGG</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>2443.99 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=69934787" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">░▒▓█✅ AR 44 🟩【 290+ МОЛИТВ 】🟩 26000+ ПРИМОГЕМОВ 🟩 72 ОБЫЧНЫХ И 26 ИВЕНТ ✅</td>
+          <td>RAGESHONENMARKET</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>134394.67 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81405346" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">░▒▓█✅ AR 44 🟩【 290+ МОЛИТВ 】🟩 26000+ ПРИМОГЕМОВ 🟩 72 ОБЫЧНЫХ И 26 ИВЕНТ ✅</td>
+          <td>RAGESHONENMARKET</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>134394.67 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81405341" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">░▒▓█✅ AR 42 🟩【 240+ МОЛИТВ 】🟩 22000+ ПРИМОГЕМОВ 🟩 61 ОБЫЧНЫХ И 23 ИВЕНТ ✅</td>
+          <td>RAGESHONENMARKET</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>134394.67 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81405339" target="_blank" rel="noopener">FunPay</a></td>
+        </tr><tr>
+          <td class="title">░▒▓█✅ AR 42 🟩【 240+ МОЛИТВ 】🟩 22000+ ПРИМОГЕМОВ 🟩 61 ОБЫЧНЫХ И 23 ИВЕНТ ✅</td>
+          <td>RAGESHONENMARKET</td>
+          <td><span class="tag on">online</span></td>
+          <td class="num">—</td>
+          <td class="num"><strong>134394.67 ₽</strong></td>
+          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81405334" target="_blank" rel="noopener">FunPay</a></td>
+        </tr></tbody>
+</table></div>
+<p class="note">До 100 самых дешёвых активных лотов сегмента.</p>
+</main>
+<footer class="wrap">
+  FPLC · публичные лоты FunPay · обновлено 2026-11-30 00:11 ·
+  <a href="https://t.me/FunPayExtAnalyticBot">бот</a>
+</footer>
+</body>
+</html>
