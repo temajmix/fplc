@@ -5,6 +5,7 @@ import hashlib
 import html
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -560,8 +561,9 @@ def handle_membership(conn, payload: dict) -> None:
     if not chat_id:
         return
     save_env("FPLC_TELEGRAM_CHAT", str(chat_id))
+    gh = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
     result = subprocess.run(
-        ["gh", "secret", "set", "FPLC_TELEGRAM_CHAT", "--repo", "temajmix/fplc",
+        [gh, "secret", "set", "FPLC_TELEGRAM_CHAT", "--repo", "temajmix/fplc",
          "--body", str(chat_id)],
         capture_output=True, text=True, check=False,
     )
