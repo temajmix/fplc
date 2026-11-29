@@ -24,6 +24,8 @@ class Lot:
     online: bool
     side: str
     attrs: dict[str, str] = field(default_factory=dict)
+    segment_key: str = ""
+    segment_label: str = ""
 
 
 def _int_or_none(text: str | None) -> int | None:

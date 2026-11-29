@@ -10,6 +10,7 @@ from . import config
 from .db import connect, save_snapshot, upsert_categories
 from .fetch import fetch_html, make_session
 from .parse import parse_lots
+from .segments import save_segment_stats, segment_for
 
 log = logging.getLogger("fplc.crawl")
 
@@ -23,6 +24,9 @@ def crawl_category(conn, session, category, save_raw: bool = False) -> dict:
     if not lots:
         raise RuntimeError(f"no sale lots parsed for {category.slug}")
 
+    for lot in lots:
+        lot.segment_key, lot.segment_label = segment_for(category.id, lot)
+
     if save_raw:
         config.RAW_DIR.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -31,6 +35,7 @@ def crawl_category(conn, session, category, save_raw: bool = False) -> dict:
         log.info("saved raw html: %s", path)
 
     stats = save_snapshot(conn, category, lots)
+    stats["segments"] = save_segment_stats(conn, category.id, lots, stats["ts"])
     log.info("saved snapshot #%s for %s", stats["snapshot_id"], category.slug)
     return stats
 
@@ -72,7 +77,8 @@ def main(argv: list[str] | None = None) -> int:
             f"lots={stats['lots']} sellers={stats['sellers']} "
             f"median={money(stats['median'])} {stats['currency']} "
             f"new={stats['new_lots']} gone={stats['gone_lots']} "
-            f"up={stats['price_up']} down={stats['price_down']}"
+            f"up={stats['price_up']} down={stats['price_down']} "
+            f"segments={stats.get('segments', 0)}"
         )
         if index < total:
             time.sleep(config.RATE_LIMIT_SECONDS)

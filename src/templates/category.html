@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ category.game }} — FPLC{% endblock %}
+{% block content %}
+<div class="crumb"><a href="{{ url_for('index') }}">Обзор</a> / {{ category.game }} / {{ category.section }}</div>
+
+<section class="head">
+  <div>
+    <h1>{{ category.game }} <span class="muted">/ {{ category.section }}</span></h1>
+    <p class="sub">Снимок {{ snapshot.ts|short_ts }} · {{ snapshot.lots }} лотов · {{ snapshot.sellers }} продавцов</p>
+  </div>
+  <div class="head-stats">
+    <div><span>Медиана</span><strong>{{ snapshot.median|money }} ₽</strong></div>
+    <div><span>p25–p75</span><strong>{{ snapshot.p25|money }} – {{ snapshot.p75|money }}</strong></div>
+    <div><span>Онлайн</span><strong>{{ metrics.online|pct }}</strong></div>
+    <div><span>Топ-10</span><strong>{{ metrics.top10|pct }}</strong></div>
+  </div>
+</section>
+
+{% if delta is not none %}
+  <span class="pill">Δ медианы {{ "%+.1f"|format(delta) }}%</span>
+{% endif %}
+
+{{ sparkline(history)|safe }}
+
+<input id="search" class="search" placeholder="Поиск по сегментам…" autocomplete="off">
+
+{% if segments %}
+<div class="table-wrap">
+  <table id="segments">
+    <thead>
+      <tr>
+        <th>Сегмент</th>
+        <th class="num">Лоты</th>
+        <th class="num">Продавцы</th>
+        <th class="num">Мин</th>
+        <th class="num">p25</th>
+        <th class="num">Медиана</th>
+        <th class="num">p75</th>
+        <th class="num">Макс</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in segments %}
+      <tr>
+        <td class="title"><a href="{{ url_for('segment', cid=category.id, key=s.segment_key) }}">{{ s.label }}</a></td>
+        <td class="num">{{ s.lots }}</td>
+        <td class="num">{{ s.sellers }}</td>
+        <td class="num">{{ s.min_price|money }}</td>
+        <td class="num">{{ s.p25|money }}</td>
+        <td class="num"><strong>{{ s.median|money }}</strong></td>
+        <td class="num">{{ s.p75|money }}</td>
+        <td class="num">{{ s.max_price|money }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="note">Показаны все сегменты последнего снимка ({{ segments_ts|short_ts }}). Нажми на сегмент, чтобы увидеть историю и текущие лоты.</p>
+{% else %}
+<div class="empty">Сегменты ещё не накоплены. Подожди следующий снимок.</div>
+{% endif %}
+
+<script>
+  const input = document.getElementById('search');
+  if (input) {
+    const rows = Array.from(document.querySelectorAll('#segments tbody tr'));
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      for (const row of rows) {
+        row.style.display = !query || row.textContent.toLowerCase().includes(query) ? '' : 'none';
+      }
+    });
+  }
+</script>
+{% endblock %}

@@ -13,8 +13,10 @@
 ## Статус
 
 - Краулер снимает 5 категорий каждые 30 минут (Windows Task Scheduler).
-- SQLite хранит лоты, снимки, события и историю по товарам.
-- Готовы: пульс рынка, товарный индекс, дневной дайджест, HTML-дашборд.
+- SQLite хранит лоты, снимки, события, сегменты и историю по товарам.
+- Веб-продукт: обзор, категории, сегменты, история, текущие лоты, REST API.
+- Алерты в Telegram: форма на странице сегмента + проверка после каждого снимка.
+- Бот: `@FunPayExtAnalyticBot`, канал подключается одной ссылкой.
 - Первые снимки: CS2 Skins, Brawl Stars Gems, Clash of Clans Gems, Roblox Accounts,
   Genshin Impact Accounts.
 
@@ -25,19 +27,25 @@ src/
   config.py     категории, пути, лимиты запросов
   fetch.py      HTTP с ретраями и вежливым rate limit
   parse.py      разбор карточек, фильтр продажа/куплю/аренда
-  db.py         SQLite: лоты, снимки, события, item_stats
-  crawl.py      CLI: снять снимок категорий
+  db.py         SQLite: лоты, снимки, события, item_stats, segment_stats, alerts
+  crawl.py      CLI: снять снимок категорий и посчитать сегменты
+  segments.py   сегментация: AR/примогемы, объём гемов, voice/регион, CS2-скины
+  alerts.py     проверка алертов и отправка в Telegram
   insights.py   пульс рынка: концентрация, онлайн, дельты, дешёвые лоты
   items.py      товарный индекс: цена скина и цена 100 гемов
   report.py     markdown-отчёт по категориям
   digest.py     короткий пост для Telegram
-  telegram.py   отправка дайджеста в канал (env token/chat)
+  telegram.py   бот: setup, discover, set-chat, send, run
   dashboard.py  статический HTML-дашборд
+  web.py        Flask: обзор, категории, сегменты, API, форма алертов
+  templates/    Jinja2-шаблоны веб-продукта
 data/
   market.db     база (не в git)
   raw/          сырой HTML для отладки (не в git)
 reports/        отчёты, дайджест, dashboard.html (не в git)
-run_once.bat    один цикл: crawl → items → insights → report → digest → dashboard
+run_once.bat    один цикл: crawl → alerts → items → insights → report → digest → dashboard
+web.bat         локальный веб-продукт на http://127.0.0.1:8000
+bot.bat         бот в режиме /id и /post
 ```
 
 ## Быстрый старт
@@ -50,9 +58,43 @@ python -m src.insights
 python -m src.items --persist
 python -m src.digest
 python -m src.dashboard
+python -m src.web --port 8000
 ```
 
-Открыть дашборд: `A:\FPLC\reports\dashboard.html`.
+Веб-продукт: `http://127.0.0.1:8000` (или `web.bat`).
+Статический дашборд: `A:\FPLC\reports\dashboard.html`.
+
+## Веб-продукт
+
+- `/` — обзор пяти ниш: медиана, p25–p75, лоты, продавцы, онлайн, топ-10.
+- `/c/<id>` — сегменты категории с поиском.
+- `/c/<id>/s/<key>` — история сегмента, текущие лоты, форма алерта.
+- `/api/overview`, `/api/c/<id>/segments`, `/api/c/<id>/s/<key>` — JSON.
+
+## Алерты и Telegram
+
+Бот: `@FunPayExtAnalyticBot`.
+
+```powershell
+python -m src.telegram --setup      # шаги и ссылка на добавление в канал
+python -m src.telegram --check      # проверить токен и имя бота
+python -m src.telegram --discover   # найти chat_id канала
+python -m src.telegram --set-chat <id>
+python -m src.telegram --send       # опубликовать дайджест
+python -m src.telegram --run        # слушать /id и /post
+```
+
+Алерт создаётся на странице сегмента: направление (ниже/выше), порог в рублях и
+Telegram `chat_id` (узнать у `@userinfobot`). Проверка — после каждого снимка,
+не чаще раза в 6 часов.
+
+```powershell
+python -m src.alerts --list
+python -m src.alerts --check --dry-run
+python -m src.alerts --check
+```
+
+Токен и chat_id лежат в `A:\FPLC\.env` (в git не попадают).
 
 ## Планировщик
 
@@ -93,9 +135,17 @@ schtasks /Delete /TN "FPLC Snapshot" /F   # остановить сбор
 
 ## Дальше
 
-1. Неделя: 5–8 категорий, ежедневный дайджест, публичный Telegram-канал.
-2. Месяц: сайт с историей по товарам (SEO-страницы), алерты, платный тариф.
-3. Квартал: API, B2B-отчёты оптовикам и студиям, партнёрки поставщиков.
+1. Неделя: 8–10 категорий, авторизация, деплой на VPS, публичный URL вместо localhost.
+2. Месяц: платный тариф (Telegram Stars / ЮKassa), API-ключи, B2B-отчёты.
+3. Квартал: партнёрки поставщиков, white-label, вторая площадка (Playerok).
+
+## Ограничения текущего MVP
+
+- Веб-сервер локальный (`127.0.0.1:8000`), без авторизации и платежей.
+- Алерты принимают `chat_id` вручную; пользователи ещё не заведены в БД.
+- Flask dev server не предназначен для продакшена — перед деплоем нужен gunicorn/waitress
+  и reverse proxy.
+- Бот работает в polling-режиме; для продакшена нужен webhook или постоянный процесс.
 
 ## Монетизация
 

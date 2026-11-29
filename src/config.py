@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -6,6 +7,7 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 REPORTS_DIR = ROOT / "reports"
 DB_PATH = DATA_DIR / "market.db"
+PUBLIC_URL = os.environ.get("FPLC_PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/")
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

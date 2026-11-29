@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}FPLC — индекс рынка{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Индекс рынка цифровых товаров</h1>
+  <p>Цены, сегменты и история публичных лотов FunPay. Смотрим не на отдельный лот, а на рынок целиком.</p>
+</section>
+
+<div class="grid">
+{% for card in cards %}
+  <a class="card" href="{{ url_for('category', cid=card.category.id) }}">
+    <header>
+      <div>
+        <h2>{{ card.category.game }} <span class="muted">/ {{ card.category.section }}</span></h2>
+        <p class="sub">снимок {{ card.snapshot.ts|short_ts }}</p>
+      </div>
+      {% if card.delta is not none %}
+        <span class="delta {{ 'up' if card.delta > 0 else 'down' if card.delta < 0 else 'flat' }}">{{ "%+.1f"|format(card.delta) }}%</span>
+      {% else %}
+        <span class="delta flat">—</span>
+      {% endif %}
+    </header>
+    <div class="metrics">
+      <div class="metric"><span>Медиана</span><strong>{{ card.snapshot.median|money }} ₽</strong></div>
+      <div class="metric"><span>Лоты</span><strong>{{ card.snapshot.lots }}</strong></div>
+      <div class="metric"><span>Продавцы</span><strong>{{ card.snapshot.sellers }}</strong></div>
+      <div class="metric"><span>Онлайн</span><strong>{{ card.metrics.online|pct }}</strong></div>
+      <div class="metric"><span>Топ-10</span><strong>{{ card.metrics.top10|pct }}</strong></div>
+      <div class="metric"><span>p25–p75</span><strong>{{ card.snapshot.p25|money }} – {{ card.snapshot.p75|money }}</strong></div>
+    </div>
+    {{ sparkline(card.history)|safe }}
+  </a>
+{% endfor %}
+</div>
+
+<p class="note">Медиана — по активным лотам продажи. «Куплю» и аренда отфильтрованы. История копится каждые 30 минут.</p>
+{% endblock %}

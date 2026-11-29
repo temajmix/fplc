@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+.env
 data/market.db
 data/market.db-*
 data/raw/

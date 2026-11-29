@@ -50,6 +50,8 @@ CREATE TABLE IF NOT EXISTS lots (
     qty INTEGER,
     online INTEGER NOT NULL DEFAULT 0,
     side TEXT,
+    segment_key TEXT,
+    segment_label TEXT,
     attrs_json TEXT,
     first_seen TEXT NOT NULL,
     last_seen TEXT NOT NULL,
@@ -81,18 +83,49 @@ CREATE TABLE IF NOT EXISTS item_stats (
     max_price REAL
 );
 
+CREATE TABLE IF NOT EXISTS segment_stats (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts TEXT NOT NULL,
+    category_id INTEGER NOT NULL,
+    segment_key TEXT NOT NULL,
+    label TEXT,
+    lots INTEGER NOT NULL,
+    sellers INTEGER NOT NULL,
+    min_price REAL,
+    p25 REAL,
+    median REAL,
+    p75 REAL,
+    max_price REAL,
+    currency TEXT
+);
+
+CREATE TABLE IF NOT EXISTS alerts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_ts TEXT NOT NULL,
+    chat_id TEXT NOT NULL,
+    category_id INTEGER NOT NULL,
+    segment_key TEXT NOT NULL,
+    direction TEXT NOT NULL,
+    threshold REAL NOT NULL,
+    active INTEGER NOT NULL DEFAULT 1,
+    last_fired_ts TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_alerts_active ON alerts(active);
+
 CREATE INDEX IF NOT EXISTS idx_snapshots_cat_id ON snapshots(category_id, id DESC);
 CREATE INDEX IF NOT EXISTS idx_lots_cat_active ON lots(category_id, active);
 CREATE INDEX IF NOT EXISTS idx_events_cat_ts ON lot_events(category_id, ts);
 CREATE INDEX IF NOT EXISTS idx_item_stats_key ON item_stats(category_id, item_key, ts);
+CREATE INDEX IF NOT EXISTS idx_segment_stats_key ON segment_stats(category_id, segment_key, ts);
 """
 
 LOT_UPSERT = """
 INSERT INTO lots (
     category_id, offer_id, seller_id, seller_name, seller_reviews, seller_age,
-    title, price, first_price, currency, qty, online, side, attrs_json,
-    first_seen, last_seen, active
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    title, price, first_price, currency, qty, online, side,
+    segment_key, segment_label, attrs_json, first_seen, last_seen, active
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
 ON CONFLICT(category_id, offer_id) DO UPDATE SET
     seller_id = excluded.seller_id,
     seller_name = excluded.seller_name,
@@ -104,6 +137,8 @@ ON CONFLICT(category_id, offer_id) DO UPDATE SET
     qty = excluded.qty,
     online = excluded.online,
     side = excluded.side,
+    segment_key = excluded.segment_key,
+    segment_label = excluded.segment_label,
     attrs_json = excluded.attrs_json,
     last_seen = excluded.last_seen,
     active = 1
@@ -117,9 +152,10 @@ def connect(path: Path | str = DB_PATH) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(lots)")}
-    if "side" not in columns:
-        conn.execute("ALTER TABLE lots ADD COLUMN side TEXT")
-        conn.commit()
+    for column in ("side", "segment_key", "segment_label"):
+        if column not in columns:
+            conn.execute(f"ALTER TABLE lots ADD COLUMN {column} TEXT")
+    conn.commit()
     return conn
 
 
@@ -209,6 +245,7 @@ def save_snapshot(conn: sqlite3.Connection, category: Category, lots: list[Lot],
             category.id, lot.offer_id, lot.seller_id, lot.seller_name,
             lot.seller_reviews, lot.seller_age, lot.title, lot.price,
             lot.price, lot.currency, lot.qty, int(lot.online), lot.side,
+            lot.segment_key, lot.segment_label,
             json.dumps(lot.attrs, ensure_ascii=False), ts, ts,
         )
         for lot in lots

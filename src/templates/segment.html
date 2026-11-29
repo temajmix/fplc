@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ label }} — FPLC{% endblock %}
+{% block content %}
+<div class="crumb">
+  <a href="{{ url_for('index') }}">Обзор</a> /
+  <a href="{{ url_for('category', cid=category.id) }}">{{ category.game }}</a> /
+  {{ label }}
+</div>
+
+<section class="head">
+  <div>
+    <h1>{{ label }}</h1>
+    <p class="sub">{{ category.game }} / {{ category.section }} · последний снимок {{ latest.ts|short_ts }}</p>
+  </div>
+  <div class="head-stats">
+    <div><span>Медиана</span><strong>{{ latest.median|money }} ₽</strong></div>
+    <div><span>p25–p75</span><strong>{{ latest.p25|money }} – {{ latest.p75|money }}</strong></div>
+    <div><span>Лоты</span><strong>{{ latest.lots }}</strong></div>
+    <div><span>Продавцы</span><strong>{{ latest.sellers }}</strong></div>
+  </div>
+</section>
+
+{{ sparkline(medians)|safe }}
+
+<h3>Алерт в Telegram</h3>
+{% if request.args.get('alert') %}
+<div class="alert-box">Алерт создан. Проверим его после следующего снимка.</div>
+{% endif %}
+<form class="form" method="post" action="{{ url_for('create_alert_route') }}">
+  <input type="hidden" name="category_id" value="{{ category.id }}">
+  <input type="hidden" name="segment_key" value="{{ key }}">
+  <select name="direction">
+    <option value="below">медиана ниже</option>
+    <option value="above">медиана выше</option>
+  </select>
+  <input name="threshold" type="number" step="0.01" min="0.01" placeholder="цена, ₽" required>
+  <input name="chat_id" placeholder="Telegram chat_id" required>
+  <button type="submit">Создать алерт</button>
+</form>
+<p class="note">chat_id можно узнать у @userinfobot. Проверка — после каждого снимка, не чаще раза в 6 часов.</p>
+
+<h3>История</h3>
+{% if history|length > 1 %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Снимок</th>
+        <th class="num">Лоты</th>
+        <th class="num">Продавцы</th>
+        <th class="num">Мин</th>
+        <th class="num">Медиана</th>
+        <th class="num">Макс</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in history|reverse %}
+      <tr>
+        <td>{{ row.ts|short_ts }}</td>
+        <td class="num">{{ row.lots }}</td>
+        <td class="num">{{ row.sellers }}</td>
+        <td class="num">{{ row.min_price|money }}</td>
+        <td class="num"><strong>{{ row.median|money }}</strong></td>
+        <td class="num">{{ row.max_price|money }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty">История только началась — будет больше снимков через полчаса.</div>
+{% endif %}
+
+<h3>Сейчас в продаже</h3>
+{% if lots %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Лот</th>
+        <th>Продавец</th>
+        <th>Статус</th>
+        <th class="num">Наличие</th>
+        <th class="num">Цена</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for lot in lots %}
+      <tr>
+        <td class="title">{{ lot.title }}</td>
+        <td>{{ lot.seller_name }}</td>
+        <td>{% if lot.online %}<span class="tag on">online</span>{% else %}<span class="tag off">offline</span>{% endif %}</td>
+        <td class="num">{{ lot.qty if lot.qty is not none else "—" }}</td>
+        <td class="num"><strong>{{ lot.price|money }} ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id={{ lot.offer_id }}" target="_blank" rel="noopener">FunPay</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="note">Показаны до 100 самых дешёвых активных лотов сегмента.</p>
+{% else %}
+<div class="empty">Сейчас в этом сегменте нет активных лотов.</div>
+{% endif %}
+{% endblock %}
