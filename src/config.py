@@ -42,7 +42,9 @@ class Category:
 CATEGORIES = (
     Category(1906, "Counter-Strike 2", "Skins", "lots"),
     Category(967, "Brawl Stars", "Gems", "lots"),
+    Category(972, "Clash of Clans", "Gems", "lots"),
     Category(401, "Roblox", "Accounts", "lots"),
+    Category(696, "Genshin Impact", "Accounts", "lots"),
 )
 
 CATEGORY_BY_ID = {category.id: category for category in CATEGORIES}
