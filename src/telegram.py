@@ -869,11 +869,6 @@ def handle_membership(conn, payload: dict) -> None:
 
 def run_bot() -> None:
     load_env()
-    try:
-        configure_bot()
-        print("bot profile configured")
-    except SystemExit as error:
-        print("configure failed:", error)
     conn = connect()
     offset = STATE.get("offset")
     print("FPLC bot is running. Commands: /market /top /check /calc /alerts /site /help")
