@@ -31,6 +31,7 @@ src/
   items.py      товарный индекс: цена скина и цена 100 гемов
   report.py     markdown-отчёт по категориям
   digest.py     короткий пост для Telegram
+  telegram.py   отправка дайджеста в канал (env token/chat)
   dashboard.py  статический HTML-дашборд
 data/
   market.db     база (не в git)
