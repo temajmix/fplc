@@ -51,8 +51,34 @@ gh secret list --repo temajmix/fplc
 ## Локальный бот
 
 `bot.bat` (или Startup `FPLC Bot.bat`) поднимает интерактивного бота:
-`/market`, `/top`, `/alerts`, `/help`. Он нужен для команд и алертов; сводка в
+`/market`, `/top`, `/check`, `/calc`, `/alerts`, `/help`. Он нужен для команд и алертов; сводка в
 канал от него не зависит.
+
+## VPS
+
+Бот и алерты живут на VPS `157.228.189.201` (тот же, что Azurite; отдельный
+`/opt/fplc`, без вмешательства в Azurite).
+
+- `fplc-bot.service` — бот 24/7, `Restart=always`.
+- `fplc-hourly.timer` — каждый час: crawl всех 5 категорий + проверка алертов.
+- Диск: ~440 МБ свободно, поэтому сайт на VPS не генерируется — только бот,
+  сбор и алерты; сайт публикует GitHub Actions.
+- Сводку в канал отправляет GitHub Actions (4 категории). VPS-данные (5 категорий)
+  используются ботом и алертами.
+
+Проверка:
+
+```bash
+ssh -i ~/.ssh/azurite_deploy_20261027 root@157.228.189.201 \
+  "systemctl status fplc-bot fplc-hourly.timer --no-pager; tail -20 /opt/fplc/logs/crawl.log"
+```
+
+Перезапуск после обновления кода:
+
+```bash
+scp -i ~/.ssh/azurite_deploy_20261027 src/telegram.py root@157.228.189.201:/opt/fplc/src/
+ssh -i ~/.ssh/azurite_deploy_20261027 root@157.228.189.201 "systemctl restart fplc-bot"
+```
 
 ## Если GitHub перестанет пускать FunPay
 

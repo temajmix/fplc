@@ -9,6 +9,15 @@
 - Бот: https://t.me/FunPayExtAnalyticBot
 - Облако и секреты: [docs/cloud.md](docs/cloud.md)
 
+## Архитектура
+
+| Часть | Где | Живёт без ПК |
+|---|---|---|
+| Сайт | GitHub Pages, ветка `gh-pages` | да |
+| Сбор + часовая сводка | GitHub Actions, `.github/workflows/hourly.yml` | да |
+| Бот, алерты и сбор 5 категорий | VPS `157.228.189.201`, systemd `fplc-bot` + `fplc-hourly.timer` | да |
+| Локальная копия для разработки | `A:\FPLC` | — |
+
 ## Зачем
 
 - Автоматизация лотов уже занята бесплатными ботами (Cardinal и клоны).
@@ -74,10 +83,14 @@ python -m src.web --port 8010
 
 ## Веб-продукт
 
-- `/` — обзор пяти ниш: медиана, p25–p75, лоты, продавцы, онлайн, топ-10.
-- `/c/<id>` — сегменты категории с поиском.
-- `/c/<id>/s/<key>` — история сегмента, текущие лоты, форма алерта.
-- `/api/overview`, `/api/c/<id>/segments`, `/api/c/<id>/s/<key>` — JSON.
+- `/` — обзор ниш, инструменты, движения рынка, «как пользоваться».
+- `/games/` — каталог игр с фильтром.
+- `/c/<id>/` — ниша: график медианы, сегменты, топ продавцов.
+- `/c/<id>/s/<slug>.html` — сегмент: график, история, текущие лоты, алерт.
+- `/tools/check/` — проверка цены: p25 / медиана / p75 и вердикт.
+- `/tools/calc/` — калькулятор маржи: комиссия, налог, чистая прибыль.
+- `/market/`, `/search/`, `/about/`, `/faq/`, `/api/` — рынок, поиск, описание, FAQ, JSON API.
+- `sitemap.xml`, `robots.txt`, `404.html` — SEO и служебные страницы.
 
 ## Алерты и Telegram
 
@@ -89,12 +102,16 @@ python -m src.telegram --check      # проверить токен и имя б
 python -m src.telegram --discover   # найти chat_id канала
 python -m src.telegram --set-chat <id>
 python -m src.telegram --send       # опубликовать дайджест
-python -m src.telegram --run        # слушать /id и /post
+python -m src.telegram --run        # слушать команды
 ```
 
-Алерт создаётся на странице сегмента: направление (ниже/выше), порог в рублях и
-Telegram `chat_id` (узнать у `@userinfobot`). Проверка — после каждого снимка,
-не чаще раза в 6 часов.
+Команды: `/market`, `/top`, `/check`, `/calc`, `/alerts`, `/help`.
+
+Добавление в канал: `https://t.me/FunPayExtAnalyticBot?startchannel=true`.
+Бот сам сохранит `chat_id`, поставит секрет GitHub и пришлёт первую сводку.
+
+Алерт создаётся на странице сегмента или через бота: направление (ниже/выше),
+порог в рублях. Проверка — после каждого снимка, не чаще раза в 6 часов.
 
 ```powershell
 python -m src.alerts --list
@@ -106,12 +123,18 @@ python -m src.alerts --check
 
 ## Планировщик
 
-Задача `FPLC Snapshot` запускает `run_once.bat` каждые 30 минут.
+- **Облако:** GitHub Actions `hourly.yml` каждый час собирает 4 категории (Roblox
+  с зарубежного IP отдаёт 404), публикует сайт в `gh-pages` и отправляет сводку в канал.
+- **VPS:** `fplc-hourly.timer` каждый час собирает все 5 категорий и проверяет
+  алерты; `fplc-bot.service` держит бота 24/7.
 
 ```powershell
-schtasks /Query /TN "FPLC Snapshot"
-schtasks /Delete /TN "FPLC Snapshot" /F   # остановить сбор
+gh run list --repo temajmix/fplc --limit 3
+ssh -i C:\Users\artem\.ssh\azurite_deploy_20261027 root@157.228.189.201 `
+  "systemctl status fplc-bot fplc-hourly.timer --no-pager"
 ```
+
+Локальная задача `FPLC Snapshot` больше не нужна и отключена.
 
 ## Что уже считается
 
@@ -150,10 +173,12 @@ schtasks /Delete /TN "FPLC Snapshot" /F   # остановить сбор
 ## Ограничения текущего MVP
 
 - Веб-сервер локальный (`127.0.0.1:8010`), без авторизации и платежей.
-- Алерты принимают `chat_id` вручную; пользователи ещё не заведены в БД.
-- Flask dev server не предназначен для продакшена — перед деплоем нужен gunicorn/waitress
-  и reverse proxy.
-- Бот работает в polling-режиме; для продакшена нужен webhook или постоянный процесс.
+- VPS занят Azurite: свободно ~440 МБ, поэтому на нём только бот, сбор и алерты,
+  без генерации сайта.
+- В облаке 4 категории: Roblox Accounts отдаёт 404 с зарубежного IP; на VPS все 5.
+- Flask dev server не предназначен для продакшена — перед публичным запуском нужен
+  gunicorn/waitress и reverse proxy.
+- Платежи и подписки ещё не подключены.
 
 ## Монетизация
 
