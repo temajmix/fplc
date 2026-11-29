@@ -148,7 +148,7 @@ def setup_help() -> None:
     print("4. Запусти: python -m src.telegram --discover")
     print("5. Привяжи канал: python -m src.telegram --set-chat <chat_id>")
     print("6. Опубликуй дайджест: python -m src.telegram --send")
-    print("Дальше: python -m src.telegram --run — команды /market /top /alerts /help.")
+    print("Дальше: python -m src.telegram --run — команды /market /top /check /calc /alerts /help.")
 
 
 # ---------------------------------------------------------------------------
@@ -717,7 +717,7 @@ def run_bot() -> None:
     load_env()
     conn = connect()
     offset = None
-    print("FPLC bot is running. Commands: /market /top /alerts /help")
+    print("FPLC bot is running. Commands: /market /top /check /calc /alerts /help")
     while True:
         try:
             params = {
