@@ -1,0 +1,16 @@
+{
+  "key": "desert eagle|serpent strike|после полевых испытаний",
+  "label": "desert eagle | Serpent Strike (после полевых испытаний)",
+  "history": [
+    {
+      "ts": "2026-11-29T18:15:22+00:00",
+      "lots": 2,
+      "sellers": 2,
+      "min": 57.99776,
+      "p25": 65.74536675,
+      "median": 73.4929735,
+      "p75": 81.24058025,
+      "max": 88.988187
+    }
+  ]
+}

@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>voice · микс — FPLC</title>
+<meta name="description" content="История цен: voice · микс.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>:root {
+  --paper: #D8D5CF;
+  --paper-2: #E7E4DD;
+  --white: #F7F5F0;
+  --ink: #111111;
+  --ink-2: #2C2C2C;
+  --muted: #6B6B6B;
+  --rule: #B7B2A9;
+  --red: #D32F2F;
+  --red-dark: #A52121;
+  --dark: #101010;
+  --dark-2: #1B1B1B;
+  --line: #B7B2A9;
+  --accent: #D32F2F;
+  --up: #111111;
+  --down: #D32F2F;
+  --font-display: "Prata", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button, input, select { font: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+main { flex: 1 0 auto; padding: 0 0 64px; }
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 20px; }
+.brand {
+  font-family: var(--font-display);
+  font-size: 25px; line-height: 1; letter-spacing: -.02em;
+}
+.brand-dot { color: var(--red); }
+nav { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+nav a {
+  color: var(--ink-2); font-size: 13px; white-space: nowrap;
+  border-bottom: 1px solid transparent; padding-bottom: 2px;
+}
+nav a:hover { border-color: var(--ink); }
+
+/* Cover spread */
+.cover {
+  margin: 24px 0 40px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.cover-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  min-height: max(620px, calc(100vh - 130px));
+}
+.cover-copy {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 64px 52px 48px 64px;
+  border-right: 1px solid var(--ink);
+}
+.cover-rule {
+  position: absolute; left: 0; top: 64px;
+  width: 8px; height: 124px; background: var(--red);
+}
+.cover-kicker { margin: 0 0 22px; color: var(--muted); font-size: 13px; }
+.cover h1 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(62px, 7.4vw, 112px);
+  line-height: .88; letter-spacing: -.035em;
+  margin: 0 0 26px;
+}
+.cover-lead {
+  margin: 0 0 28px; max-width: 35ch;
+  color: var(--ink-2); font-size: 19px; line-height: 1.5;
+}
+.cover-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+.cover-example {
+  margin: 0 0 24px; padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  max-width: 42ch; color: var(--muted); font-size: 13px;
+}
+.cover-example p { margin: 0; color: var(--muted); font-size: 13px; }
+.cover-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: auto; }
+.legend-item { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); font-size: 12px; }
+.legend-item i { width: 10px; height: 10px; background: var(--c); border: 1px solid var(--ink); box-shadow: inset 0 0 0 2px rgba(17,17,17,.12); }
+.cover-visual {
+  position: relative; overflow: hidden; background: var(--dark);
+  min-height: 520px;
+}
+#hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cover-visual::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 32%);
+}
+.cover-index {
+  position: absolute; left: 22px; bottom: 6px; z-index: 2;
+  font-family: var(--font-display); font-size: clamp(76px, 9vw, 148px);
+  line-height: .8; color: var(--red); pointer-events: none;
+}
+.cover-fig {
+  position: absolute; right: 22px; bottom: 20px; z-index: 2;
+  max-width: 220px; color: #CFCAC1; font-size: 11px; line-height: 1.45;
+  text-align: right; pointer-events: none;
+}
+.hero-toggle {
+  position: absolute; top: 18px; right: 18px; z-index: 3;
+  background: transparent; border: 1px solid #5A5A5A; color: #E8E4DB;
+  padding: 7px 10px; cursor: pointer; font-size: 12px;
+}
+.hero-toggle:hover { border-color: var(--red); color: #F2A6A6; }
+.hero-tip {
+  position: absolute; z-index: 4; pointer-events: none;
+  padding: 6px 9px; background: var(--white); color: var(--ink);
+  font-size: 12px; opacity: 0; transform: translate(-50%, -130%);
+  transition: opacity .15s ease; white-space: nowrap;
+}
+.hero-tip.show { opacity: 1; }
+.cover-copy > * { animation: cover-in .7s cubic-bezier(.22,.61,.36,1) both; }
+.cover-copy > *:nth-child(2) { animation-delay: .05s; }
+.cover-copy > *:nth-child(3) { animation-delay: .1s; }
+.cover-copy > *:nth-child(4) { animation-delay: .15s; }
+.cover-copy > *:nth-child(5) { animation-delay: .2s; }
+.cover-copy > *:nth-child(6) { animation-delay: .25s; }
+.cover-copy > *:nth-child(7) { animation-delay: .3s; }
+@keyframes cover-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Type */
+h1 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: 48px; line-height: 1.06; letter-spacing: -.025em;
+  margin: 0 0 8px;
+}
+h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.02em; }
+h3 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: 30px; line-height: 1.15;
+  margin: 48px 0 16px; padding-top: 14px;
+  border-top: 1px solid var(--ink);
+}
+h3::before {
+  content: ""; display: inline-block;
+  width: 8px; height: 8px; margin-right: 10px;
+  background: var(--red); vertical-align: middle;
+}
+.muted, .sub { color: var(--muted); }
+.sub { margin: 0; font-size: 12px; }
+.note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--white);
+  border: 1px solid var(--ink); border-radius: 0;
+  padding: 12px 18px; font-size: 14px; font-weight: 500; line-height: 1;
+  cursor: pointer; transition: background .18s, color .18s, border-color .18s, transform .12s;
+}
+.btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 10px; align-items: center; }
+
+/* Cards */
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin: 24px 0 8px; }
+.card {
+  grid-column: span 4; display: block;
+  background: var(--white); border: 1px solid var(--ink);
+  padding: 22px; transition: transform .18s ease, border-color .18s ease;
+}
+.card:nth-child(1), .card:nth-child(2) { grid-column: span 6; }
+.grid-4 .card:nth-child(3), .grid-4 .card:nth-child(4) { grid-column: span 6; }
+.card:hover { transform: translateY(-2px); border-color: var(--red); }
+.card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.card h2 { font-size: 25px; line-height: 1.1; margin: 0 0 4px; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 8px; }
+.metric span { display: block; color: var(--muted); font-size: 11px; line-height: 1.3; }
+.metric strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+.delta {
+  font-size: 12px; font-variant-numeric: tabular-nums;
+  border: 1px solid currentColor; padding: 3px 7px; white-space: nowrap;
+}
+.delta.up { color: var(--ink); }
+.delta.down { color: var(--red); }
+.delta.flat { color: var(--muted); }
+.spark { width: 100%; height: 48px; color: var(--ink); margin-top: 8px; }
+
+/* Breadcrumbs and page head */
+.crumb { color: var(--muted); font-size: 12px; margin: 22px 0 16px; }
+.crumb a { border-bottom: 1px solid transparent; }
+.crumb a:hover { border-color: var(--ink); }
+.head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 24px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.head-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+.head-stats span { display: block; color: var(--muted); font-size: 11px; line-height: 1.3; }
+.head-stats strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+
+/* Forms */
+.search {
+  width: 100%; max-width: 440px; margin: 18px 0 12px;
+  padding: 10px 12px; background: var(--white); color: var(--ink);
+  border: 1px solid var(--ink); border-radius: 0; outline: none;
+}
+.search:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.tool-card {
+  background: var(--white); border: 1px solid var(--ink);
+  padding: 28px; max-width: 820px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field span { color: var(--muted); font-size: 12px; }
+.field input, .field select, .form input, .form select {
+  background: var(--white); border: 1px solid var(--ink); color: var(--ink);
+  padding: 10px 12px; border-radius: 0; outline: none;
+}
+.field input:focus, .field select:focus, .form input:focus, .form select:focus {
+  outline: 2px solid var(--red); outline-offset: 1px;
+}
+.form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.form button { border-radius: 0; }
+.result {
+  margin-top: 16px; padding: 16px;
+  background: var(--paper); border: 1px solid var(--ink);
+}
+.result.good { border-left: 6px solid var(--ink); }
+.result.warn { border-left: 6px solid var(--red); }
+.result.bad { border-left: 6px solid var(--red); }
+.result h3 { margin: 0 0 6px; padding: 0; border: 0; font-size: 22px; }
+.result h3::before { display: none; }
+.big { font-family: var(--font-display); font-size: 44px; line-height: 1; margin: 6px 0; }
+.meter { height: 8px; background: var(--paper-2); border: 1px solid var(--ink); overflow: hidden; margin: 10px 0; }
+.meter > i { display: block; height: 100%; background: var(--red); }
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto; background: var(--white);
+  border: 1px solid var(--ink);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+th {
+  color: var(--muted); font-size: 11px; font-weight: 600;
+  border-bottom: 1px solid var(--ink); white-space: nowrap;
+}
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--paper-2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.title { max-width: 430px; }
+td.title a:hover { color: var(--red); border-bottom: 1px solid var(--red); }
+.tag { display: inline-block; padding: 2px 6px; font-size: 10px; border: 1px solid currentColor; }
+.tag.on { color: var(--ink); }
+.tag.off { color: var(--muted); }
+.pill { display: inline-block; padding: 3px 7px; border: 1px solid var(--ink); font-size: 11px; }
+.pill:hover { background: var(--ink); color: var(--white); }
+
+/* Tools and scenarios */
+.tool-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--ink); background: var(--white);
+}
+.tool { padding: 20px; border-right: 1px solid var(--ink); transition: background .18s; }
+.tool:last-child { border-right: 0; }
+.tool:hover { background: var(--paper-2); }
+.tool h4 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0 0 6px; }
+.tool p { color: var(--muted); font-size: 13px; margin: 0; }
+.scenario {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--ink); background: var(--white);
+}
+.scenario > div { padding: 18px; border-right: 1px solid var(--ink); }
+.scenario > div:last-child { border-right: 0; }
+.scenario h4 { font-family: var(--font-display); font-weight: 400; font-size: 21px; margin: 0 0 6px; }
+.scenario p { color: var(--muted); font-size: 13px; margin: 0; }
+
+/* Charts, FAQ, misc */
+.chart { width: 100%; height: auto; display: block; background: var(--white); border: 1px solid var(--ink); }
+.faq details {
+  background: var(--white); border: 1px solid var(--ink);
+  padding: 14px 16px; margin: 0 0 8px;
+}
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { color: var(--muted); margin: 8px 0 0; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.kv > div { background: var(--white); border: 1px solid var(--ink); padding: 10px 12px; }
+.kv span { display: block; color: var(--muted); font-size: 11px; }
+.kv strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+.search-results { margin-top: 12px; }
+.search-results a { display: block; padding: 12px; border-bottom: 1px solid var(--rule); background: var(--white); }
+.search-results a:hover { background: var(--paper-2); }
+.search-results small { color: var(--muted); }
+.alert-box {
+  background: var(--white); border: 1px solid var(--ink); border-left: 6px solid var(--red);
+  padding: 10px 12px; margin: 10px 0; font-size: 13px;
+}
+.empty { padding: 24px; text-align: center; color: var(--muted); }
+
+/* Footer */
+.foot { background: var(--dark); color: #CFCAC1; padding: 26px 0; margin-top: auto; }
+.foot-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12px; }
+.foot a { color: #E8E4DB; border-bottom: 1px solid transparent; }
+.foot a:hover { border-color: var(--red); color: #F2A6A6; }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+@view-transition { navigation: auto; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .cover-inner { grid-template-columns: 1fr; min-height: 0; }
+  .cover-copy { padding: 44px 32px 36px 40px; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .cover h1 { font-size: clamp(56px, 12vw, 88px); }
+  .cover-visual { min-height: 460px; }
+  .card, .card:nth-child(1), .card:nth-child(2) { grid-column: span 6; }
+  .tool-grid { grid-template-columns: repeat(2, 1fr); }
+  .tool:nth-child(2) { border-right: 0; }
+  .tool:nth-child(1), .tool:nth-child(2) { border-bottom: 1px solid var(--ink); }
+  .scenario { grid-template-columns: 1fr; }
+  .scenario > div { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .scenario > div:last-child { border-bottom: 0; }
+  .grid-4 .card:nth-child(3), .grid-4 .card:nth-child(4) { grid-column: span 6; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .bar { height: 56px; }
+  nav { gap: 12px; }
+  .cover { margin-top: 16px; }
+  .cover-copy { padding: 34px 20px 28px 26px; }
+  .cover-rule { top: 34px; height: 92px; width: 6px; }
+  .cover h1 { font-size: 52px; }
+  .cover-lead { font-size: 16px; }
+  .cover-visual { min-height: 400px; }
+  .card, .card:nth-child(1), .card:nth-child(2), .grid-4 .card:nth-child(3), .grid-4 .card:nth-child(4) { grid-column: span 12; }
+  .grid { gap: 12px; }
+  .metrics { grid-template-columns: repeat(3, 1fr); }
+  .tool-grid { grid-template-columns: 1fr; }
+  .tool { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .tool:last-child { border-bottom: 0; }
+  .head-stats { gap: 16px; }
+  h1 { font-size: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cover-copy > * { animation: none; }
+  .card, .btn, .tool { transition: none; }
+  .card:hover, .btn:active { transform: none; }
+}
+</style>
+</head>
+<body data-root="../../../">
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="../../../index.html">FPLC<span class="brand-dot">.</span></a>
+    <nav><a href="../../../index.html">Обзор</a><a href="../../../games/">Игры</a><a href="../../../market/">Движения</a><a href="../../../tools/check/">Проверка цены</a><a href="../../../tools/calc/">Калькулятор</a><a href="../../../search/">Поиск</a><a href="../../../api/">API</a><a href="../../../faq/">FAQ</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="crumb"><a href="../../../index.html">Обзор</a> /
+  <a href="../">Roblox</a> / voice · микс</div>
+<section class="head">
+  <div>
+    <h1>voice · микс</h1>
+    <p class="sub">Roblox / Accounts · снимок 11-29 18:15</p>
+  </div>
+  <div class="head-stats">
+    <div><span>Медиана</span><strong>115.01 ₽</strong></div>
+    <div><span>p25–p75</span><strong>61.10 – 373.93</strong></div>
+    <div><span>Лоты</span><strong>1387</strong></div>
+    <div><span>Продавцы</span><strong>583</strong></div>
+  </div>
+</section>
+
+<div class="hero-actions">
+  <a class="btn" href="https://t.me/FunPayExtAnalyticBot?start=alert_401_d173e43b588e">🔔 Алерт в Telegram</a>
+  <a class="btn ghost" href="../../../tools/check/?cid=401&slug=d173e43b588e">Проверить свою цену</a>
+</div>
+
+<h3>Динамика медианы</h3>
+<div class="empty">История только началась — график появится через пару снимков.</div>
+
+<h3>История</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Снимок</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">Медиана</th><th class="num">Макс</th></tr></thead>
+<tbody><tr><td>11-29 18:15</td><td class="num">1387</td>
+        <td class="num">583</td><td class="num">12.21</td>
+        <td class="num"><strong>115.01</strong></td>
+        <td class="num">305084.75</td></tr></tbody></table></div>
+
+<h3>Сейчас в продаже</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Лот</th><th>Продавец</th><th>Статус</th><th class="num">Наличие</th><th class="num">Цена</th><th></th></tr></thead>
+<tbody><tr><td class="title">⚠️ ВОЙС ПОСЛЕ ВЕРИФА! 🔥 ROBLOX ОЛД 18-20 ЛЕТ? 👑 ДИКИЙ ТРАСТ + VOICE CHAT + АВТОВЫДАЧА 24/7 🚀</td><td>halossx</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>12.21 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83509602" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚠️ ВОЙС ПОСЛЕ ВЕРИФА! 🔥 ROBLOX ОЛД 18-20 ЛЕТ? 👑 ДИКИЙ ТРАСТ + VOICE CHAT + АВТОВЫДАЧА 24/7 🚀</td><td>Censidogarant</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>12.50 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=80631873" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌟АККАУНТ С ВОЙС ЧАТОМ🌟(18-20)❤️‍🔥ЕСТЬ ОБЫЧНЫЙ ЧАТ❤️‍🔥</td><td>Thomas1321</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>15.76 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83637075" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🥷ВОЙС (VOICE) ЧАТ🥷21+🥷ВЕРИФ ПО ЛИЦУ🥷</td><td>Volt555</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>17.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74273304" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥 ROBLOX АККАУНТ 13-15 | 🎙️ VOICE CHAT | 💬 TEXT CHAT | ⚡ БЫСТРАЯ ВЫДАЧА | ✅ ВОЙС + ЧАТ</td><td>fanzikup</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>17.25 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82549735" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔑АККАУНТ 21+ ВЕРИФИЦИРОВАН🔑-🔑ПОЧТА НЕ ПРИВЯЗАНА, ИДЕАЛЬНО ПОД МЕЙН🔑(Различные Регионы)</td><td>Absalute666</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>18.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83636125" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌟АККАУНТ С ВОЙС ЧАТОМ🌟(18-20)❤️‍🔥ЕСТЬ ОБЫЧНЫЙ ЧАТ❤️‍🔥</td><td>Volt555</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>18.21 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81615914" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">Создам аккаунт с вашим ником «Войс+чат» 🚩НЕ СКАМ🚩</td><td>sosambax</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>18.33 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83615306" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔵 𝐕𝐎𝐈𝐂𝐄 𝐂𝐇𝐀𝐓 21+🔵【ВОЗРАСТ 21+ AGE】🔵【АВТОВЫДАЧА】+1 ДНЕЙ ОТЛЁГА☀️</td><td>RepenFor</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>19.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83459431" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">👾👾👾 РОБЛОКС 21+ |ВОЙС ЧАТ|👾👾👾</td><td>NektarCore</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>19.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82555223" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">👾👾👾 РОБЛОКС 18-20 |ВОЙС ЧАТ|👾👾👾</td><td>NektarCore</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>19.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82239263" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ АВТОВЫДАЧА | Аккаунт Roblox | Возраст 9–12 | Voice Chat ✅</td><td>Censidogarant</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>19.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83343246" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">『🎀』【АВТОВЫДАЧА】🔥 18-20 ПОДТВЕРЖДЕННЫЙ ВОЗРАСТ ЛИЦОМ | ✅ VOICE CHAT ВКЛЮЧЕН『🎀』</td><td>Elizaveta8326</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>20.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72731318" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⢾▒▓█ᬊ⭐〖𝐑𝐎𝐁𝐋𝐎𝐗〗⭐ᬊ█▓▒⡷ 🟡AUTO🟡ГОЛОСОВОЙ ЧАТ (VOICE)🟡ВЕРЕФИЦИРОВАНЫЙ🟡БЕЗ ПРИВЯЗОК🟡ГАРАНТИЯ🟨꧂</td><td>Protocol1211</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>20.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83497900" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💖ЕСТЬ ЧАТ💖 ║ 🔥 ВОЙС ЧАТ НАВСЕГДА 🔥║🧊 ROBLOX АККАУНТ  🧊 ║ 18-20 ЛЕТ</td><td>chuvapsh</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>20.77 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74581498" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔞 ROBLOX 21+ | 🎙️ Голосовой и текстовый чат | Подтверждённый возраст | ⚡ Готовый аккаунт</td><td>Axxelo</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>21.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=79387794" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌟 𝐕𝐎𝐈𝐂𝐄 𝐂𝐇𝐀𝐓 21+🌟【 | ВОЗРАСТ 21+ AGE】🌟【АВТОВЫДАЧА】+ 45 ДНЕЙ ОТЛЁГА🔥</td><td>lordsffffff31</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>21.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=80914611" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥⚡🎙️ АККАУНТ ROBLOX (21+) | ВОЙС ЧАТ + ВЕРИФ ЛИЦА ⚡🚀 АВТОВЫДАЧА | РЕГИОН IN 🛡️</td><td>ZenderEdxts</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>21.01 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=78592119" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥 Roblox 21+ | VOICE CHAT | Полный доступ | Автовыдача ⚡</td><td>lumanis45</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>21.38 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83565964" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⬛️⚡🔥𝐕𝐎𝐈𝐂𝐄 𝐂𝐇𝐀𝐓 / ВОЙС ЧАТ ⬛️ВОЗРАСТ 21+ ЛЕТ/ AGE⬛️ЛИЦО/FACE🔥⚡⬛️</td><td>d3nch1kkk</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>22.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82115210" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥ROBLOX АККАУНТ (ОТЛЁГА 30+ ДНЕЙ) 💎 VOICE CHAT (21+) • ПОЧТА НЕ ПРИВЯЗАНА ⚡ АВТОВЫДАЧА 24/7</td><td>Bestsellerzxcv</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>22.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83474881" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥🌊 АККАУНТ ROBLOX С VOICE CHAT 13-15 🌊✨ 🌌 | ВОЗРАСТ 13-15 | АВТОВЫДАЧА ⚡</td><td>dorex355</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>22.22 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83600284" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌸 АККАУНТ С VOICE CHAT + CHAT🌊💎 21 + ВОЗРАСТ 💎🔥 ВОЙС ЧАТ + ЧАТ🔥 🟣✅АВТОВЫДАЧА✅</td><td>IntimotiStore</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>22.42 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=78889002" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">• ⚡ АВТОВЫДАЧА | ROBLOX VOICE CHAT (21+) 🎙️ | БЕЗ ПОЧТЫ И ПРИВЯЗОК 🔓</td><td>savelius443123</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>22.99 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83380040" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔒 ВОЙС ЧАТ И ЧАТ🌊⚡️ ТОП КАЧЕСТВО ⚡️🌊 ПО ЛИЦУ 21+ ВОЗРАСТ ПОДТВЕРЖДЕН 🟣 АВТОВЫДАЧА 24/7 🟣</td><td>MantiShop</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>23.22 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=79146488" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🎮 Аккаунт Roblox 21+ подтвержден лицом с голосовым чатом - продажа</td><td>atchim1487</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>23.58 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83007537" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🎮 Аккаунт Roblox 21+ подтвержден лицом с голосовым чатом - продажа</td><td>fertyeerty</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>23.61 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=80117082" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ ВЫГОДНО ⚡ ПУСТОЙ АККАУНТ С ВОЙС - ЧАТОМ🔥21+ ✅ МИКС ✅ ▪︎ ВЕРИФИЦИРОВАН ПО СЕЛФИ🔥</td><td>Vladikkkkkk1</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>23.99 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=73011664" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💎🔮ВОЙС🔮🌈🌍💠РЕГИОН ФРАНЦИЯ💠 🌈🚀 21+ ВОЗРАСТ НА АККАУНТЕ 🌍 🌈🚀АВТОВЫДАЧА 24/7🌈🚀⚡</td><td>M1r0kc</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83380384" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💎🔮ВОЙС🔮🌈🌍💠РЕГИОН ФРАНЦИЯ💠 🌈🚀 21+ ВОЗРАСТ НА АККАУНТЕ 🌍 🌈🚀АВТОВЫДАЧА 24/7🌈🚀⚡</td><td>M1r0kc</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83380310" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💎🔮ВОЙС🔮🌈🌍💠РЕГИОН ФРАНЦИЯ💠 🌈🚀 21+ ВОЗРАСТ НА АККАУНТЕ 🌍 🌈🚀АВТОВЫДАЧА 24/7🌈🚀⚡</td><td>M1r0kc</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83379148" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🎮 ROBLOX 21+ | 🎙️ VOICE CHAT + 💬 ТЕКСТОВЫЙ ЧАТ | ПОДТВЕРЖДЕН ПО ЛИЦУ | ⚡ АВТОВЫДАЧА</td><td>hashhazh</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.40 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83445891" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">👾👾👾 РОБЛОКС 21+ |ВОЙС ЧАТ|👾👾👾</td><td>Gera2906</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83418893" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">😀21+ Age Group😀 | ⭐ Пустой аккаунт ⭐ | ⚡ Автовыдача ⚡ | ✨ Регион : Random кроме россии ✨ |</td><td>ItsAction</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=75515048" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">☑️ АВТОВЫДАЧА | ГОТОВЫЙ АККАУНТ ДЛЯ ИГР В ROBLOX | ВЕРИФИКАЦИЯ 21+ | БЕЗ ПРИВЯЗОК | ГОЛОСОВОЙ ЧАТ ☑️</td><td>Razexs</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83428058" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💥Roblox Аккаунты  13-15 ПОДТВЕРЖДЕНЫ паспортом⚠️ЧАТ и VOICE CHAT</td><td>rerih1111</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=66198369" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🎙️ ГОЛОСОВОЙ ЧАТ 🔞 21+ 🌍 RANDOM GEO (USA/GER) ⚡️ АВТОВЫДАЧА 🚀</td><td>dead6dynasty4</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=76726110" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥❗🔥❗🔥ЗАРЕГИСТРИРУЮ ВАМ НОВЫЙ АККАУНТ С ВЕРИФИКАЦИЕЙ И ВАШИМ НИКНЕЙМОМ🔥❗🔥❗🔥</td><td>Sfornas</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83578806" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥❗🔥❗🔥ЗАРЕГИСТРИРУЮ ВАМ НОВЫЙ АККАУНТ С ВЕРИФИКАЦИЕЙ И ВАШИМ НИКНЕЙМОМ🔥❗🔥❗🔥</td><td>Sfornas</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83578747" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥❗🔥❗🔥ЗАРЕГИСТРИРУЮ ВАМ НОВЫЙ АККАУНТ С ВЕРИФИКАЦИЕЙ И ВАШИМ НИКНЕЙМОМ🔥❗🔥❗🔥</td><td>Sfornas</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83413705" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥 GERMANY| Пустой аккаунт Roblox с активным войс-чатом|Авто выдача 24/7🕘</td><td>DolceShop2026</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83456741" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ АККАУНТ С РАЗБЛОКИРОВАННЫМ ЧАТОМ И VOICE ⚡ ТЕКСТОВЫЙ И ГОЛОСОВОЙ ЧАТ</td><td>Geroinchek</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83602905" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌸АККАУНТ С VOICE CHAT + CHAT 🌸АККАУНТ 21+🌸ПОДТВЕРЖДЕНИЕ ПО СЕЛФИ🌸БЫСТРАЯ ВЫДАЧА🌸</td><td>FamilyDVH</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83462555" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">[18-20 ЛЕТ] ROBLOX С ВОЙС ЧАТОМ 🎤 || ПУСТОЙ || ПОЛНЫЙ ДОСТУП​​​​​​​</td><td>Vertubass001</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>24.44 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81551454" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">✅ Roblox | Чистый аккаунт возрастом 21+. Полный доступ к голосовому чату и все функции✅</td><td>krutoi11111</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>25.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83238808" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">АВТОВЫДАЧА🌀🎙 𝐕𝐎𝐈𝐂𝐄 𝐂𝐇𝐀𝐓 / ВОЙС ЧАТ + ОБЫЧНЫЙ ЧАТ БЕЗ СЛЕТА🌀ВОЗРАСТ 21+ ЛЕТ/ AGE⚡️без отлеги</td><td>Matosk</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>25.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=75952834" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌀АККАУНТ🌀Возраст 21+💎 ВОЙС ЧАТ☑️ ПОДТВЕРЖДЕН ПО ЛИЦУ✅АВТОВЫДАЧА✅</td><td>firetrabl</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>25.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=48019890" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⢾▒▓█ᬊ⭐〖𝐑𝐎𝐁𝐋𝐎𝐗〗⭐ᬊ█▓▒⡷ 🟡АВТОВЫДАЧА🟡VOICE CHAT🟡ВЕРЕФИЦИРОВАНЫЙ🟡ВОЗРАСТ 13-15🟡ГАРАНТИЯ🟨꧂</td><td>Protocol1211</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>25.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83497849" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥 ВОЗРАСТ【13-15】🎤【ВОЙС ЧАТ】🟥【АККАУНТ БЕЗ ПОЧТЫ】♾️【ВЕЧНАЯ ГАРАНТИЯ】🎁【+1 АККАУНТ ЗА ОТЗЫВ】</td><td>Tret28</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>25.52 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74292377" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🎙АККАУНТ С ВОЙСОМ🔹 voice🔹ВЕРИФ ВОЗРАСТ 21+(селфи)</td><td>Rhododendron</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>25.66 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=64659011" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⢾▒▓█ᬊ⭐〖𝐑𝐎𝐁𝐋𝐎𝐗〗⭐ᬊ█▓▒⡷ 🟡АВТОВЫДАЧА🟡VOICE CHAT 21+🟡ВЕРЕФИЦИРОВАНЫЙ🟡ОТЛЁГА +45 ДНЕЙ🟡ГАРАНТИЯ🟨꧂</td><td>Protocol1211</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>26.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83497938" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔴【𝐑𝐎𝐁𝐋𝐎𝐗 𝐀𝐂𝐂𝐎𝐔𝐍𝐓】🔴【13-15 ПОДТВЕРЖДЕН ПО ПАСПОРТУ🔴🔴【VOICE CHAT】🔴</td><td>CoolMq</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>26.27 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74778854" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">☑️ АВТОВЫДАЧА | ЧИСТЫЕ АККАУНТЫ ДЛЯ ROBLOX | ВЕРИФИКАЦИЯ 21+ | БЕЗ ПРИВЯЗОК  | ГОЛОСОВОЙ ЧАТ ☑️</td><td>Razexs</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>26.88 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83428228" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🎙️АКК С ВОЙС-ЧАТОМ 21+ 🟢VERIFIED | 💎PREMIUM КАЧЕСТВО| 🚀МГНОВЕННАЯ ВЫДАЧА + ГАРАНТИЯ С ОТЛЕГОЙ</td><td>AXMAPLAY</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>26.88 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=30226431" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔊【 ROBLOX VOICE CHAT 】🔥【 ВОЗРАСТ 13-15 】🔥【 ВЕРИФ ВОЗРАСТА ✅ 】🔥【 ГЕО Канада】🔥【 АВТОВЫДАЧА 】</td><td>vadim23838448</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>26.88 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=65978186" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⭐️✨Аккаунт с Voice Chat⭐️✨Возраст 21+⭐️✨АВТОВЫДАЧА⭐️✨ПОЛНЫЙ ДОСТУП⭐️✨</td><td>Volkach</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=71614123" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🐝ТОЛЬКО ВАШ🐝 АВТОВЫДАЧА 🐝16-17 ЛЕТ🐝ЕСТЬ ВОЙС ЧАТ🐝РЕГИОН МИКС🐝</td><td>halossx</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.09 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83478541" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">☑️АВТОВЫДАЧА I ГОТОВЫЕ АККАУНТЫ ДЛЯ ВОЙС ЧАТА | ВЕРИФИКАЦИЯ 21+ I БЕЗ ПРИВЯЗОК I ГОЛОСОВОЙ ЧАТ ☑️</td><td>Razexs</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83281901" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ШВЕЦИЯ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=75142254" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ИСПАНИЯ+ VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=75142014" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО МЕКСИКА + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74579028" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ФИЛИППИНЫ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74578722" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ИТАЛИЯ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74459738" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ВЬЕТНАМ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74459642" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ФИНЛЯНДИЯ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74459536" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО НИДЕРЛАНДЫ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74459282" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ВЕЛИКОБРИТАНИЯ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА  | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72639685" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ФРАНЦИЯ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА  | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72639645" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ПОЛЬША + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА  | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72639363" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО ГЕРМАНИЯ + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА  | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72639279" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО КАНАДА + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА  | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72639233" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ГЕО США + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА  | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72639191" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ АВТОВЫДАЧА + VOICE CHAT | ВОЗРАСТ 13–15 ✅ | ПОЧТА НЕ ПОДТВЕРЖДЕНА  | ПОЛНАЯ СМЕНА ДАННЫХ 🔄</td><td>frozzie0eid</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.11 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72638926" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌏🇩🇪🇫🇮ПРОДАЖА АККАУНТ 16-17🌏🇫🇮🇩🇪🔥АВТО-ВЫДАЧА🔥ROBLOX  ПОДТВЕРЖДЕН✔  Finland/Germany</td><td>Davkadavavka20</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.59 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74082382" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡️ АВТОВЫДАЧА ⚡️ ТОЛЬКО ВАШ ⚡️ БЫСТРО ⚡️ ВОЗРАСТ 14 ЛЕТ ⚡️ ВОЙС ЧАТ + ЧАТ ⚡️ БЕЗ ПОЧТЫ ⚡️</td><td>GemotogenShop</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>28.95 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=79533881" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥🌊 АККАУНТ ROBLOX С VOICE CHAT 13-15 🌊✨ 🌌 | ВОЗРАСТ 13-15 | АВТОВЫДАЧА ⚡</td><td>SkrepBoost</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>29.33 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=78457299" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💙🔵💙 [21+ ВЕРИФИКАЦИЯ] 💙 ПУСТОЙ 💙 VOICE CHAT 💙 АВТО-ВЫДАЧА 💙</td><td>Mas1mkin</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>29.33 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74212058" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔵🟦💙 [18-21 ВЕРИФИКАЦИЯ] 💙 ПУСТОЙ АККАУНТ 💙 ВОЙС + ТЕКСТ ЧАТ</td><td>Mas1mkin</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>29.33 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74211910" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔵🟦 АКАУНТ РОБЛОКС 💙 ПУСТОЙ 💙 ВОЙС + ТЕКСТ ЧАТ 💙</td><td>Mas1mkin</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>29.33 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74179400" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡ АВТОВЫДАЧА⚡ 🔥 Возраст 21+ ☑️ ПОДТВЕРЖДЕН ПО ЛИЦУ</td><td>LegendaSh0p</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83378272" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌸РЕГИОН ГЕРМАНИЯ🎀🌸ЧИСТЫЙ АККАУНТ С ВОЙС ЧАТОМ💜🌸18-20 ЛЕТ🎀✅ДОСТУП К РЕЖИМАМ 18+🌸АВТО-ВЫДАЧА 24/7⚡💜</td><td>Supraqqw</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.06 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72649954" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🌸РЕГИОН ГЕРМАНИЯ🎀🌸ЧИСТЫЙ АККАУНТ С ВОЙС ЧАТОМ🔥✅ДОСТУП К РЕЖИМАМ 18+🎀18+ ЛЕТ🎀АВТО-ВЫДАЧА 24/7💜</td><td>Supraqqw</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.06 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72648100" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">◽️ VOICE CHAT 18-20+ ☁️ АВТО-ВЫДАЧА 🤍 ВОЙСЧАТ НАВСЕГДА</td><td>EnotPoloskun0</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.25 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74427879" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💎РОБЛОКС АККАУНТ ВОЗРАСТ 16-21 ВОЙС ЧАТ-ЕСТЬ💎30+ ДНЕЙ ОТЛЕГИ🚀АВТОВЫДАЧА‼️</td><td>Brinti626</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=76841564" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💎【 𝐑𝐎𝐁𝐋𝐎𝐗 𝐀𝐂𝐂𝐎𝐔𝐍𝐓 】ВЕРИФ ЛИЦОМ 13-15 ЛЕТ | VOICE CHAT + CHAT | АВТОВЫДАЧА</td><td>mrweef</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72924720" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💎【 𝐑𝐎𝐁𝐋𝐎𝐗 𝐀𝐂𝐂𝐎𝐔𝐍𝐓 】ВЕРИФ ЛИЦОМ 9-15 ЛЕТ | VOICE CHAT + CHAT | АВТОВЫДАЧА</td><td>mrweef</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=72924574" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">➢•┈┈┈•➢ РОБЛОКС 21+ ПОДТВЕРЖДЁН ➢•┈┈┈•➢ 🎀⭐ИГРЫ, ВОЙС И ТЕКСТОВЫЙ ЧАТ | 🇫🇷 Франция⭐🎀</td><td>eeeffff</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83517811" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">Пустой аккаунт 16+-21+ подробности в описании</td><td>Zven956</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82834433" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">✅VOICE CHAT✅ВЕРИФ 21+ ПО ЛИЦУ✅РЕГИОН МАЛАЙЗИЯ✅ОТЛЕГА 25+ ДНЕЙ✅АВТОВЫДАЧА✅</td><td>Kunek</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83514720" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🎙АККАУНТ С ВОЙСОМ🔹 voice🔹ВЕРИФ ВОЗРАСТ 21+(селфи)</td><td>MadOutBeta</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=71089120" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🩸【 VOICE CHAT 🩸 】🩸【ВЕРИФ ПАСПОРТОМ 】🩸【АВТОВЫДАЧА】🩸【 ВОЗРАСТ 13-15 】🩸</td><td>WICESHOPPP</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=78826427" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥АВТО-ВЫДАЧА🔥🎧 ВОЙС ЧАТ🎧 🔹ВОЗРАСТ 21+🔹ОТЛЕЖКА 10+ ДНЕЙ🌍БЕЗ ОГРАНИЧЕНИЙ 🌍</td><td>StarTikTok</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=80544366" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">✅АККАУНТ С РОБУКСАМИ✅💸НА БАЛАНСЕ: 20 РОБУКСОВ💸 💬ЕСЛИ ИГРАТЬ С ВПН, БУДЕТ ЧАТ💬</td><td>Lapupu</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=74876367" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">✨АВТО-ВЫДАЧА✨🎤 ВОЙС ЧАТ🎤 🔷ВОЗРАСТ 21+🔷ОТЛЕГА 10+ ДНЕЙ🌍БЕЗ ОГРАНИЧЕНИЙ 🌍</td><td>GoodKRMP</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=80541619" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">『✨』【АВТОВЫДАЧА 24/7】🔥 ROBLOX + VOICE CHAT 18-21 | ✅『✨』</td><td>idridd134weq</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>30.55 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=73576507" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🍡𝐀𝐊𝐊𝐀У𝐍Т 𝗥𝗢𝗕𝗟∅𝗫 13-15 🍡~💮ВОЙС ЧАТ💮Регион: ЕС 🇪🇺 | советую чтоб вам было 16-17</td><td>Mavrodimaionez</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>31.51 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82180219" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🍡𝐀𝐊𝐊𝐀У𝐍𝐓 𝗥𝗢𝗕𝗟𝗢𝗫 16-17 🍡💮𝐕𝐎Й𝐂 𝐂𝐇𝐀𝐓💮Регион:ЕС🇪🇺 Годен также если вам 18-20</td><td>Mavrodimaionez</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>31.51 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=73365445" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💎🔮ВОЙС🔮🌈🌍💠РЕГИОН MIX💠🌍🌈💚ПО ПАСПОРТУ 13–15+💚💜✅ВОЗРАСТ ПОДТВЕРЖДЁН✅💜⚡🌈🚀АВТОВЫДАЧА 24/7🌈🚀⚡</td><td>ti10gh</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>31.77 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=80445922" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥🔞💎✨АККАУНТ С ВЕРЕФИЦИРОВАННЫМ ВОЗРАСТОМ 21+✨🤳📸VOICE и ОБЫЧНЫЙ ЧАТ ЕСТЬ⚡🚀💥 АВТОВЫДАЧА💥🚀⚡</td><td>ti10gh</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>31.77 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=77443149" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔥🪪ПО ПАСПОРТУ🎙️VOICE CHAT🟢13+ ВОЗРАСТ⚡АВТО-ВЫДАЧА💎</td><td>Aboba32323232</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>31.77 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=59375770" target="_blank" rel="noopener">FunPay</a></td></tr></tbody></table></div>
+<p class="note">До 100 самых дешёвых активных лотов сегмента.</p>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>FPLC — альманах цен FunPay</div>
+    <div>Публичные лоты · обновлено 29.11.2026 18:16</div>
+    <div><a href="../../../about/">О проекте</a> · <a href="https://t.me/FunPayExtAnalyticBot">Бот</a> · <a href="../../../api/">API</a></div>
+  </div>
+</footer>
+<script src="../../../assets/app.js"></script>
+</body>
+</html>

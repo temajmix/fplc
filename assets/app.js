@@ -17,17 +17,18 @@ function verdict(price, p25, median, p75) {
 function renderVerdict(box, price, seg) {
   const v = verdict(price, seg.p25, seg.median, seg.p75);
   if (!v) { box.innerHTML = '<div class="empty">Введи цену больше нуля.</div>'; return; }
+  const fmt = (value) => Math.round(value).toLocaleString("ru-RU");
   const diff = ((price - seg.median) / seg.median) * 100;
   const pos = Math.max(0, Math.min(100, ((price - seg.p25) / Math.max(seg.p75 - seg.p25, 1)) * 100));
   box.className = "result " + v.tone;
   box.innerHTML = `
     <h3>${v.title}</h3>
     <p>${v.text}</p>
-    <div class="big">${price.toLocaleString("ru-RU")} ₽</div>
-    <p class="muted">Медиана ${seg.median.toLocaleString("ru-RU")} ₽ · p25 ${seg.p25.toLocaleString("ru-RU")} ₽ · p75 ${seg.p75.toLocaleString("ru-RU")} ₽</p>
+    <div class="big">${fmt(price)} ₽</div>
+    <p class="muted">Медиана ${fmt(seg.median)} ₽ · p25 ${fmt(seg.p25)} ₽ · p75 ${fmt(seg.p75)} ₽</p>
     <p class="muted">Отклонение от медианы: ${diff >= 0 ? "+" : ""}${diff.toFixed(1)}%</p>
-    <div class="bar"><i style="width:${pos}%"></i></div>
-    <p class="muted">Лотов в сегменте: ${seg.lots}. <a href="${root}c/${seg.category_id}/s/${seg.slug}.html">Открыть сегмент →</a></p>`;
+    <div class="meter"><i style="width:${pos}%"></i></div>
+    <p class="muted">Лотов в сегменте: ${seg.lots}. <a href="${root}c/${seg.category_id}/s/${seg.slug}.html">Открыть сегмент</a></p>`;
 }
 
 function initChecker() {
@@ -109,12 +110,12 @@ function initCalc() {
     const margin = price > 0 ? net / price * 100 : 0;
     out.innerHTML = `
       <div class="kv">
-        <div><span>Комиссия</span><strong>${fee.toLocaleString("ru-RU")} ₽</strong></div>
-        <div><span>Налог</span><strong>${taxAmount.toLocaleString("ru-RU")} ₽</strong></div>
-        <div><span>Чистая прибыль</span><strong>${net.toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Комиссия</span><strong>${Math.round(fee).toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Налог</span><strong>${Math.round(taxAmount).toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Чистая прибыль</span><strong>${Math.round(net).toLocaleString("ru-RU")} ₽</strong></div>
         <div><span>Маржа</span><strong>${margin.toFixed(1)}%</strong></div>
       </div>
-      <div class="bar"><i style="width:${Math.max(0, Math.min(100, margin))}%; background:${margin < 0 ? "var(--down)" : "var(--up)"}"></i></div>`;
+      <div class="meter"><i style="width:${Math.max(0, Math.min(100, margin))}%; background:${margin < 0 ? "var(--down)" : "var(--up)"}"></i></div>`;
   };
   form.addEventListener("input", update);
   update();
@@ -131,53 +132,9 @@ function initGameFilter() {
   });
 }
 
-function initReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    items.forEach((el) => el.classList.add("in"));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
-}
-
-function initTilt() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) return;
-  document.querySelectorAll(".card").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-2px)`;
-    });
-    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-  });
-}
-
-function initProgress() {
-  const bar = document.getElementById("progress");
-  if (!bar) return;
-  const update = () => {
-    const height = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = height > 0 ? `${(window.scrollY / height) * 100}%` : "0%";
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  update();
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   initChecker();
   initSearch();
   initCalc();
   initGameFilter();
-  initReveal();
-  initTilt();
-  initProgress();
 });

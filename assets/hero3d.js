@@ -10,7 +10,7 @@ if (canvas && hero) {
   const data = window.FPLC_3D || [];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = window.matchMedia("(max-width: 760px)").matches;
-  const radius = isMobile ? 20 : 17;
+  let viewRadius = isMobile ? 22 : 16;
   let paused = reduced;
   let hovered = null;
   let renderer;
@@ -23,7 +23,7 @@ if (canvas && hero) {
   const target = { x: 0, y: 0 };
   const bars = [];
 
-  scene.fog = new THREE.FogExp2(0x0e1116, 0.03);
+  scene.fog = new THREE.FogExp2(0x101010, 0.04);
 
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -40,56 +40,58 @@ if (canvas && hero) {
     }
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    const aspect = width / height;
+    viewRadius = aspect < 0.8 ? 22 : aspect < 1.0 ? 19 : 16;
   }
 
   if (renderer && data.length) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     size();
 
-    scene.add(new THREE.AmbientLight(0x8aa4c8, 0.55));
-    const key = new THREE.DirectionalLight(0xffffff, 1.4);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const key = new THREE.DirectionalLight(0xffffff, 2.0);
     key.position.set(6, 12, 8);
     scene.add(key);
-    const rim = new THREE.PointLight(0x58a6ff, 18, 30, 2);
-    rim.position.set(-8, 5, 6);
+    const rim = new THREE.PointLight(0xD32F2F, 15, 28, 2);
+    rim.position.set(-7, 5, 6);
     scene.add(rim);
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(80, 80),
-      new THREE.MeshStandardMaterial({ color: 0x090d12, roughness: 1, metalness: 0 })
+      new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 1, metalness: 0 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.03;
     scene.add(floor);
 
-    const grid = new THREE.GridHelper(60, 60, 0x2b3b50, 0x16212e);
+    const grid = new THREE.GridHelper(60, 60, 0x3a3a3a, 0x1e1e1e);
     grid.material.transparent = true;
     grid.material.opacity = 0.55;
     scene.add(grid);
 
     const maxLots = Math.max(...data.map((item) => item.lots || 1), 1);
     data.forEach((item, index) => {
-      const height = 1.6 + Math.sqrt((item.lots || 1) / maxLots) * 5.4;
-      const geometry = new THREE.BoxGeometry(1.5, height, 1.5);
-      const color = new THREE.Color(item.color || "#58a6ff");
+      const height = 1.4 + Math.sqrt((item.lots || 1) / maxLots) * 4.8;
+      const geometry = new THREE.BoxGeometry(1.2, height, 1.2);
+      const color = new THREE.Color(item.color || "#E8E4DB");
       const material = new THREE.MeshStandardMaterial({
-        color, emissive: color, emissiveIntensity: 0.36, roughness: 0.32, metalness: 0.55,
+        color, emissive: color, emissiveIntensity: 0.08, roughness: 0.55, metalness: 0.12,
       });
       const mesh = new THREE.Mesh(geometry, material);
-      const x = (index - (data.length - 1) / 2) * 3.0;
+      const x = (index - (data.length - 1) / 2) * 2.4;
       mesh.position.set(x, height / 2, 0);
-      mesh.userData = { id: item.id, name: item.name, median: item.median, height, baseX: x, phase: index * 1.7 };
+      mesh.userData = { id: item.id, name: item.name, median: item.median, height, baseX: x, phase: index * 1.7, grow: 0 };
       const edges = new THREE.LineSegments(
         new THREE.EdgesGeometry(geometry),
-        new THREE.LineBasicMaterial({ color: color.clone().offsetHSL(0, 0, 0.28), transparent: true, opacity: 0.85 })
+        new THREE.LineBasicMaterial({ color: color.clone().offsetHSL(0, 0, 0.35), transparent: true, opacity: 0.45 })
       );
       mesh.add(edges);
       scene.add(mesh);
       bars.push(mesh);
 
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(1.15, 1.42, 56),
-        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, side: THREE.DoubleSide })
+        new THREE.RingGeometry(1.0, 1.22, 56),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.18, side: THREE.DoubleSide })
       );
       ring.rotation.x = -Math.PI / 2;
       ring.position.set(x, 0.015, 0);
@@ -98,7 +100,7 @@ if (canvas && hero) {
 
     const core = new THREE.Mesh(
       new THREE.IcosahedronGeometry(2.5, 1),
-      new THREE.MeshBasicMaterial({ color: 0x58a6ff, wireframe: true, transparent: true, opacity: 0.13 })
+      new THREE.MeshBasicMaterial({ color: 0xD32F2F, wireframe: true, transparent: true, opacity: 0.10 })
     );
     core.position.set(0, 6.4, -2.5);
     scene.add(core);
@@ -114,7 +116,7 @@ if (canvas && hero) {
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     const particles = new THREE.Points(
       particleGeometry,
-      new THREE.PointsMaterial({ color: 0x8ab4ff, size: 0.055, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false })
+      new THREE.PointsMaterial({ color: 0xE8E4DB, size: 0.045, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })
     );
     scene.add(particles);
 
@@ -150,29 +152,39 @@ if (canvas && hero) {
     });
 
     function renderStatic() {
-      camera.position.set(0, 7.8, radius);
-      camera.lookAt(0, 2.2, 0);
+      bars.forEach((bar) => {
+        bar.userData.grow = 1;
+        bar.scale.y = 1;
+        bar.position.y = bar.userData.height / 2;
+      });
+      camera.position.set(0, 7.2, viewRadius);
+      camera.lookAt(0, 2.4, 0);
       renderer.render(scene, camera);
     }
 
     function frame() {
       requestAnimationFrame(frame);
       if (paused || document.hidden) return;
-      const t = clock.getElapsedTime();
-      const angle = t * 0.075;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      const angle = Math.sin(t * 0.16) * 0.2;
       const scroll = Math.min(window.scrollY / 700, 1);
-      camera.position.x += (Math.sin(angle) * radius + target.x * 2.2 - camera.position.x) * 0.035;
-      camera.position.z += (Math.cos(angle) * radius - camera.position.z) * 0.035;
-      camera.position.y += (7.6 + target.y * 1.1 + scroll * 3.2 - camera.position.y) * 0.035;
-      camera.lookAt(0, 2.1 + scroll * 1.6, 0);
+      camera.position.x += (Math.sin(angle) * viewRadius + target.x * 1.9 - camera.position.x) * 0.04;
+      camera.position.z += (Math.cos(angle) * viewRadius - camera.position.z) * 0.04;
+      camera.position.y += (7.2 + target.y * 1.0 + scroll * 2.6 - camera.position.y) * 0.04;
+      camera.lookAt(0, 2.3 + scroll * 1.4, 0);
 
       bars.forEach((bar, index) => {
-        bar.position.y = bar.userData.height / 2 + Math.sin(t * 0.7 + bar.userData.phase) * 0.08;
-        bar.rotation.y = Math.sin(t * 0.2 + index) * 0.05;
+        const grow = Math.min(1, (bar.userData.grow || 0) + dt * 1.15);
+        bar.userData.grow = grow;
+        const eased = 1 - Math.pow(1 - grow, 3);
+        bar.scale.y = eased;
+        bar.position.y = bar.userData.height * eased / 2 + Math.sin(t * 0.7 + bar.userData.phase) * 0.04 * eased;
+        bar.rotation.y = Math.sin(t * 0.18 + index) * 0.04;
       });
-      particles.rotation.y = t * 0.015;
-      core.rotation.y = t * 0.16;
-      core.rotation.x = Math.sin(t * 0.22) * 0.18;
+      particles.rotation.y = t * 0.012;
+      core.rotation.y = t * 0.14;
+      core.rotation.x = Math.sin(t * 0.18) * 0.15;
       renderer.render(scene, camera);
     }
 
@@ -180,11 +192,11 @@ if (canvas && hero) {
     frame();
 
     if (toggle) {
-      toggle.textContent = paused ? "Включить 3D" : "Пауза 3D";
+      toggle.textContent = paused ? "Включить" : "Пауза";
       toggle.setAttribute("aria-pressed", String(paused));
       toggle.addEventListener("click", () => {
         paused = !paused;
-        toggle.textContent = paused ? "Включить 3D" : "Пауза 3D";
+        toggle.textContent = paused ? "Включить" : "Пауза";
         toggle.setAttribute("aria-pressed", String(paused));
         if (paused) renderStatic();
       });
