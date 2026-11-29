@@ -104,123 +104,246 @@
     .head-stats { gap: 16px; }
   }
 
-.btn {
-  display: inline-block; background: var(--accent); color: #08111d;
-  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
-}
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
-.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-.scenario h4 { margin: 0 0 6px; font-size: 14px; }
-.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+.btn { display:inline-block; background:var(--accent); color:#08111d; padding:10px 14px;
+  border-radius:10px; font-weight:650; margin:6px 6px 6px 0; }
+.btn.ghost { background:var(--panel); color:var(--text); border:1px solid var(--line); }
+.hero-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.scenario { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0 0; }
+.scenario > div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.scenario h4 { margin:0 0 6px; font-size:14px; }
+.scenario p { margin:0; color:var(--muted); font-size:13px; }
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.tool { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.tool:hover { border-color:#3a4656; }
+.tool h4 { margin:0 0 6px; font-size:15px; }
+.tool p { margin:0; color:var(--muted); font-size:13px; }
+.chart { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+.field { display:flex; flex-direction:column; gap:6px; margin:0 0 12px; }
+.field span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.field input, .field select { background:var(--panel2); border:1px solid var(--line); color:var(--text);
+  padding:10px 12px; border-radius:9px; font:inherit; outline:none; }
+.field input:focus, .field select:focus { border-color:#3a4656; }
+.tool-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; max-width:760px; }
+.result { margin-top:14px; padding:14px; border-radius:12px; background:var(--panel2); border:1px solid var(--line); }
+.result.good { border-color:rgba(63,185,80,.4); }
+.result.warn { border-color:rgba(240,180,60,.4); }
+.result.bad { border-color:rgba(248,81,73,.4); }
+.result h3 { margin:0 0 6px; font-size:18px; }
+.big { font-size:28px; font-weight:700; letter-spacing:-.03em; }
+.bar { height:10px; background:var(--panel2); border-radius:999px; overflow:hidden; margin:10px 0; }
+.bar > i { display:block; height:100%; background:var(--accent); }
+.faq details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; }
+.faq summary { cursor:pointer; font-weight:600; }
+.faq p { color:var(--muted); margin:8px 0 0; }
+.kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+.kv > div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.kv span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.kv strong { font-size:16px; }
+.search-results { margin-top:12px; }
+.search-results a { display:block; padding:10px 12px; border-bottom:1px solid var(--line); }
+.search-results a:hover { background:var(--panel); }
+.search-results small { color:var(--muted); }
 </style>
 </head>
-<body>
+<body data-root="">
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="index.html">FPLC <span>index</span></a>
-    <nav><a href="c/1906/">Counter-Strike 2</a><a href="c/967/">Brawl Stars</a><a href="c/972/">Clash of Clans</a><a href="c/401/">Roblox</a><a href="c/696/">Genshin Impact</a></nav>
+    <nav><a href="index.html">Обзор</a><a href="games/">Игры</a><a href="market/">Движения</a><a href="tools/check/">Проверка цены</a><a href="tools/calc/">Калькулятор</a><a href="search/">Поиск</a><a href="api/">API</a><a href="faq/">FAQ</a></nav>
   </div>
 </header>
 <main class="wrap">
 <section class="hero">
   <h1>Индекс рынка цифровых товаров</h1>
   <p>Цены, сегменты и история публичных лотов FunPay. Смотрим не на отдельный лот, а на рынок целиком.</p>
-  <p class="note">Пример: <b>170 гемов</b> — p25 883.96 ₽, медиана 1014.02 ₽, p75 1134.38 ₽. Выше p75 — дорого, ниже p25 — дёшево.</p>
+  <p class="note">Пример: <b>170 гемов</b> — p25 879.84 ₽, медиана 1011.81 ₽, p75 1133.67 ₽. Выше p75 — дорого, ниже p25 — дёшево.</p>
   <div class="hero-actions">
     <a class="btn" href="https://t.me/FunPayExtAnalyticBot">Открыть бота</a>
-    <a class="btn" href="#how" style="background:var(--panel);color:var(--text);border:1px solid var(--line)">Как пользоваться</a>
+    <a class="btn ghost" href="tools/check/">Проверить свою цену</a>
+    <a class="btn ghost" href="games/">Все игры</a>
   </div>
 </section>
 
-<div class="grid"><a class="card" href="c/1906/">
+<div class="grid"><a class="card" data-game="Counter-Strike 2" href="c/1906/">
   <header>
     <div>
       <h2>Counter-Strike 2 <span class="muted">/ Skins</span></h2>
-      <p class="sub">снимок 11-29 17:25</p>
+      <p class="sub">снимок 11-29 17:41</p>
     </div>
-    <span class="delta flat">—</span>
+    <span class="delta down">-0.7%</span>
   </header>
   <div class="metrics">
-    <div class="metric"><span>Медиана</span><strong>457.18 ₽</strong></div>
+    <div class="metric"><span>Медиана</span><strong>454.00 ₽</strong></div>
     <div class="metric"><span>Лоты</span><strong>3715</strong></div>
-    <div class="metric"><span>Продавцы</span><strong>555</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>563</strong></div>
     <div class="metric"><span>Онлайн</span><strong>83%</strong></div>
     <div class="metric"><span>Топ-10</span><strong>11%</strong></div>
-    <div class="metric"><span>p25–p75</span><strong>102.49 – 3084.52</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>102.55 – 3068.00</strong></div>
   </div>
-  
-</a><a class="card" href="c/967/">
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,4.0 258.0,52.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+</a><a class="card" data-game="Brawl Stars" href="c/967/">
   <header>
     <div>
       <h2>Brawl Stars <span class="muted">/ Gems</span></h2>
-      <p class="sub">снимок 11-29 17:25</p>
+      <p class="sub">снимок 11-29 17:41</p>
     </div>
-    <span class="delta flat">—</span>
+    <span class="delta down">-0.8%</span>
   </header>
   <div class="metrics">
-    <div class="metric"><span>Медиана</span><strong>1258.35 ₽</strong></div>
-    <div class="metric"><span>Лоты</span><strong>1669</strong></div>
-    <div class="metric"><span>Продавцы</span><strong>170</strong></div>
+    <div class="metric"><span>Медиана</span><strong>1247.82 ₽</strong></div>
+    <div class="metric"><span>Лоты</span><strong>1693</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>171</strong></div>
     <div class="metric"><span>Онлайн</span><strong>96%</strong></div>
     <div class="metric"><span>Топ-10</span><strong>12%</strong></div>
-    <div class="metric"><span>p25–p75</span><strong>557.74 – 4002.16</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>559.61 – 3959.27</strong></div>
   </div>
-  
-</a><a class="card" href="c/972/">
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,4.0 258.0,52.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+</a><a class="card" data-game="Clash of Clans" href="c/972/">
   <header>
     <div>
       <h2>Clash of Clans <span class="muted">/ Gems</span></h2>
-      <p class="sub">снимок 11-29 17:25</p>
+      <p class="sub">снимок 11-29 17:41</p>
     </div>
-    <span class="delta flat">—</span>
+    <span class="delta up">+0.5%</span>
   </header>
   <div class="metrics">
-    <div class="metric"><span>Медиана</span><strong>1512.51 ₽</strong></div>
-    <div class="metric"><span>Лоты</span><strong>1802</strong></div>
-    <div class="metric"><span>Продавцы</span><strong>200</strong></div>
+    <div class="metric"><span>Медиана</span><strong>1520.07 ₽</strong></div>
+    <div class="metric"><span>Лоты</span><strong>1793</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>201</strong></div>
     <div class="metric"><span>Онлайн</span><strong>97%</strong></div>
     <div class="metric"><span>Топ-10</span><strong>11%</strong></div>
-    <div class="metric"><span>p25–p75</span><strong>489.29 – 5134.87</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>489.68 – 5142.86</strong></div>
   </div>
-  
-</a><a class="card" href="c/696/">
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,52.0 258.0,4.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+</a><a class="card" data-game="Genshin Impact" href="c/696/">
   <header>
     <div>
       <h2>Genshin Impact <span class="muted">/ Accounts</span></h2>
-      <p class="sub">снимок 11-29 17:26</p>
+      <p class="sub">снимок 11-29 17:42</p>
     </div>
-    <span class="delta flat">—</span>
+    <span class="delta flat">+0.0%</span>
   </header>
   <div class="metrics">
     <div class="metric"><span>Медиана</span><strong>2443.99 ₽</strong></div>
-    <div class="metric"><span>Лоты</span><strong>3505</strong></div>
-    <div class="metric"><span>Продавцы</span><strong>1483</strong></div>
-    <div class="metric"><span>Онлайн</span><strong>52%</strong></div>
+    <div class="metric"><span>Лоты</span><strong>3507</strong></div>
+    <div class="metric"><span>Продавцы</span><strong>1484</strong></div>
+    <div class="metric"><span>Онлайн</span><strong>50%</strong></div>
     <div class="metric"><span>Топ-10</span><strong>6%</strong></div>
-    <div class="metric"><span>p25–p75</span><strong>1097.35 – 5125.73</strong></div>
+    <div class="metric"><span>p25–p75</span><strong>1096.74 – 5104.62</strong></div>
   </div>
-  
+  <svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" role="img"><polyline points="2.0,52.0 258.0,52.0" fill="none" stroke="currentColor" stroke-width="2" /></svg>
 </a></div>
 
-<h3>Движения рынка</h3>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Ниша</th><th>Сегмент</th><th class="num">Лоты</th><th class="num">Было</th><th class="num">Стало</th><th class="num">Δ</th></tr></thead>
-    <tbody><tr><td colspan="6" class="empty">Движений больше 1% пока нет.</td></tr></tbody>
-  </table>
+<h3>Инструменты</h3>
+<div class="tool-grid">
+  <a class="tool" href="tools/check/"><h4>Проверка цены</h4><p>Введи цену — покажу, дёшево это, в рынке или дорого.</p></a>
+  <a class="tool" href="tools/calc/"><h4>Калькулятор маржи</h4><p>Комиссия, налог, закупка — сколько останется на руки.</p></a>
+  <a class="tool" href="market/"><h4>Движения рынка</h4><p>Где цена просела, а где выросла за последний снимок.</p></a>
+  <a class="tool" href="api/"><h4>JSON API</h4><p>Срезы и история для ботов и таблиц.</p></a>
 </div>
+
+<h3>Движения рынка</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Ниша</th><th>Сегмент</th><th class="num">Лоты</th><th class="num">Было</th><th class="num">Стало</th><th class="num">Δ</th></tr></thead>
+<tbody><tr>
+          <td class="muted">Counter-Strike 2</td>
+          <td class="title"><a href="c/1906/s/c6e0ec8352a3.html">glock-18 | Кролик в тени (после полевых испытаний)</a></td>
+          <td class="num">5</td>
+          <td class="num">76.37</td>
+          <td class="num"><strong>70.16</strong></td>
+          <td class="num"><span class="delta down">-8.1%</span></td>
+        </tr><tr>
+          <td class="muted">Genshin Impact</td>
+          <td class="title"><a href="c/696/s/3c669df6ac3f.html">AR 45+ · стартовый · без примогемов</a></td>
+          <td class="num">206</td>
+          <td class="num">2443.99</td>
+          <td class="num"><strong>2260.90</strong></td>
+          <td class="num"><span class="delta down">-7.5%</span></td>
+        </tr><tr>
+          <td class="muted">Counter-Strike 2</td>
+          <td class="title"><a href="c/1906/s/ac329d9e338c.html">awp | Капилляры (после полевых испытаний)</a></td>
+          <td class="num">6</td>
+          <td class="num">82.04</td>
+          <td class="num"><strong>76.10</strong></td>
+          <td class="num"><span class="delta down">-7.2%</span></td>
+        </tr><tr>
+          <td class="muted">Genshin Impact</td>
+          <td class="title"><a href="c/696/s/8c6adb86e8c5.html">AR 1–24 · стартовый · без примогемов</a></td>
+          <td class="num">332</td>
+          <td class="num">855.40</td>
+          <td class="num"><strong>907.94</strong></td>
+          <td class="num"><span class="delta up">+6.1%</span></td>
+        </tr><tr>
+          <td class="muted">Genshin Impact</td>
+          <td class="title"><a href="c/696/s/18a781507802.html">AR 35–44 · стартовый · без примогемов</a></td>
+          <td class="num">171</td>
+          <td class="num">830.73</td>
+          <td class="num"><strong>794.30</strong></td>
+          <td class="num"><span class="delta down">-4.4%</span></td>
+        </tr><tr>
+          <td class="muted">Brawl Stars</td>
+          <td class="title"><a href="c/967/s/c6441cae6d67.html">60 гемов</a></td>
+          <td class="num">8</td>
+          <td class="num">345.80</td>
+          <td class="num"><strong>332.40</strong></td>
+          <td class="num"><span class="delta down">-3.9%</span></td>
+        </tr><tr>
+          <td class="muted">Genshin Impact</td>
+          <td class="title"><a href="c/696/s/87594bff0f4d.html">AR 45+ · стартовый · 1–4 999 прим.</a></td>
+          <td class="num">22</td>
+          <td class="num">2260.69</td>
+          <td class="num"><strong>2199.59</strong></td>
+          <td class="num"><span class="delta down">-2.7%</span></td>
+        </tr><tr>
+          <td class="muted">Brawl Stars</td>
+          <td class="title"><a href="c/967/s/5c9dd7d2dba8.html">90 гемов</a></td>
+          <td class="num">35</td>
+          <td class="num">126.43</td>
+          <td class="num"><strong>123.86</strong></td>
+          <td class="num"><span class="delta down">-2.0%</span></td>
+        </tr><tr>
+          <td class="muted">Counter-Strike 2</td>
+          <td class="title"><a href="c/1906/s/135bf2802899.html">ak-47 | Slate (после полевых испытаний)</a></td>
+          <td class="num">7</td>
+          <td class="num">415.83</td>
+          <td class="num"><strong>410.19</strong></td>
+          <td class="num"><span class="delta down">-1.4%</span></td>
+        </tr><tr>
+          <td class="muted">Clash of Clans</td>
+          <td class="title"><a href="c/972/s/cfce698abbed.html">3700 гемов</a></td>
+          <td class="num">95</td>
+          <td class="num">2932.97</td>
+          <td class="num"><strong>2969.45</strong></td>
+          <td class="num"><span class="delta up">+1.2%</span></td>
+        </tr><tr>
+          <td class="muted">Counter-Strike 2</td>
+          <td class="title"><a href="c/1906/s/a8c9ee14244a.html">m4a1-s | Чёрный лотос (после полевых испытаний)</a></td>
+          <td class="num">9</td>
+          <td class="num">382.12</td>
+          <td class="num"><strong>377.80</strong></td>
+          <td class="num"><span class="delta down">-1.1%</span></td>
+        </tr><tr>
+          <td class="muted">Brawl Stars</td>
+          <td class="title"><a href="c/967/s/1664b2498df1.html">160 гемов</a></td>
+          <td class="num">11</td>
+          <td class="num">860.39</td>
+          <td class="num"><strong>850.79</strong></td>
+          <td class="num"><span class="delta down">-1.1%</span></td>
+        </tr></tbody>
+</table></div>
 
 <h3 id="how">Как этим пользоваться</h3>
 <div class="scenario">
-  <div><h4>Продавцу</h4><p>Открой нишу, найди свой сегмент и сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
-  <div><h4>Оптовику</h4><p>Смотри «Движения рынка»: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
-  <div><h4>Алерты</h4><p>На странице сегмента нажми «Алерт в Telegram». Бот спросит порог и напишет, когда медиана его пересечёт.</p></div>
+  <div><h4>Продавцу</h4><p>Найди свой сегмент, сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
+  <div><h4>Оптовику</h4><p>Смотри движения: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
+  <div><h4>Покупателю</h4><p>Проверь, не просят ли с тебя выше p75. Дешёвые лоты видны на странице сегмента.</p></div>
 </div>
 </main>
 <footer class="wrap">
-  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:26 ·
-  <a href="https://t.me/FunPayExtAnalyticBot">бот</a>
+  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:42 ·
+  <a href="https://t.me/FunPayExtAnalyticBot">бот</a> · <a href="about/">о проекте</a> ·
+  <a href="api/">API</a>
 </footer>
+<script src="assets/app.js"></script>
 </body>
 </html>

@@ -104,176 +104,213 @@
     .head-stats { gap: 16px; }
   }
 
-.btn {
-  display: inline-block; background: var(--accent); color: #08111d;
-  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
-}
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
-.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-.scenario h4 { margin: 0 0 6px; font-size: 14px; }
-.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+.btn { display:inline-block; background:var(--accent); color:#08111d; padding:10px 14px;
+  border-radius:10px; font-weight:650; margin:6px 6px 6px 0; }
+.btn.ghost { background:var(--panel); color:var(--text); border:1px solid var(--line); }
+.hero-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.scenario { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0 0; }
+.scenario > div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.scenario h4 { margin:0 0 6px; font-size:14px; }
+.scenario p { margin:0; color:var(--muted); font-size:13px; }
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.tool { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.tool:hover { border-color:#3a4656; }
+.tool h4 { margin:0 0 6px; font-size:15px; }
+.tool p { margin:0; color:var(--muted); font-size:13px; }
+.chart { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+.field { display:flex; flex-direction:column; gap:6px; margin:0 0 12px; }
+.field span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.field input, .field select { background:var(--panel2); border:1px solid var(--line); color:var(--text);
+  padding:10px 12px; border-radius:9px; font:inherit; outline:none; }
+.field input:focus, .field select:focus { border-color:#3a4656; }
+.tool-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; max-width:760px; }
+.result { margin-top:14px; padding:14px; border-radius:12px; background:var(--panel2); border:1px solid var(--line); }
+.result.good { border-color:rgba(63,185,80,.4); }
+.result.warn { border-color:rgba(240,180,60,.4); }
+.result.bad { border-color:rgba(248,81,73,.4); }
+.result h3 { margin:0 0 6px; font-size:18px; }
+.big { font-size:28px; font-weight:700; letter-spacing:-.03em; }
+.bar { height:10px; background:var(--panel2); border-radius:999px; overflow:hidden; margin:10px 0; }
+.bar > i { display:block; height:100%; background:var(--accent); }
+.faq details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; }
+.faq summary { cursor:pointer; font-weight:600; }
+.faq p { color:var(--muted); margin:8px 0 0; }
+.kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+.kv > div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.kv span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.kv strong { font-size:16px; }
+.search-results { margin-top:12px; }
+.search-results a { display:block; padding:10px 12px; border-bottom:1px solid var(--line); }
+.search-results a:hover { background:var(--panel); }
+.search-results small { color:var(--muted); }
 </style>
 </head>
-<body>
+<body data-root="../../">
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="../../index.html">FPLC <span>index</span></a>
-    <nav><a href="../../c/1906/">Counter-Strike 2</a><a href="../../c/967/">Brawl Stars</a><a href="../../c/972/">Clash of Clans</a><a href="../../c/401/">Roblox</a><a href="../../c/696/">Genshin Impact</a></nav>
+    <nav><a href="../../index.html">Обзор</a><a href="../../games/">Игры</a><a href="../../market/">Движения</a><a href="../../tools/check/">Проверка цены</a><a href="../../tools/calc/">Калькулятор</a><a href="../../search/">Поиск</a><a href="../../api/">API</a><a href="../../faq/">FAQ</a></nav>
   </div>
 </header>
 <main class="wrap">
-<div class="crumb"><a href="../../index.html">Обзор</a> / Brawl Stars / Gems</div>
+<div class="crumb"><a href="../../index.html">Обзор</a> / <a href="../../games/">Игры</a> / Brawl Stars</div>
 <section class="head">
   <div>
     <h1>Brawl Stars <span class="muted">/ Gems</span></h1>
-    <p class="sub">Снимок 11-29 17:25 · 1669 лотов · 170 продавцов</p>
+    <p class="sub">Снимок 11-29 17:41 · 1693 лотов · 171 продавцов</p>
   </div>
   <div class="head-stats">
-    <div><span>Медиана</span><strong>1258.35 ₽</strong></div>
-    <div><span>p25–p75</span><strong>557.74 – 4002.16</strong></div>
+    <div><span>Медиана</span><strong>1247.82 ₽</strong></div>
+    <div><span>p25–p75</span><strong>559.61 – 3959.27</strong></div>
     <div><span>Онлайн</span><strong>96%</strong></div>
     <div><span>Топ-10</span><strong>12%</strong></div>
   </div>
 </section>
-<span class="delta flat">—</span>
+<div class="hero-actions">
+  <span class="delta down">-0.8%</span>
+  <a class="btn" href="../../tools/check/?cid=967">Проверить цену</a>
+  <a class="btn ghost" href="../../market/">Движения рынка</a>
+</div>
 
+<h3>История медианы</h3>
+<svg class="chart" viewBox="0 0 900 240" preserveAspectRatio="xMidYMid meet" role="img"><line x1="58" y1="210.0" x2="882" y2="210.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="213.0" text-anchor="end" fill="var(--muted)" font-size="10">1 248</text><line x1="58" y1="114.0" x2="882" y2="114.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="117.0" text-anchor="end" fill="var(--muted)" font-size="10">1 253</text><line x1="58" y1="18.0" x2="882" y2="18.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="21.0" text-anchor="end" fill="var(--muted)" font-size="10">1 258</text><polygon points="58,210 58.0,18.0 882.0,210.0 882,210" fill="rgba(88,166,255,.12)"/><polyline points="58.0,18.0 882.0,210.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/><circle cx="58.0" cy="18.0" r="2.5" fill="var(--accent)"/><circle cx="882.0" cy="210.0" r="2.5" fill="var(--accent)"/></svg>
+
+<h3>Сегменты</h3>
 <input id="search" class="search" placeholder="Поиск по сегментам…" autocomplete="off">
-<div class="table-wrap">
-  <table id="segments">
-    <thead><tr><th>Сегмент</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">p25</th><th class="num">Медиана</th><th class="num">p75</th><th class="num">Макс</th></tr></thead>
-    <tbody><tr>
+<div class="table-wrap"><table id="segments">
+<thead><tr><th>Сегмент</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">p25</th><th class="num">Медиана</th><th class="num">p75</th><th class="num">Макс</th></tr></thead>
+<tbody><tr>
           <td class="title"><a href="s/2f82dedd175a.html">170 гемов</a></td>
-          <td class="num">174</td>
+          <td class="num">176</td>
           <td class="num">137</td>
           <td class="num">204.18</td>
-          <td class="num">883.96</td>
-          <td class="num"><strong>1014.02</strong></td>
-          <td class="num">1134.38</td>
+          <td class="num">879.84</td>
+          <td class="num"><strong>1011.81</strong></td>
+          <td class="num">1133.67</td>
           <td class="num">2363.30</td>
         </tr><tr>
-          <td class="title"><a href="s/cc7090b4859a.html">360 гемов</a></td>
-          <td class="num">170</td>
+          <td class="title"><a href="s/ad9d7ca4a8ec.html">80 гемов</a></td>
+          <td class="num">174</td>
           <td class="num">137</td>
+          <td class="num">177.01</td>
+          <td class="num">449.69</td>
+          <td class="num"><strong>527.95</strong></td>
+          <td class="num">579.35</td>
+          <td class="num">6675.76</td>
+        </tr><tr>
+          <td class="title"><a href="s/cc7090b4859a.html">360 гемов</a></td>
+          <td class="num">173</td>
+          <td class="num">138</td>
           <td class="num">498.21</td>
-          <td class="num">1818.08</td>
-          <td class="num"><strong>2029.13</strong></td>
-          <td class="num">2262.83</td>
+          <td class="num">1840.00</td>
+          <td class="num"><strong>2032.44</strong></td>
+          <td class="num">2265.58</td>
           <td class="num">2835.96</td>
         </tr><tr>
-          <td class="title"><a href="s/ad9d7ca4a8ec.html">80 гемов</a></td>
-          <td class="num">170</td>
-          <td class="num">134</td>
-          <td class="num">177.45</td>
-          <td class="num">447.39</td>
-          <td class="num"><strong>523.03</strong></td>
-          <td class="num">582.08</td>
-          <td class="num">1099.80</td>
-        </tr><tr>
           <td class="title"><a href="s/36207a321000.html">30 гемов</a></td>
-          <td class="num">162</td>
-          <td class="num">131</td>
-          <td class="num">96.57</td>
-          <td class="num">195.93</td>
+          <td class="num">164</td>
+          <td class="num">134</td>
+          <td class="num">96.13</td>
+          <td class="num">197.63</td>
           <td class="num"><strong>231.60</strong></td>
-          <td class="num">274.95</td>
+          <td class="num">274.94</td>
           <td class="num">3189.41</td>
         </tr><tr>
           <td class="title"><a href="s/746932ca2151.html">950 гемов</a></td>
-          <td class="num">152</td>
-          <td class="num">122</td>
+          <td class="num">159</td>
+          <td class="num">127</td>
           <td class="num">878.53</td>
-          <td class="num">4248.05</td>
-          <td class="num"><strong>4963.87</strong></td>
+          <td class="num">4481.76</td>
+          <td class="num"><strong>4964.82</strong></td>
           <td class="num">5498.98</td>
           <td class="num">8663.78</td>
         </tr><tr>
           <td class="title"><a href="s/85dbc3e75925.html">2000 гемов</a></td>
-          <td class="num">142</td>
-          <td class="num">112</td>
-          <td class="num">2008.21</td>
-          <td class="num">8578.77</td>
+          <td class="num">147</td>
+          <td class="num">116</td>
+          <td class="num">2007.90</td>
+          <td class="num">8649.67</td>
           <td class="num"><strong>9898.17</strong></td>
           <td class="num">10871.17</td>
           <td class="num">13612.60</td>
         </tr><tr>
           <td class="title"><a href="s/813edaeb5c6b.html">200 гемов</a></td>
-          <td class="num">82</td>
-          <td class="num">74</td>
-          <td class="num">318.93</td>
-          <td class="num">1088.17</td>
-          <td class="num"><strong>1188.39</strong></td>
-          <td class="num">1319.50</td>
+          <td class="num">85</td>
+          <td class="num">76</td>
+          <td class="num">318.59</td>
+          <td class="num">1086.22</td>
+          <td class="num"><strong>1187.08</strong></td>
+          <td class="num">1318.72</td>
           <td class="num">2089.61</td>
         </tr><tr>
           <td class="title"><a href="s/bd67c0d42d1d.html">110 гемов</a></td>
-          <td class="num">77</td>
-          <td class="num">69</td>
+          <td class="num">79</td>
+          <td class="num">71</td>
           <td class="num">161.41</td>
-          <td class="num">635.61</td>
-          <td class="num"><strong>700.00</strong></td>
-          <td class="num">773.27</td>
+          <td class="num">627.40</td>
+          <td class="num"><strong>699.11</strong></td>
+          <td class="num">771.56</td>
           <td class="num">1165.78</td>
         </tr><tr>
           <td class="title"><a href="s/c3e86c803a78.html">250 гемов</a></td>
-          <td class="num">73</td>
-          <td class="num">66</td>
+          <td class="num">74</td>
+          <td class="num">67</td>
           <td class="num">299.92</td>
-          <td class="num">1318.79</td>
-          <td class="num"><strong>1500.00</strong></td>
-          <td class="num">1650.24</td>
+          <td class="num">1325.71</td>
+          <td class="num"><strong>1497.96</strong></td>
+          <td class="num">1649.92</td>
           <td class="num">2749.49</td>
+        </tr><tr>
+          <td class="title"><a href="s/a8f3ea606608.html">530 гемов</a></td>
+          <td class="num">69</td>
+          <td class="num">62</td>
+          <td class="num">615.96</td>
+          <td class="num">2315.94</td>
+          <td class="num"><strong>2941.96</strong></td>
+          <td class="num">3253.20</td>
+          <td class="num">4632.06</td>
         </tr><tr>
           <td class="title"><a href="s/40a80a3c495a.html">720 гемов</a></td>
           <td class="num">68</td>
           <td class="num">62</td>
           <td class="num">699.25</td>
           <td class="num">3355.88</td>
-          <td class="num"><strong>3925.99</strong></td>
+          <td class="num"><strong>3905.99</strong></td>
           <td class="num">4309.00</td>
-          <td class="num">5671.92</td>
-        </tr><tr>
-          <td class="title"><a href="s/a8f3ea606608.html">530 гемов</a></td>
-          <td class="num">67</td>
-          <td class="num">60</td>
-          <td class="num">616.27</td>
-          <td class="num">2213.89</td>
-          <td class="num"><strong>2949.00</strong></td>
-          <td class="num">3287.40</td>
-          <td class="num">4632.06</td>
+          <td class="num">6144.58</td>
         </tr><tr>
           <td class="title"><a href="s/8dd92200b549.html">4000 гемов</a></td>
           <td class="num">64</td>
           <td class="num">57</td>
-          <td class="num">6799.06</td>
+          <td class="num">6798.76</td>
           <td class="num">17580.16</td>
-          <td class="num"><strong>19369.52</strong></td>
-          <td class="num">21110.88</td>
-          <td class="num">27494.91</td>
+          <td class="num"><strong>19316.97</strong></td>
+          <td class="num">20937.37</td>
+          <td class="num">26395.11</td>
         </tr><tr>
           <td class="title"><a href="s/b1ad870aaddd.html">1310 гемов</a></td>
-          <td class="num">57</td>
-          <td class="num">53</td>
-          <td class="num">2267.86</td>
-          <td class="num">6345.31</td>
-          <td class="num"><strong>6875.00</strong></td>
-          <td class="num">7414.83</td>
-          <td class="num">8775.25</td>
+          <td class="num">60</td>
+          <td class="num">56</td>
+          <td class="num">2267.54</td>
+          <td class="num">6385.87</td>
+          <td class="num"><strong>6861.22</strong></td>
+          <td class="num">7417.13</td>
+          <td class="num">9788.19</td>
         </tr><tr>
           <td class="title"><a href="s/5c9dd7d2dba8.html">90 гемов</a></td>
-          <td class="num">36</td>
-          <td class="num">27</td>
+          <td class="num">35</td>
+          <td class="num">26</td>
           <td class="num">94.54</td>
           <td class="num">113.44</td>
-          <td class="num"><strong>126.43</strong></td>
-          <td class="num">143.85</td>
+          <td class="num"><strong>123.86</strong></td>
+          <td class="num">141.80</td>
           <td class="num">203.34</td>
         </tr><tr>
           <td class="title"><a href="s/f3fa452f1081.html">300 гемов</a></td>
-          <td class="num">18</td>
-          <td class="num">16</td>
+          <td class="num">19</td>
+          <td class="num">17</td>
           <td class="num">444.30</td>
-          <td class="num">913.74</td>
+          <td class="num">927.48</td>
           <td class="num"><strong>1039.85</strong></td>
           <td class="num">1099.80</td>
           <td class="num">1188.99</td>
@@ -297,13 +334,22 @@
           <td class="num">1015.59</td>
         </tr><tr>
           <td class="title"><a href="s/1664b2498df1.html">160 гемов</a></td>
-          <td class="num">10</td>
-          <td class="num">10</td>
+          <td class="num">11</td>
+          <td class="num">11</td>
           <td class="num">769.86</td>
-          <td class="num">811.06</td>
-          <td class="num"><strong>860.39</strong></td>
+          <td class="num">821.44</td>
+          <td class="num"><strong>850.79</strong></td>
           <td class="num">879.84</td>
           <td class="num">1134.38</td>
+        </tr><tr>
+          <td class="title"><a href="s/6f94971bc67c.html">140 гемов</a></td>
+          <td class="num">10</td>
+          <td class="num">10</td>
+          <td class="num">619.19</td>
+          <td class="num">691.78</td>
+          <td class="num"><strong>743.12</strong></td>
+          <td class="num">764.09</td>
+          <td class="num">795.00</td>
         </tr><tr>
           <td class="title"><a href="s/6311237ae8dc.html">100 гемов</a></td>
           <td class="num">10</td>
@@ -314,24 +360,6 @@
           <td class="num">352.44</td>
           <td class="num">548.84</td>
         </tr><tr>
-          <td class="title"><a href="s/6f94971bc67c.html">140 гемов</a></td>
-          <td class="num">9</td>
-          <td class="num">9</td>
-          <td class="num">683.67</td>
-          <td class="num">708.29</td>
-          <td class="num"><strong>743.12</strong></td>
-          <td class="num">769.86</td>
-          <td class="num">795.00</td>
-        </tr><tr>
-          <td class="title"><a href="s/c6441cae6d67.html">60 гемов</a></td>
-          <td class="num">9</td>
-          <td class="num">9</td>
-          <td class="num">269.89</td>
-          <td class="num">306.16</td>
-          <td class="num"><strong>345.80</strong></td>
-          <td class="num">415.94</td>
-          <td class="num">522.38</td>
-        </tr><tr>
           <td class="title"><a href="s/253482a51a13.html">190 гемов</a></td>
           <td class="num">9</td>
           <td class="num">7</td>
@@ -341,6 +369,24 @@
           <td class="num">650.00</td>
           <td class="num">661.72</td>
         </tr><tr>
+          <td class="title"><a href="s/e9ca199286ad.html">50 гемов</a></td>
+          <td class="num">8</td>
+          <td class="num">8</td>
+          <td class="num">178.17</td>
+          <td class="num">192.04</td>
+          <td class="num"><strong>200.43</strong></td>
+          <td class="num">221.50</td>
+          <td class="num">245.46</td>
+        </tr><tr>
+          <td class="title"><a href="s/c6441cae6d67.html">60 гемов</a></td>
+          <td class="num">8</td>
+          <td class="num">8</td>
+          <td class="num">269.89</td>
+          <td class="num">302.77</td>
+          <td class="num"><strong>332.40</strong></td>
+          <td class="num">375.19</td>
+          <td class="num">421.10</td>
+        </tr><tr>
           <td class="title"><a href="s/5f69803f0f8e.html">95 гемов</a></td>
           <td class="num">8</td>
           <td class="num">8</td>
@@ -349,15 +395,6 @@
           <td class="num"><strong>427.60</strong></td>
           <td class="num">441.41</td>
           <td class="num">450.00</td>
-        </tr><tr>
-          <td class="title"><a href="s/e9ca199286ad.html">50 гемов</a></td>
-          <td class="num">7</td>
-          <td class="num">7</td>
-          <td class="num">184.00</td>
-          <td class="num">196.62</td>
-          <td class="num"><strong>202.35</strong></td>
-          <td class="num">224.00</td>
-          <td class="num">245.46</td>
         </tr><tr>
           <td class="title"><a href="s/92cd7ed27076.html">600 гемов</a></td>
           <td class="num">6</td>
@@ -377,15 +414,6 @@
           <td class="num">661.72</td>
           <td class="num">5671.92</td>
         </tr><tr>
-          <td class="title"><a href="s/cefaacbfc06e.html">6000 гемов</a></td>
-          <td class="num">5</td>
-          <td class="num">5</td>
-          <td class="num">30024.44</td>
-          <td class="num">34031.50</td>
-          <td class="num"><strong>35499.00</strong></td>
-          <td class="num">37011.52</td>
-          <td class="num">40252.55</td>
-        </tr><tr>
           <td class="title"><a href="s/8b3e328b6212.html">150 гемов</a></td>
           <td class="num">4</td>
           <td class="num">4</td>
@@ -394,6 +422,24 @@
           <td class="num"><strong>440.67</strong></td>
           <td class="num">533.61</td>
           <td class="num">661.72</td>
+        </tr><tr>
+          <td class="title"><a href="s/cefaacbfc06e.html">6000 гемов</a></td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="num">30024.44</td>
+          <td class="num">34130.36</td>
+          <td class="num"><strong>36255.26</strong></td>
+          <td class="num">37821.78</td>
+          <td class="num">40252.55</td>
+        </tr><tr>
+          <td class="title"><a href="s/4362de7fa243.html">700 гемов</a></td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="num">2778.29</td>
+          <td class="num">2892.44</td>
+          <td class="num"><strong>2960.24</strong></td>
+          <td class="num">3232.32</td>
+          <td class="num">3959.27</td>
         </tr><tr>
           <td class="title"><a href="s/890ff55e1cd3.html">120 гемов</a></td>
           <td class="num">3</td>
@@ -431,24 +477,6 @@
           <td class="num">2114.85</td>
           <td class="num">2268.77</td>
         </tr><tr>
-          <td class="title"><a href="s/4362de7fa243.html">700 гемов</a></td>
-          <td class="num">3</td>
-          <td class="num">3</td>
-          <td class="num">2778.29</td>
-          <td class="num">2854.39</td>
-          <td class="num"><strong>2930.49</strong></td>
-          <td class="num">2960.24</td>
-          <td class="num">2990.00</td>
-        </tr><tr>
-          <td class="title"><a href="s/7d8dc909b71c.html">10000 гемов</a></td>
-          <td class="num">2</td>
-          <td class="num">2</td>
-          <td class="num">46999.99</td>
-          <td class="num">48957.13</td>
-          <td class="num"><strong>50914.26</strong></td>
-          <td class="num">52871.39</td>
-          <td class="num">54828.52</td>
-        </tr><tr>
           <td class="title"><a href="s/9aac3bb5c9e8.html">510 гемов</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
@@ -458,9 +486,25 @@
           <td class="num">2145.99</td>
           <td class="num">2199.59</td>
         </tr></tbody>
-  </table>
-</div>
-<p class="note">Снимок 11-29 17:25. Нажми на сегмент, чтобы увидеть историю, текущие лоты и алерт.</p>
+</table></div>
+<p class="note">Снимок 11-29 17:41. Нажми на сегмент → история, текущие лоты и алерт.</p>
+
+<h3>Крупнейшие продавцы</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Продавец</th><th class="num">Лотов</th><th class="num">Отзывов</th><th class="num">Онлайн</th></tr></thead>
+<tbody><tr><td>vanylka</td><td class="num">20</td>
+        <td class="num">7523</td><td class="num">100%</td></tr><tr><td>madtvixon</td><td class="num">20</td>
+        <td class="num">18855</td><td class="num">100%</td></tr><tr><td>kabachekt433434</td><td class="num">20</td>
+        <td class="num">5140</td><td class="num">100%</td></tr><tr><td>hiskay</td><td class="num">20</td>
+        <td class="num">52794</td><td class="num">100%</td></tr><tr><td>Yura09</td><td class="num">20</td>
+        <td class="num">15717</td><td class="num">100%</td></tr><tr><td>Silentium18</td><td class="num">20</td>
+        <td class="num">23547</td><td class="num">100%</td></tr><tr><td>Linar12342</td><td class="num">20</td>
+        <td class="num">30760</td><td class="num">100%</td></tr><tr><td>LXShop</td><td class="num">20</td>
+        <td class="num">20539</td><td class="num">100%</td></tr><tr><td>KitKat444</td><td class="num">20</td>
+        <td class="num">14265</td><td class="num">100%</td></tr><tr><td>GameGlow</td><td class="num">20</td>
+        <td class="num">5367</td><td class="num">100%</td></tr></tbody>
+</table></div>
+
 <script>
 const input = document.getElementById('search');
 if (input) {
@@ -475,8 +519,10 @@ if (input) {
 </script>
 </main>
 <footer class="wrap">
-  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:26 ·
-  <a href="https://t.me/FunPayExtAnalyticBot">бот</a>
+  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:42 ·
+  <a href="https://t.me/FunPayExtAnalyticBot">бот</a> · <a href="../../about/">о проекте</a> ·
+  <a href="../../api/">API</a>
 </footer>
+<script src="../../assets/app.js"></script>
 </body>
 </html>

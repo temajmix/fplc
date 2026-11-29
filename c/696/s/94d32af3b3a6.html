@@ -104,30 +104,61 @@
     .head-stats { gap: 16px; }
   }
 
-.btn {
-  display: inline-block; background: var(--accent); color: #08111d;
-  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
-}
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
-.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-.scenario h4 { margin: 0 0 6px; font-size: 14px; }
-.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+.btn { display:inline-block; background:var(--accent); color:#08111d; padding:10px 14px;
+  border-radius:10px; font-weight:650; margin:6px 6px 6px 0; }
+.btn.ghost { background:var(--panel); color:var(--text); border:1px solid var(--line); }
+.hero-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.scenario { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0 0; }
+.scenario > div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.scenario h4 { margin:0 0 6px; font-size:14px; }
+.scenario p { margin:0; color:var(--muted); font-size:13px; }
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.tool { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.tool:hover { border-color:#3a4656; }
+.tool h4 { margin:0 0 6px; font-size:15px; }
+.tool p { margin:0; color:var(--muted); font-size:13px; }
+.chart { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+.field { display:flex; flex-direction:column; gap:6px; margin:0 0 12px; }
+.field span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.field input, .field select { background:var(--panel2); border:1px solid var(--line); color:var(--text);
+  padding:10px 12px; border-radius:9px; font:inherit; outline:none; }
+.field input:focus, .field select:focus { border-color:#3a4656; }
+.tool-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; max-width:760px; }
+.result { margin-top:14px; padding:14px; border-radius:12px; background:var(--panel2); border:1px solid var(--line); }
+.result.good { border-color:rgba(63,185,80,.4); }
+.result.warn { border-color:rgba(240,180,60,.4); }
+.result.bad { border-color:rgba(248,81,73,.4); }
+.result h3 { margin:0 0 6px; font-size:18px; }
+.big { font-size:28px; font-weight:700; letter-spacing:-.03em; }
+.bar { height:10px; background:var(--panel2); border-radius:999px; overflow:hidden; margin:10px 0; }
+.bar > i { display:block; height:100%; background:var(--accent); }
+.faq details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; }
+.faq summary { cursor:pointer; font-weight:600; }
+.faq p { color:var(--muted); margin:8px 0 0; }
+.kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+.kv > div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.kv span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.kv strong { font-size:16px; }
+.search-results { margin-top:12px; }
+.search-results a { display:block; padding:10px 12px; border-bottom:1px solid var(--line); }
+.search-results a:hover { background:var(--panel); }
+.search-results small { color:var(--muted); }
 </style>
 </head>
-<body>
+<body data-root="../../../">
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="../../../index.html">FPLC <span>index</span></a>
-    <nav><a href="../../../c/1906/">Counter-Strike 2</a><a href="../../../c/967/">Brawl Stars</a><a href="../../../c/972/">Clash of Clans</a><a href="../../../c/401/">Roblox</a><a href="../../../c/696/">Genshin Impact</a></nav>
+    <nav><a href="../../../index.html">Обзор</a><a href="../../../games/">Игры</a><a href="../../../market/">Движения</a><a href="../../../tools/check/">Проверка цены</a><a href="../../../tools/calc/">Калькулятор</a><a href="../../../search/">Поиск</a><a href="../../../api/">API</a><a href="../../../faq/">FAQ</a></nav>
   </div>
 </header>
 <main class="wrap">
-<div class="crumb"><a href="../../../index.html">Обзор</a> / <a href="../"> Genshin Impact</a> / AR 35–44 · нероленный · без примогемов</div>
+<div class="crumb"><a href="../../../index.html">Обзор</a> /
+  <a href="../">Genshin Impact</a> / AR 35–44 · нероленный · без примогемов</div>
 <section class="head">
   <div>
     <h1>AR 35–44 · нероленный · без примогемов</h1>
-    <p class="sub">Genshin Impact / Accounts · последний снимок 11-29 17:26</p>
+    <p class="sub">Genshin Impact / Accounts · снимок 11-29 17:42</p>
   </div>
   <div class="head-stats">
     <div><span>Медиана</span><strong>4393.08 ₽</strong></div>
@@ -137,216 +168,140 @@
   </div>
 </section>
 
-<a class="btn" href="https://t.me/FunPayExtAnalyticBot?start=alert_696_94d32af3b3a6">🔔 Алерт в Telegram</a>
-<p class="note">Бот спросит направление и порог, а потом напишет, когда медиана сегмента его пересечёт.</p>
+<div class="hero-actions">
+  <a class="btn" href="https://t.me/FunPayExtAnalyticBot?start=alert_696_94d32af3b3a6">🔔 Алерт в Telegram</a>
+  <a class="btn ghost" href="../../../tools/check/?cid=696&slug=94d32af3b3a6">Проверить свою цену</a>
+</div>
 
-
+<h3>Динамика медианы</h3>
+<svg class="chart" viewBox="0 0 900 240" preserveAspectRatio="xMidYMid meet" role="img"><line x1="58" y1="210.0" x2="882" y2="210.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="213.0" text-anchor="end" fill="var(--muted)" font-size="10">4 393</text><line x1="58" y1="210.0" x2="882" y2="210.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="213.0" text-anchor="end" fill="var(--muted)" font-size="10">4 393</text><line x1="58" y1="210.0" x2="882" y2="210.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="213.0" text-anchor="end" fill="var(--muted)" font-size="10">4 393</text><polygon points="58,210 58.0,210.0 882.0,210.0 882,210" fill="rgba(88,166,255,.12)"/><polyline points="58.0,210.0 882.0,210.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/><circle cx="58.0" cy="210.0" r="2.5" fill="var(--accent)"/><circle cx="882.0" cy="210.0" r="2.5" fill="var(--accent)"/><text x="58" y="232" fill="var(--muted)" font-size="10">11-29 17:26</text><text x="882" y="232" text-anchor="end" fill="var(--muted)" font-size="10">11-29 17:42</text></svg>
 
 <h3>История</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Снимок</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">Медиана</th><th class="num">Макс</th></tr></thead>
-<tbody><tr>
-          <td>11-29 17:26</td>
-          <td class="num">26</td>
-          <td class="num">13</td>
-          <td class="num">183.30</td>
-          <td class="num"><strong>4393.08</strong></td>
-          <td class="num">109979.63</td>
-        </tr></tbody>
-</table></div>
+<tbody><tr><td>11-29 17:42</td><td class="num">26</td>
+        <td class="num">13</td><td class="num">183.30</td>
+        <td class="num"><strong>4393.08</strong></td>
+        <td class="num">109979.63</td></tr><tr><td>11-29 17:26</td><td class="num">26</td>
+        <td class="num">13</td><td class="num">183.30</td>
+        <td class="num"><strong>4393.08</strong></td>
+        <td class="num">109979.63</td></tr></tbody></table></div>
 
 <h3>Сейчас в продаже</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Лот</th><th>Продавец</th><th>Статус</th><th class="num">Наличие</th><th class="num">Цена</th><th></th></tr></thead>
-<tbody><tr>
-          <td class="title">❤️‍🔥АККАУНТ❤️‍🔥35 AR❤️‍🔥ЕВРОПА❤️‍🔥13 ПЕРСОНАЖЕЙ❤️‍🔥ПОЛНЫЙ ДОСТУП❤️‍🔥БЫСТРАЯ ВЫДАЧА❤️‍🔥</td>
-          <td>AZKABARSHOP</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>183.30 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=76589689" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">🍀✅АККАУНТ🍀✅35 AR🍀✅ЕВРОПА🍀✅13 ПЕРСОНАЖЕЙ🍀✅ПОЛНЫЙ ДОСТУП🍀✅БЫСТРАЯ ВЫДАЧА🍀✅</td>
-          <td>MOSCHATEL</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>215.03 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=79866012" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">💛💛3 ЛЕГИ💛💛44 AR💛💛27 ПЕРСОНАЖЕЙ💛💛ПОЛНЫЙ ДОСТУП💛💛 (+3 АККАУНТА ДРУГИХ ИГР HOYOVERSE)</td>
-          <td>Fertynsqwer10</td>
-          <td><span class="tag off">offline</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>262.59 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83029048" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">EU🟪Ке цин🟣 Джинн С2💜100% гарант🔮откручено 55+</td>
-          <td>GlobalWarms</td>
-          <td><span class="tag off">offline</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>305.50 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82526109" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">фурина,кэцин с1 и эпики</td>
-          <td>TheKnave</td>
-          <td><span class="tag off">offline</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>305.50 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82917533" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">на аккаунте 3 легендарки</td>
-          <td>Arsenii1488</td>
-          <td><span class="tag off">offline</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>366.60 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81671088" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚜️ | | СКИРК+МИДЗУКИ С1+ ЧИЧИ||❤️‍🔥БЫТСРО И НАДЕЖНО❤️‍🔥</td>
-          <td>Dtes</td>
-          <td><span class="tag off">offline</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>400.00 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83312828" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">Варка с сигной, сандроне и Митя на 44 ранге</td>
-          <td>ElisGenshin</td>
-          <td><span class="tag off">offline</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>670.88 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83541414" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">🎀⚡ [ КИНИЧ ]   ✔️✅   [ МУАЛАНИ ]   ✔️✅   [ ШИЛОНЕН ]  🎀⚡ МИДЗУКИ</td>
-          <td>Merikkk</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>1000.00 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83336812" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №251⭐⭐⭐260 КРУТКИ/РОЛЛОВ ⭐⭐⭐24146 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4215.89 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13576829" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №253⭐⭐⭐260 КРУТКИ/РОЛЛОВ ⭐⭐⭐24796 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4344.20 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13557625" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №267⭐⭐⭐280 КРУТКИ/РОЛЛОВ ⭐⭐⭐26666 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4350.31 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13577041" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА№313⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐29523 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4386.97 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13577210" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №320⭐⭐⭐320 КРУТКИ/РОЛЛОВ ⭐⭐⭐30483 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4399.19 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13557459" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №346⭐⭐⭐330 КРУТКИ/РОЛЛОВ ⭐⭐⭐33675 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4483.50 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13557523" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №315⭐⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐ 29883 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4582.48 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13609608" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №311⭐⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐29671 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4615.48 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13557641" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №314⭐⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐29542 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>4643.58 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13577144" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">🔆270+ молитв|круток|роллов всего🔆24577 Камней истока🔆61 Обычные🍀36 Ивент Молитв🍀</td>
-          <td>RocketStars</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>5181.26 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=18831209" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">🔆310+ молитв|круток|роллов всего🔆29671 Камней истока🔆55 Обычные🍀44 Ивент Молитв🍀</td>
-          <td>RocketStars</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>5608.96 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=18831206" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">ПРИМОГЕМ✧ 🔔 280⍟ МОЛИТВ/КРУТКИ/РОЛЛОВ 🔔36 Ивент 🔔61 Обычных⍟</td>
-          <td>dzetaro</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>7087.58 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13337966" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №312⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐29554 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td>
-          <td>IGMarket</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>9531.57 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13609649" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">░▒▓█✅ AR 42 🟩【 240+ МОЛИТВ 】🟩 22000+ ПРИМОГЕМОВ 🟩 61 ОБЫЧНЫХ И 23 ИВЕНТ ✅</td>
-          <td>DotaSeller10</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>109979.63 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=25599972" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">░▒▓█✅ AR 42 🟩【 240+ МОЛИТВ 】🟩 22000+ ПРИМОГЕМОВ 🟩 61 ОБЫЧНЫХ И 23 ИВЕНТ ✅</td>
-          <td>DotaSeller10</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>109979.63 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=25599930" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">░▒▓█✅ AR 44 🟩【 290+ МОЛИТВ 】🟩 26000+ ПРИМОГЕМОВ 🟩 72 ОБЫЧНЫХ И 26 ИВЕНТ ✅</td>
-          <td>DotaSeller10</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>109979.63 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=25599633" target="_blank" rel="noopener">FunPay</a></td>
-        </tr><tr>
-          <td class="title">░▒▓█✅ AR 44 🟩【 290+ МОЛИТВ 】🟩 26000+ ПРИМОГЕМОВ 🟩 72 ОБЫЧНЫХ И 26 ИВЕНТ ✅</td>
-          <td>DotaSeller10</td>
-          <td><span class="tag on">online</span></td>
-          <td class="num">—</td>
-          <td class="num"><strong>109979.63 ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=25599586" target="_blank" rel="noopener">FunPay</a></td>
-        </tr></tbody>
-</table></div>
+<tbody><tr><td class="title">❤️‍🔥АККАУНТ❤️‍🔥35 AR❤️‍🔥ЕВРОПА❤️‍🔥13 ПЕРСОНАЖЕЙ❤️‍🔥ПОЛНЫЙ ДОСТУП❤️‍🔥БЫСТРАЯ ВЫДАЧА❤️‍🔥</td><td>AZKABARSHOP</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>183.30 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=76589689" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🍀✅АККАУНТ🍀✅35 AR🍀✅ЕВРОПА🍀✅13 ПЕРСОНАЖЕЙ🍀✅ПОЛНЫЙ ДОСТУП🍀✅БЫСТРАЯ ВЫДАЧА🍀✅</td><td>MOSCHATEL</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>215.03 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=79866012" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">💛💛3 ЛЕГИ💛💛44 AR💛💛27 ПЕРСОНАЖЕЙ💛💛ПОЛНЫЙ ДОСТУП💛💛 (+3 АККАУНТА ДРУГИХ ИГР HOYOVERSE)</td><td>Fertynsqwer10</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>262.59 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83029048" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">EU🟪Ке цин🟣 Джинн С2💜100% гарант🔮откручено 55+</td><td>GlobalWarms</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>305.50 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82526109" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">фурина,кэцин с1 и эпики</td><td>TheKnave</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>305.50 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=82917533" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">на аккаунте 3 легендарки</td><td>Arsenii1488</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>366.60 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=81671088" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚜️ | | СКИРК+МИДЗУКИ С1+ ЧИЧИ||❤️‍🔥БЫТСРО И НАДЕЖНО❤️‍🔥</td><td>Dtes</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>400.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83312828" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">Варка с сигной, сандроне и Митя на 44 ранге</td><td>ElisGenshin</td>
+        <td><span class="tag off">offline</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>670.88 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83541414" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🎀⚡ [ КИНИЧ ]   ✔️✅   [ МУАЛАНИ ]   ✔️✅   [ ШИЛОНЕН ]  🎀⚡ МИДЗУКИ</td><td>Merikkk</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>1000.00 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=83336812" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №251⭐⭐⭐260 КРУТКИ/РОЛЛОВ ⭐⭐⭐24146 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4215.89 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13576829" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №253⭐⭐⭐260 КРУТКИ/РОЛЛОВ ⭐⭐⭐24796 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4344.20 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13557625" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №267⭐⭐⭐280 КРУТКИ/РОЛЛОВ ⭐⭐⭐26666 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4350.31 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13577041" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА№313⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐29523 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4386.97 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13577210" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №320⭐⭐⭐320 КРУТКИ/РОЛЛОВ ⭐⭐⭐30483 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4399.19 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13557459" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №346⭐⭐⭐330 КРУТКИ/РОЛЛОВ ⭐⭐⭐33675 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4483.50 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13557523" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №315⭐⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐ 29883 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4582.48 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13609608" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №311⭐⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐29671 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4615.48 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13557641" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №314⭐⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐29542 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>4643.58 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13577144" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔆270+ молитв|круток|роллов всего🔆24577 Камней истока🔆61 Обычные🍀36 Ивент Молитв🍀</td><td>RocketStars</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>5181.26 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=18831209" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">🔆310+ молитв|круток|роллов всего🔆29671 Камней истока🔆55 Обычные🍀44 Ивент Молитв🍀</td><td>RocketStars</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>5608.96 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=18831206" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">ПРИМОГЕМ✧ 🔔 280⍟ МОЛИТВ/КРУТКИ/РОЛЛОВ 🔔36 Ивент 🔔61 Обычных⍟</td><td>dzetaro</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>7087.58 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13337966" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">⚡⚡⚡СТАРТОВЫЙ⚡⚡⚡АВТОРАЗДАЧА №312⭐⭐310 КРУТКИ/РОЛЛОВ ⭐⭐⭐29554 ПРИМОГЕМОВ/КАМНЕЙ💧💧💧</td><td>IGMarket</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>9531.57 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=13609649" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">░▒▓█✅ AR 42 🟩【 240+ МОЛИТВ 】🟩 22000+ ПРИМОГЕМОВ 🟩 61 ОБЫЧНЫХ И 23 ИВЕНТ ✅</td><td>DotaSeller10</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>109979.63 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=25599972" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">░▒▓█✅ AR 42 🟩【 240+ МОЛИТВ 】🟩 22000+ ПРИМОГЕМОВ 🟩 61 ОБЫЧНЫХ И 23 ИВЕНТ ✅</td><td>DotaSeller10</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>109979.63 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=25599930" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">░▒▓█✅ AR 44 🟩【 290+ МОЛИТВ 】🟩 26000+ ПРИМОГЕМОВ 🟩 72 ОБЫЧНЫХ И 26 ИВЕНТ ✅</td><td>DotaSeller10</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>109979.63 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=25599633" target="_blank" rel="noopener">FunPay</a></td></tr><tr><td class="title">░▒▓█✅ AR 44 🟩【 290+ МОЛИТВ 】🟩 26000+ ПРИМОГЕМОВ 🟩 72 ОБЫЧНЫХ И 26 ИВЕНТ ✅</td><td>DotaSeller10</td>
+        <td><span class="tag on">online</span></td>
+        <td class="num">—</td>
+        <td class="num"><strong>109979.63 ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id=25599586" target="_blank" rel="noopener">FunPay</a></td></tr></tbody></table></div>
 <p class="note">До 100 самых дешёвых активных лотов сегмента.</p>
 </main>
 <footer class="wrap">
-  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:26 ·
-  <a href="https://t.me/FunPayExtAnalyticBot">бот</a>
+  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:42 ·
+  <a href="https://t.me/FunPayExtAnalyticBot">бот</a> · <a href="../../../about/">о проекте</a> ·
+  <a href="../../../api/">API</a>
 </footer>
+<script src="../../../assets/app.js"></script>
 </body>
 </html>

@@ -104,45 +104,82 @@
     .head-stats { gap: 16px; }
   }
 
-.btn {
-  display: inline-block; background: var(--accent); color: #08111d;
-  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
-}
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
-.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-.scenario h4 { margin: 0 0 6px; font-size: 14px; }
-.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+.btn { display:inline-block; background:var(--accent); color:#08111d; padding:10px 14px;
+  border-radius:10px; font-weight:650; margin:6px 6px 6px 0; }
+.btn.ghost { background:var(--panel); color:var(--text); border:1px solid var(--line); }
+.hero-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.scenario { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0 0; }
+.scenario > div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.scenario h4 { margin:0 0 6px; font-size:14px; }
+.scenario p { margin:0; color:var(--muted); font-size:13px; }
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.tool { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.tool:hover { border-color:#3a4656; }
+.tool h4 { margin:0 0 6px; font-size:15px; }
+.tool p { margin:0; color:var(--muted); font-size:13px; }
+.chart { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+.field { display:flex; flex-direction:column; gap:6px; margin:0 0 12px; }
+.field span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.field input, .field select { background:var(--panel2); border:1px solid var(--line); color:var(--text);
+  padding:10px 12px; border-radius:9px; font:inherit; outline:none; }
+.field input:focus, .field select:focus { border-color:#3a4656; }
+.tool-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; max-width:760px; }
+.result { margin-top:14px; padding:14px; border-radius:12px; background:var(--panel2); border:1px solid var(--line); }
+.result.good { border-color:rgba(63,185,80,.4); }
+.result.warn { border-color:rgba(240,180,60,.4); }
+.result.bad { border-color:rgba(248,81,73,.4); }
+.result h3 { margin:0 0 6px; font-size:18px; }
+.big { font-size:28px; font-weight:700; letter-spacing:-.03em; }
+.bar { height:10px; background:var(--panel2); border-radius:999px; overflow:hidden; margin:10px 0; }
+.bar > i { display:block; height:100%; background:var(--accent); }
+.faq details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; }
+.faq summary { cursor:pointer; font-weight:600; }
+.faq p { color:var(--muted); margin:8px 0 0; }
+.kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+.kv > div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.kv span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.kv strong { font-size:16px; }
+.search-results { margin-top:12px; }
+.search-results a { display:block; padding:10px 12px; border-bottom:1px solid var(--line); }
+.search-results a:hover { background:var(--panel); }
+.search-results small { color:var(--muted); }
 </style>
 </head>
-<body>
+<body data-root="../../">
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="../../index.html">FPLC <span>index</span></a>
-    <nav><a href="../../c/1906/">Counter-Strike 2</a><a href="../../c/967/">Brawl Stars</a><a href="../../c/972/">Clash of Clans</a><a href="../../c/401/">Roblox</a><a href="../../c/696/">Genshin Impact</a></nav>
+    <nav><a href="../../index.html">Обзор</a><a href="../../games/">Игры</a><a href="../../market/">Движения</a><a href="../../tools/check/">Проверка цены</a><a href="../../tools/calc/">Калькулятор</a><a href="../../search/">Поиск</a><a href="../../api/">API</a><a href="../../faq/">FAQ</a></nav>
   </div>
 </header>
 <main class="wrap">
-<div class="crumb"><a href="../../index.html">Обзор</a> / Counter-Strike 2 / Skins</div>
+<div class="crumb"><a href="../../index.html">Обзор</a> / <a href="../../games/">Игры</a> / Counter-Strike 2</div>
 <section class="head">
   <div>
     <h1>Counter-Strike 2 <span class="muted">/ Skins</span></h1>
-    <p class="sub">Снимок 11-29 17:25 · 3715 лотов · 555 продавцов</p>
+    <p class="sub">Снимок 11-29 17:41 · 3715 лотов · 563 продавцов</p>
   </div>
   <div class="head-stats">
-    <div><span>Медиана</span><strong>457.18 ₽</strong></div>
-    <div><span>p25–p75</span><strong>102.49 – 3084.52</strong></div>
+    <div><span>Медиана</span><strong>454.00 ₽</strong></div>
+    <div><span>p25–p75</span><strong>102.55 – 3068.00</strong></div>
     <div><span>Онлайн</span><strong>83%</strong></div>
     <div><span>Топ-10</span><strong>11%</strong></div>
   </div>
 </section>
-<span class="delta flat">—</span>
+<div class="hero-actions">
+  <span class="delta down">-0.7%</span>
+  <a class="btn" href="../../tools/check/?cid=1906">Проверить цену</a>
+  <a class="btn ghost" href="../../market/">Движения рынка</a>
+</div>
 
+<h3>История медианы</h3>
+<svg class="chart" viewBox="0 0 900 240" preserveAspectRatio="xMidYMid meet" role="img"><line x1="58" y1="210.0" x2="882" y2="210.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="213.0" text-anchor="end" fill="var(--muted)" font-size="10">454</text><line x1="58" y1="114.0" x2="882" y2="114.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="117.0" text-anchor="end" fill="var(--muted)" font-size="10">456</text><line x1="58" y1="18.0" x2="882" y2="18.0" stroke="var(--line)" stroke-width="1"/><text x="50" y="21.0" text-anchor="end" fill="var(--muted)" font-size="10">457</text><polygon points="58,210 58.0,18.0 882.0,210.0 882,210" fill="rgba(88,166,255,.12)"/><polyline points="58.0,18.0 882.0,210.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/><circle cx="58.0" cy="18.0" r="2.5" fill="var(--accent)"/><circle cx="882.0" cy="210.0" r="2.5" fill="var(--accent)"/></svg>
+
+<h3>Сегменты</h3>
 <input id="search" class="search" placeholder="Поиск по сегментам…" autocomplete="off">
-<div class="table-wrap">
-  <table id="segments">
-    <thead><tr><th>Сегмент</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">p25</th><th class="num">Медиана</th><th class="num">p75</th><th class="num">Макс</th></tr></thead>
-    <tbody><tr>
+<div class="table-wrap"><table id="segments">
+<thead><tr><th>Сегмент</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">p25</th><th class="num">Медиана</th><th class="num">p75</th><th class="num">Макс</th></tr></thead>
+<tbody><tr>
           <td class="title"><a href="s/037144559e5d.html">awp | Древесная гадюка (после полевых испытаний)</a></td>
           <td class="num">14</td>
           <td class="num">10</td>
@@ -175,7 +212,7 @@
           <td class="num">10</td>
           <td class="num">357.29</td>
           <td class="num">405.08</td>
-          <td class="num"><strong>433.34</strong></td>
+          <td class="num"><strong>431.06</strong></td>
           <td class="num">452.99</td>
           <td class="num">457.35</td>
         </tr><tr>
@@ -183,7 +220,7 @@
           <td class="num">9</td>
           <td class="num">9</td>
           <td class="num">394.04</td>
-          <td class="num">414.71</td>
+          <td class="num">416.96</td>
           <td class="num"><strong>419.90</strong></td>
           <td class="num">451.04</td>
           <td class="num">451.04</td>
@@ -214,6 +251,15 @@
           <td class="num"><strong>368.98</strong></td>
           <td class="num">393.29</td>
           <td class="num">393.29</td>
+        </tr><tr>
+          <td class="title"><a href="s/a8c9ee14244a.html">m4a1-s | Чёрный лотос (после полевых испытаний)</a></td>
+          <td class="num">9</td>
+          <td class="num">9</td>
+          <td class="num">334.62</td>
+          <td class="num">365.93</td>
+          <td class="num"><strong>377.80</strong></td>
+          <td class="num">742.25</td>
+          <td class="num">971.49</td>
         </tr><tr>
           <td class="title"><a href="s/6ad7b865b11c.html">desert eagle | Механо-пушка (после полевых испытаний)</a></td>
           <td class="num">9</td>
@@ -260,15 +306,6 @@
           <td class="num">369.09</td>
           <td class="num">369.09</td>
         </tr><tr>
-          <td class="title"><a href="s/a8c9ee14244a.html">m4a1-s | Чёрный лотос (после полевых испытаний)</a></td>
-          <td class="num">8</td>
-          <td class="num">8</td>
-          <td class="num">334.62</td>
-          <td class="num">366.55</td>
-          <td class="num"><strong>382.12</strong></td>
-          <td class="num">744.19</td>
-          <td class="num">971.49</td>
-        </tr><tr>
           <td class="title"><a href="s/7cbc1e181ba6.html">m4a1-s | Эмфорозавр-S (после полевых испытаний)</a></td>
           <td class="num">8</td>
           <td class="num">8</td>
@@ -292,7 +329,7 @@
           <td class="num">7</td>
           <td class="num">346.50</td>
           <td class="num">394.83</td>
-          <td class="num"><strong>415.83</strong></td>
+          <td class="num"><strong>410.19</strong></td>
           <td class="num">450.29</td>
           <td class="num">450.29</td>
         </tr><tr>
@@ -336,9 +373,9 @@
           <td class="num">7</td>
           <td class="num">7</td>
           <td class="num">41.69</td>
-          <td class="num">45.08</td>
-          <td class="num"><strong>51.34</strong></td>
-          <td class="num">55.33</td>
+          <td class="num">48.91</td>
+          <td class="num"><strong>51.35</strong></td>
+          <td class="num">55.52</td>
           <td class="num">67.00</td>
         </tr><tr>
           <td class="title"><a href="s/08e8edbfc608.html">m4a1-s | Нитро (после полевых испытаний)</a></td>
@@ -363,7 +400,7 @@
           <td class="num">7</td>
           <td class="num">7</td>
           <td class="num">314.11</td>
-          <td class="num">342.47</td>
+          <td class="num">341.88</td>
           <td class="num"><strong>350.05</strong></td>
           <td class="num">366.76</td>
           <td class="num">366.76</td>
@@ -380,8 +417,8 @@
           <td class="title"><a href="s/79491785b183.html">desert eagle | Рельсотрон (после полевых испытаний)</a></td>
           <td class="num">7</td>
           <td class="num">6</td>
-          <td class="num">98.00</td>
-          <td class="num">130.42</td>
+          <td class="num">100.00</td>
+          <td class="num">135.42</td>
           <td class="num"><strong>161.91</strong></td>
           <td class="num">213.73</td>
           <td class="num">309.00</td>
@@ -399,7 +436,7 @@
           <td class="num">6</td>
           <td class="num">6</td>
           <td class="num">1256.46</td>
-          <td class="num">1466.67</td>
+          <td class="num">1455.27</td>
           <td class="num"><strong>1566.34</strong></td>
           <td class="num">1566.34</td>
           <td class="num">1645.01</td>
@@ -434,7 +471,7 @@
           <td class="title"><a href="s/d01d8c0eb457.html">awp | Ахерон (после полевых испытаний)</a></td>
           <td class="num">6</td>
           <td class="num">6</td>
-          <td class="num">73.00</td>
+          <td class="num">73.99</td>
           <td class="num">108.88</td>
           <td class="num"><strong>116.02</strong></td>
           <td class="num">122.79</td>
@@ -449,10 +486,19 @@
           <td class="num">600.43</td>
           <td class="num">2050.92</td>
         </tr><tr>
+          <td class="title"><a href="s/ac329d9e338c.html">awp | Капилляры (после полевых испытаний)</a></td>
+          <td class="num">6</td>
+          <td class="num">6</td>
+          <td class="num">65.00</td>
+          <td class="num">70.04</td>
+          <td class="num"><strong>76.10</strong></td>
+          <td class="num">97.38</td>
+          <td class="num">867.86</td>
+        </tr><tr>
           <td class="title"><a href="s/2ad12c252ad2.html">desert eagle | Стрелковая дисциплина (после полевых испытаний)</a></td>
           <td class="num">6</td>
           <td class="num">6</td>
-          <td class="num">66.00</td>
+          <td class="num">63.00</td>
           <td class="num">86.35</td>
           <td class="num"><strong>98.77</strong></td>
           <td class="num">124.94</td>
@@ -480,7 +526,7 @@
           <td class="num">6</td>
           <td class="num">6</td>
           <td class="num">1094.66</td>
-          <td class="num">1223.83</td>
+          <td class="num">1231.33</td>
           <td class="num"><strong>1295.32</strong></td>
           <td class="num">1618.25</td>
           <td class="num">2000.00</td>
@@ -575,19 +621,10 @@
           <td class="num">161.86</td>
           <td class="num">172.71</td>
         </tr><tr>
-          <td class="title"><a href="s/ac329d9e338c.html">awp | Капилляры (после полевых испытаний)</a></td>
-          <td class="num">5</td>
-          <td class="num">5</td>
-          <td class="num">65.00</td>
-          <td class="num">70.00</td>
-          <td class="num"><strong>82.04</strong></td>
-          <td class="num">102.49</td>
-          <td class="num">867.86</td>
-        </tr><tr>
           <td class="title"><a href="s/104672eaf1ed.html">awp | Неонуар (после полевых испытаний)</a></td>
           <td class="num">5</td>
           <td class="num">5</td>
-          <td class="num">3662.00</td>
+          <td class="num">3665.00</td>
           <td class="num">3993.89</td>
           <td class="num"><strong>4250.00</strong></td>
           <td class="num">4856.25</td>
@@ -623,11 +660,20 @@
           <td class="title"><a href="s/ec0e74471069.html">glock-18 | Shinobu (после полевых испытаний)</a></td>
           <td class="num">5</td>
           <td class="num">5</td>
-          <td class="num">419.21</td>
           <td class="num">429.90</td>
-          <td class="num"><strong>431.06</strong></td>
+          <td class="num">431.06</td>
+          <td class="num"><strong>434.99</strong></td>
           <td class="num">528.59</td>
           <td class="num">971.49</td>
+        </tr><tr>
+          <td class="title"><a href="s/c6e0ec8352a3.html">glock-18 | Кролик в тени (после полевых испытаний)</a></td>
+          <td class="num">5</td>
+          <td class="num">5</td>
+          <td class="num">48.57</td>
+          <td class="num">66.38</td>
+          <td class="num"><strong>70.16</strong></td>
+          <td class="num">86.35</td>
+          <td class="num">332.46</td>
         </tr><tr>
           <td class="title"><a href="s/df1591b1b975.html">m4a1-s | Night Terror (после полевых испытаний)</a></td>
           <td class="num">5</td>
@@ -650,9 +696,9 @@
           <td class="title"><a href="s/b2ff2331385d.html">usp-s | Jawbreaker (после полевых испытаний)</a></td>
           <td class="num">5</td>
           <td class="num">5</td>
-          <td class="num">293.95</td>
+          <td class="num">298.20</td>
           <td class="num">328.74</td>
-          <td class="num"><strong>331.05</strong></td>
+          <td class="num"><strong>332.19</strong></td>
           <td class="num">340.24</td>
           <td class="num">377.00</td>
         </tr><tr>
@@ -725,8 +771,8 @@
           <td class="num">10412.21</td>
           <td class="num">10412.21</td>
           <td class="num"><strong>10412.21</strong></td>
-          <td class="num">10458.91</td>
-          <td class="num">10598.99</td>
+          <td class="num">10446.41</td>
+          <td class="num">10548.99</td>
         </tr><tr>
           <td class="title"><a href="s/a225961ead77.html">ak-47 | Cartel (после полевых испытаний)</a></td>
           <td class="num">4</td>
@@ -758,8 +804,8 @@
           <td class="title"><a href="s/61d8133fafad.html">ak-47 | Point Disarray (после полевых испытаний)</a></td>
           <td class="num">4</td>
           <td class="num">4</td>
-          <td class="num">971.49</td>
-          <td class="num">1071.59</td>
+          <td class="num">863.54</td>
+          <td class="num">1044.60</td>
           <td class="num"><strong>1107.54</strong></td>
           <td class="num">1122.96</td>
           <td class="num">1161.47</td>
@@ -876,8 +922,8 @@
           <td class="num">4</td>
           <td class="num">4</td>
           <td class="num">107.94</td>
-          <td class="num">115.49</td>
-          <td class="num"><strong>150.75</strong></td>
+          <td class="num">116.23</td>
+          <td class="num"><strong>151.25</strong></td>
           <td class="num">222.90</td>
           <td class="num">341.10</td>
         </tr><tr>
@@ -885,8 +931,8 @@
           <td class="num">4</td>
           <td class="num">4</td>
           <td class="num">1095.35</td>
-          <td class="num">1113.83</td>
-          <td class="num"><strong>1315.60</strong></td>
+          <td class="num">1117.59</td>
+          <td class="num"><strong>1318.10</strong></td>
           <td class="num">1632.64</td>
           <td class="num">1996.95</td>
         </tr><tr>
@@ -957,8 +1003,8 @@
           <td class="num">4</td>
           <td class="num">4</td>
           <td class="num">1086.99</td>
-          <td class="num">1133.49</td>
-          <td class="num"><strong>1149.00</strong></td>
+          <td class="num">1095.99</td>
+          <td class="num"><strong>1124.00</strong></td>
           <td class="num">1161.50</td>
           <td class="num">1198.98</td>
         </tr><tr>
@@ -970,15 +1016,6 @@
           <td class="num"><strong>1810.89</strong></td>
           <td class="num">1997.21</td>
           <td class="num">2289.47</td>
-        </tr><tr>
-          <td class="title"><a href="s/c6e0ec8352a3.html">glock-18 | Кролик в тени (после полевых испытаний)</a></td>
-          <td class="num">4</td>
-          <td class="num">4</td>
-          <td class="num">48.57</td>
-          <td class="num">61.93</td>
-          <td class="num"><strong>76.37</strong></td>
-          <td class="num">147.88</td>
-          <td class="num">332.46</td>
         </tr><tr>
           <td class="title"><a href="s/66708647a6e9.html">glock-18 | Мода (после полевых испытаний)</a></td>
           <td class="num">4</td>
@@ -1061,15 +1098,6 @@
           <td class="num">3916.14</td>
           <td class="num">4262.56</td>
         </tr><tr>
-          <td class="title"><a href="s/160e33ae5cd4.html">pp-bizon | Дощатый камуфляж (после полевых испытаний)</a></td>
-          <td class="num">4</td>
-          <td class="num">4</td>
-          <td class="num">3.24</td>
-          <td class="num">3.83</td>
-          <td class="num"><strong>5.01</strong></td>
-          <td class="num">8.01</td>
-          <td class="num">14.03</td>
-        </tr><tr>
           <td class="title"><a href="s/7c3d44ec94cd.html">usp-s | Kill Confirmed (после полевых испытаний)</a></td>
           <td class="num">4</td>
           <td class="num">4</td>
@@ -1148,8 +1176,8 @@
           <td class="num">3074.22</td>
           <td class="num">3156.25</td>
           <td class="num"><strong>3238.29</strong></td>
-          <td class="num">3318.64</td>
-          <td class="num">3398.99</td>
+          <td class="num">3343.64</td>
+          <td class="num">3448.99</td>
         </tr><tr>
           <td class="title"><a href="s/18e3e438e659.html">ak-47 | Slate (поношенное)</a></td>
           <td class="num">3</td>
@@ -1286,6 +1314,15 @@
           <td class="num">974.68</td>
           <td class="num">1250.00</td>
         </tr><tr>
+          <td class="title"><a href="s/48fab1ea31aa.html">ak-47 | Элитное снаряжение (после полевых испытаний)</a></td>
+          <td class="num">3</td>
+          <td class="num">3</td>
+          <td class="num">215.89</td>
+          <td class="num">242.82</td>
+          <td class="num"><strong>269.75</strong></td>
+          <td class="num">405.53</td>
+          <td class="num">541.31</td>
+        </tr><tr>
           <td class="title"><a href="s/749b797eec0f.html">awp | Atheris (закаленное в боях)</a></td>
           <td class="num">3</td>
           <td class="num">3</td>
@@ -1328,8 +1365,8 @@
           <td class="num">1295.32</td>
           <td class="num">1387.92</td>
           <td class="num"><strong>1480.52</strong></td>
-          <td class="num">1496.76</td>
-          <td class="num">1513.00</td>
+          <td class="num">1497.26</td>
+          <td class="num">1514.00</td>
         </tr><tr>
           <td class="title"><a href="s/5daa57d4155f.html">awp | Бдыщ (после полевых испытаний)</a></td>
           <td class="num">3</td>
@@ -1580,8 +1617,8 @@
           <td class="num">2768.74</td>
           <td class="num">3027.02</td>
           <td class="num"><strong>3285.30</strong></td>
-          <td class="num">3442.15</td>
-          <td class="num">3598.99</td>
+          <td class="num">3417.15</td>
+          <td class="num">3548.99</td>
         </tr><tr>
           <td class="title"><a href="s/0cd0d711b524.html">m4a4 | Адок (после полевых испытаний)</a></td>
           <td class="num">3</td>
@@ -1637,6 +1674,15 @@
           <td class="num">137.81</td>
           <td class="num">137.82</td>
         </tr><tr>
+          <td class="title"><a href="s/160e33ae5cd4.html">pp-bizon | Дощатый камуфляж (после полевых испытаний)</a></td>
+          <td class="num">3</td>
+          <td class="num">3</td>
+          <td class="num">4.02</td>
+          <td class="num">5.01</td>
+          <td class="num"><strong>6.00</strong></td>
+          <td class="num">10.02</td>
+          <td class="num">14.03</td>
+        </tr><tr>
           <td class="title"><a href="s/bcebbf42178d.html">ump-45 | Зелёные завитки (после полевых испытаний)</a></td>
           <td class="num">3</td>
           <td class="num">3</td>
@@ -1686,9 +1732,9 @@
           <td class="num">3</td>
           <td class="num">3</td>
           <td class="num">7016.29</td>
-          <td class="num">7286.15</td>
-          <td class="num"><strong>7556.01</strong></td>
-          <td class="num">7778.00</td>
+          <td class="num">7016.29</td>
+          <td class="num"><strong>7016.29</strong></td>
+          <td class="num">7508.15</td>
           <td class="num">8000.00</td>
         </tr><tr>
           <td class="title"><a href="s/3258a8f361ec.html">медвежий нож | Пыльник (закаленное в боях)</a></td>
@@ -1726,15 +1772,6 @@
           <td class="num"><strong>3549.16</strong></td>
           <td class="num">4311.24</td>
           <td class="num">5073.32</td>
-        </tr><tr>
-          <td class="title"><a href="s/da03b9430895.html">ak-47 | Африканская сетка (поношенное)</a></td>
-          <td class="num">3</td>
-          <td class="num">2</td>
-          <td class="num">21.59</td>
-          <td class="num">23.25</td>
-          <td class="num"><strong>24.90</strong></td>
-          <td class="num">25.94</td>
-          <td class="num">26.99</td>
         </tr><tr>
           <td class="title"><a href="s/b520776dcd9f.html">awp | Хроматическая аберрация (после полевых испытаний)</a></td>
           <td class="num">3</td>
@@ -1807,15 +1844,6 @@
           <td class="num"><strong>7556.01</strong></td>
           <td class="num">8635.44</td>
           <td class="num">9714.87</td>
-        </tr><tr>
-          <td class="title"><a href="s/33d0fa7ca12d.html">tec-9 | Грунтовая вода 1 НАКЛЕЙКА (после полевых испытаний)</a></td>
-          <td class="num">3</td>
-          <td class="num">1</td>
-          <td class="num">26.99</td>
-          <td class="num">37.78</td>
-          <td class="num"><strong>48.57</strong></td>
-          <td class="num">78.26</td>
-          <td class="num">107.94</td>
         </tr><tr>
           <td class="title"><a href="s/86e411a93a98.html">прочее | Сабля🈴♋❤️‍🔥✅️Быстрая выдача (исключительное)</a></td>
           <td class="num">3</td>
@@ -1916,15 +1944,6 @@
           <td class="num">6867.87</td>
           <td class="num">7717.92</td>
         </tr><tr>
-          <td class="title"><a href="s/be7f2f0e1f9b.html">ak-47 | Африканская сетка (закаленное в боях)</a></td>
-          <td class="num">2</td>
-          <td class="num">2</td>
-          <td class="num">21.59</td>
-          <td class="num">21.92</td>
-          <td class="num"><strong>22.24</strong></td>
-          <td class="num">22.57</td>
-          <td class="num">22.89</td>
-        </tr><tr>
           <td class="title"><a href="s/43cdb03aabb4.html">ak-47 | Дилетанты (поношенное)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
@@ -1991,10 +2010,10 @@
           <td class="title"><a href="s/423807266c22.html">ak-47 | Наследство (после полевых испытаний)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
-          <td class="num">2979.48</td>
-          <td class="num">3065.77</td>
-          <td class="num"><strong>3152.06</strong></td>
-          <td class="num">3238.35</td>
+          <td class="num">3085.94</td>
+          <td class="num">3145.61</td>
+          <td class="num"><strong>3205.29</strong></td>
+          <td class="num">3264.97</td>
           <td class="num">3324.64</td>
         </tr><tr>
           <td class="title"><a href="s/afc265ea96d6.html">ak-47 | Нуво Руж (немного поношенное)</a></td>
@@ -2051,23 +2070,14 @@
           <td class="num">14.92</td>
           <td class="num">15.11</td>
         </tr><tr>
-          <td class="title"><a href="s/48fab1ea31aa.html">ak-47 | ЭЛИТНОЕ СНАРЯЖЕНИЕ (после полевых испытаний)</a></td>
-          <td class="num">2</td>
-          <td class="num">2</td>
-          <td class="num">269.75</td>
-          <td class="num">337.64</td>
-          <td class="num"><strong>405.53</strong></td>
-          <td class="num">473.42</td>
-          <td class="num">541.31</td>
-        </tr><tr>
           <td class="title"><a href="s/d55d16a0a5c4.html">awp | Black Nile (после полевых испытаний)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
           <td class="num">237.09</td>
-          <td class="num">237.81</td>
-          <td class="num"><strong>238.54</strong></td>
-          <td class="num">239.27</td>
-          <td class="num">240.00</td>
+          <td class="num">238.07</td>
+          <td class="num"><strong>239.05</strong></td>
+          <td class="num">240.02</td>
+          <td class="num">241.00</td>
         </tr><tr>
           <td class="title"><a href="s/92fb552e6a1a.html">awp | CMYK (закаленное в боях)</a></td>
           <td class="num">2</td>
@@ -2096,15 +2106,6 @@
           <td class="num">2493.75</td>
           <td class="num">2495.64</td>
         </tr><tr>
-          <td class="title"><a href="s/1a044d1983ab.html">awp | PAW (после полевых испытаний)</a></td>
-          <td class="num">2</td>
-          <td class="num">2</td>
-          <td class="num">194.30</td>
-          <td class="num">195.02</td>
-          <td class="num"><strong>195.75</strong></td>
-          <td class="num">196.48</td>
-          <td class="num">197.20</td>
-        </tr><tr>
           <td class="title"><a href="s/57bf04f82a4c.html">awp | Pit Viper (после полевых испытаний)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
@@ -2131,6 +2132,15 @@
           <td class="num"><strong>4721.91</strong></td>
           <td class="num">4789.67</td>
           <td class="num">4857.43</td>
+        </tr><tr>
+          <td class="title"><a href="s/3588ef74bb63.html">awp | Древесная гадюка (немного поношенное)</a></td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">680.00</td>
+          <td class="num">685.75</td>
+          <td class="num"><strong>691.50</strong></td>
+          <td class="num">697.25</td>
+          <td class="num">703.00</td>
         </tr><tr>
           <td class="title"><a href="s/e7a9ca3430de.html">awp | Зелёная энергия (после полевых испытаний)</a></td>
           <td class="num">2</td>
@@ -2172,18 +2182,18 @@
           <td class="num">2</td>
           <td class="num">2</td>
           <td class="num">380.00</td>
-          <td class="num">386.75</td>
-          <td class="num"><strong>393.50</strong></td>
-          <td class="num">400.25</td>
-          <td class="num">407.00</td>
+          <td class="num">385.50</td>
+          <td class="num"><strong>391.00</strong></td>
+          <td class="num">396.50</td>
+          <td class="num">402.00</td>
         </tr><tr>
           <td class="title"><a href="s/77ce8d823b27.html">awp | Экзоскелет (после полевых испытаний)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
-          <td class="num">469.99</td>
-          <td class="num">608.86</td>
-          <td class="num"><strong>747.73</strong></td>
-          <td class="num">886.59</td>
+          <td class="num">480.00</td>
+          <td class="num">616.37</td>
+          <td class="num"><strong>752.73</strong></td>
+          <td class="num">889.09</td>
           <td class="num">1025.46</td>
         </tr><tr>
           <td class="title"><a href="s/e5e147b38fe9.html">awp | Элитное снаряжение (закаленное в боях)</a></td>
@@ -2253,10 +2263,10 @@
           <td class="num">2</td>
           <td class="num">2</td>
           <td class="num">1560.54</td>
-          <td class="num">1571.91</td>
-          <td class="num"><strong>1583.27</strong></td>
-          <td class="num">1594.63</td>
-          <td class="num">1606.00</td>
+          <td class="num">1572.41</td>
+          <td class="num"><strong>1584.27</strong></td>
+          <td class="num">1596.14</td>
+          <td class="num">1608.00</td>
         </tr><tr>
           <td class="title"><a href="s/dc771fe9b586.html">desert eagle | Заговор (немного поношенное)</a></td>
           <td class="num">2</td>
@@ -2266,6 +2276,24 @@
           <td class="num"><strong>1894.50</strong></td>
           <td class="num">1947.25</td>
           <td class="num">2000.00</td>
+        </tr><tr>
+          <td class="title"><a href="s/4db2a85dece2.html">desert eagle | Змеиный выпад (поношенное)</a></td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">91.75</td>
+          <td class="num">95.80</td>
+          <td class="num"><strong>99.85</strong></td>
+          <td class="num">103.90</td>
+          <td class="num">107.94</td>
+        </tr><tr>
+          <td class="title"><a href="s/03ea3a2dca2f.html">desert eagle | Каллиграффити (поношенное)</a></td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">62.61</td>
+          <td class="num">63.15</td>
+          <td class="num"><strong>63.69</strong></td>
+          <td class="num">64.23</td>
+          <td class="num">64.77</td>
         </tr><tr>
           <td class="title"><a href="s/bc8abc866776.html">desert eagle | Код красный (после полевых испытаний)</a></td>
           <td class="num">2</td>
@@ -2297,10 +2325,10 @@
           <td class="title"><a href="s/7f808028cbd8.html">desert eagle | Недовольство (немного поношенное)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
-          <td class="num">36.00</td>
-          <td class="num">68.83</td>
-          <td class="num"><strong>101.66</strong></td>
-          <td class="num">134.48</td>
+          <td class="num">35.00</td>
+          <td class="num">68.07</td>
+          <td class="num"><strong>101.15</strong></td>
+          <td class="num">134.23</td>
           <td class="num">167.31</td>
         </tr><tr>
           <td class="title"><a href="s/17d44753a08c.html">desert eagle | Недовольство (прямо с завода)</a></td>
@@ -2333,10 +2361,10 @@
           <td class="title"><a href="s/3c1d72ef4b26.html">desert eagle | Синяя фанера (поношенное)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
-          <td class="num">36.00</td>
-          <td class="num">47.24</td>
-          <td class="num"><strong>58.48</strong></td>
-          <td class="num">69.72</td>
+          <td class="num">32.01</td>
+          <td class="num">44.24</td>
+          <td class="num"><strong>56.48</strong></td>
+          <td class="num">68.72</td>
           <td class="num">80.96</td>
         </tr><tr>
           <td class="title"><a href="s/dcd3f825b3bb.html">desert eagle | Спутник (немного поношенное)</a></td>
@@ -2360,10 +2388,10 @@
           <td class="title"><a href="s/9ab5e1e670b8.html">desert eagle | Стрелковая дисциплина (поношенное)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
-          <td class="num">48.00</td>
-          <td class="num">54.22</td>
-          <td class="num"><strong>60.43</strong></td>
-          <td class="num">66.65</td>
+          <td class="num">50.00</td>
+          <td class="num">55.71</td>
+          <td class="num"><strong>61.43</strong></td>
+          <td class="num">67.15</td>
           <td class="num">72.86</td>
         </tr><tr>
           <td class="title"><a href="s/911b471376c5.html">desert eagle | Термическая обработка (поношенное)</a></td>
@@ -2532,10 +2560,10 @@
           <td class="num">2</td>
           <td class="num">2</td>
           <td class="num">144.33</td>
-          <td class="num">147.49</td>
-          <td class="num"><strong>150.65</strong></td>
-          <td class="num">153.81</td>
-          <td class="num">156.97</td>
+          <td class="num">147.22</td>
+          <td class="num"><strong>150.11</strong></td>
+          <td class="num">153.00</td>
+          <td class="num">155.89</td>
         </tr><tr>
           <td class="title"><a href="s/e21c112ad7ce.html">glock-18 | Umbral Rabbit (после полевых испытаний)</a></td>
           <td class="num">2</td>
@@ -2756,10 +2784,10 @@
           <td class="title"><a href="s/f02a00e58c1e.html">m4a1-s | Электрум (немного поношенное)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
-          <td class="num">259.00</td>
-          <td class="num">263.06</td>
-          <td class="num"><strong>267.13</strong></td>
-          <td class="num">271.19</td>
+          <td class="num">259.70</td>
+          <td class="num">263.59</td>
+          <td class="num"><strong>267.48</strong></td>
+          <td class="num">271.37</td>
           <td class="num">275.25</td>
         </tr><tr>
           <td class="title"><a href="s/a3a319389217.html">m4a4 | Falak (после полевых испытаний)</a></td>
@@ -2987,15 +3015,6 @@
           <td class="num">287.07</td>
           <td class="num">300.00</td>
         </tr><tr>
-          <td class="title"><a href="s/fad1209dd4f5.html">mp9 | Пчелотрон (немного поношенное)</a></td>
-          <td class="num">2</td>
-          <td class="num">2</td>
-          <td class="num">3.24</td>
-          <td class="num">5.94</td>
-          <td class="num"><strong>8.64</strong></td>
-          <td class="num">11.33</td>
-          <td class="num">14.03</td>
-        </tr><tr>
           <td class="title"><a href="s/070ef93e3767.html">mp9 | РУБИНОВЫЙ ЯДОВИТЫЙ ДРОТИК (после полевых испытаний)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
@@ -3131,15 +3150,6 @@
           <td class="num">9.82</td>
           <td class="num">10.79</td>
         </tr><tr>
-          <td class="title"><a href="s/361580f01e5d.html">sawed-off | Сток (немного поношенное)</a></td>
-          <td class="num">2</td>
-          <td class="num">2</td>
-          <td class="num">3.24</td>
-          <td class="num">5.94</td>
-          <td class="num"><strong>8.64</strong></td>
-          <td class="num">11.33</td>
-          <td class="num">14.03</td>
-        </tr><tr>
           <td class="title"><a href="s/ecd98bf9d4ee.html">sawed-off | Сток (после полевых испытаний)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
@@ -3206,10 +3216,10 @@
           <td class="title"><a href="s/05bdc68c5b44.html">ssg 08 | Кислотный градиент (прямо с завода)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
-          <td class="num">58.00</td>
-          <td class="num">58.50</td>
-          <td class="num"><strong>59.00</strong></td>
-          <td class="num">59.50</td>
+          <td class="num">51.00</td>
+          <td class="num">53.25</td>
+          <td class="num"><strong>55.50</strong></td>
+          <td class="num">57.75</td>
           <td class="num">60.00</td>
         </tr><tr>
           <td class="title"><a href="s/11e1ef868281.html">ssg 08 | Метрополитен (после полевых испытаний)</a></td>
@@ -3260,10 +3270,10 @@
           <td class="title"><a href="s/46b96c5513c5.html">usp-s | Sleeping Potion (прямо с завода)</a></td>
           <td class="num">2</td>
           <td class="num">2</td>
-          <td class="num">616.55</td>
-          <td class="num">661.34</td>
-          <td class="num"><strong>706.12</strong></td>
-          <td class="num">750.91</td>
+          <td class="num">586.79</td>
+          <td class="num">639.01</td>
+          <td class="num"><strong>691.24</strong></td>
+          <td class="num">743.47</td>
           <td class="num">795.69</td>
         </tr><tr>
           <td class="title"><a href="s/22b5c376da50.html">usp-s | Извилины (закаленное в боях)</a></td>
@@ -3608,15 +3618,6 @@
           <td class="num">4601.07</td>
           <td class="num">5127.29</td>
         </tr><tr>
-          <td class="title"><a href="s/b3d3853162eb.html">ak-47 | Неоновая революция 4 НАКЛЕЙКИ (после полевых испытаний)</a></td>
-          <td class="num">2</td>
-          <td class="num">1</td>
-          <td class="num">10794.30</td>
-          <td class="num">10848.27</td>
-          <td class="num"><strong>10902.24</strong></td>
-          <td class="num">10956.21</td>
-          <td class="num">11010.18</td>
-        </tr><tr>
           <td class="title"><a href="s/12a369a17ddd.html">aug | Стрелковая дисциплина (поношенное)</a></td>
           <td class="num">2</td>
           <td class="num">1</td>
@@ -3670,6 +3671,15 @@
           <td class="num"><strong>1609.97</strong></td>
           <td class="num">1771.61</td>
           <td class="num">1933.26</td>
+        </tr><tr>
+          <td class="title"><a href="s/9e093895b6cf.html">glock-18 | Призраки (закаленное в боях)</a></td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="num">43.18</td>
+          <td class="num">56.67</td>
+          <td class="num"><strong>70.16</strong></td>
+          <td class="num">83.66</td>
+          <td class="num">97.15</td>
         </tr><tr>
           <td class="title"><a href="s/6dfa0818d307.html">glock-18 | Ядерный сад🟢🟢Стрик наклеек🟢🟢Отличный флоат (немного поношенное)</a></td>
           <td class="num">2</td>
@@ -3788,9 +3798,25 @@
           <td class="num">28.87</td>
           <td class="num">30.22</td>
         </tr></tbody>
-  </table>
-</div>
-<p class="note">Снимок 11-29 17:25. Нажми на сегмент, чтобы увидеть историю, текущие лоты и алерт.</p>
+</table></div>
+<p class="note">Снимок 11-29 17:41. Нажми на сегмент → история, текущие лоты и алерт.</p>
+
+<h3>Крупнейшие продавцы</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Продавец</th><th class="num">Лотов</th><th class="num">Отзывов</th><th class="num">Онлайн</th></tr></thead>
+<tbody><tr><td>nekssssssssss</td><td class="num">40</td>
+        <td class="num">1141</td><td class="num">100%</td></tr><tr><td>boba1aboba</td><td class="num">40</td>
+        <td class="num">693</td><td class="num">100%</td></tr><tr><td>TrippleFresh</td><td class="num">40</td>
+        <td class="num">4946</td><td class="num">100%</td></tr><tr><td>Stolerheart</td><td class="num">40</td>
+        <td class="num">8311</td><td class="num">100%</td></tr><tr><td>St1nson</td><td class="num">40</td>
+        <td class="num">890</td><td class="num">100%</td></tr><tr><td>NaizNaizov</td><td class="num">40</td>
+        <td class="num">5885</td><td class="num">100%</td></tr><tr><td>Va1Ri17</td><td class="num">39</td>
+        <td class="num">2772</td><td class="num">100%</td></tr><tr><td>VACtoBAN</td><td class="num">39</td>
+        <td class="num">1087</td><td class="num">100%</td></tr><tr><td>Ridex1</td><td class="num">39</td>
+        <td class="num">989</td><td class="num">100%</td></tr><tr><td>ReL4Iklj</td><td class="num">39</td>
+        <td class="num">363</td><td class="num">0%</td></tr></tbody>
+</table></div>
+
 <script>
 const input = document.getElementById('search');
 if (input) {
@@ -3805,8 +3831,10 @@ if (input) {
 </script>
 </main>
 <footer class="wrap">
-  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:26 ·
-  <a href="https://t.me/FunPayExtAnalyticBot">бот</a>
+  FPLC · публичные лоты FunPay · обновлено 2026-11-29 17:42 ·
+  <a href="https://t.me/FunPayExtAnalyticBot">бот</a> · <a href="../../about/">о проекте</a> ·
+  <a href="../../api/">API</a>
 </footer>
+<script src="../../assets/app.js"></script>
 </body>
 </html>
