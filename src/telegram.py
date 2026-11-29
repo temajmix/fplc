@@ -5,6 +5,7 @@ import hashlib
 import html
 import os
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -548,6 +549,33 @@ def handle_callback(conn, query: dict) -> None:
         send(chat_id, "Удалено." if cursor.rowcount else "Не нашёл такой алерт.")
 
 
+def handle_membership(conn, payload: dict) -> None:
+    chat = payload.get("chat") or {}
+    if chat.get("type") != "channel":
+        return
+    status = (payload.get("new_chat_member") or {}).get("status")
+    if status != "administrator":
+        return
+    chat_id = chat.get("id")
+    if not chat_id:
+        return
+    save_env("FPLC_TELEGRAM_CHAT", str(chat_id))
+    result = subprocess.run(
+        ["gh", "secret", "set", "FPLC_TELEGRAM_CHAT", "--repo", "temajmix/fplc",
+         "--body", str(chat_id)],
+        capture_output=True, text=True, check=False,
+    )
+    if result.returncode != 0:
+        print("gh secret set failed:", result.stderr.strip()[:200])
+    send(chat_id, build_digest(conn))
+    send(
+        chat_id,
+        "✅ FPLC подключён к каналу.\n"
+        "Сводка будет приходить каждый час. /help — команды, "
+        f"сайт: {SITE_URL}/",
+    )
+
+
 def run_bot() -> None:
     load_env()
     conn = connect()
@@ -557,7 +585,9 @@ def run_bot() -> None:
         try:
             params = {
                 "timeout": 25,
-                "allowed_updates": ["message", "callback_query", "channel_post"],
+                "allowed_updates": [
+                    "message", "callback_query", "channel_post", "my_chat_member",
+                ],
             }
             if offset is not None:
                 params["offset"] = offset
@@ -575,6 +605,8 @@ def run_bot() -> None:
                     handle_message(conn, update["message"])
                 elif "channel_post" in update:
                     handle_message(conn, update["channel_post"])
+                elif "my_chat_member" in update:
+                    handle_membership(conn, update["my_chat_member"])
             except Exception as error:  # noqa: BLE001
                 print("handler error:", type(error).__name__, error)
         time.sleep(0.3)
