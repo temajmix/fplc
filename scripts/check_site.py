@@ -3,7 +3,7 @@ from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
 
-SITE = Path(r"A:\FPLC\site")
+SITE = Path(__file__).resolve().parent.parent / "site"
 errors = []
 pages = list(SITE.rglob("*.html"))
 
@@ -12,7 +12,7 @@ for page in pages:
     for tag, attr in (("a", "href"), ("link", "href"), ("script", "src"), ("img", "src")):
         for node in soup.find_all(tag):
             href = node.get(attr)
-            if not href or href.startswith(("http://", "https://", "mailto:", "#", "javascript:")):
+            if not href or href.startswith(("http://", "https://", "mailto:", "#", "javascript:", "/")):
                 continue
             clean = unquote(href.split("#")[0].split("?")[0])
             target = (page.parent / clean).resolve()
@@ -30,3 +30,5 @@ print("cards:", index.count('class="card"'))
 print("link errors:", len(errors))
 for error in errors[:15]:
     print(" ", error)
+if errors:
+    raise SystemExit(1)

@@ -20,7 +20,7 @@ from .digest import build_digest
 ENV_PATH = config.ROOT / ".env"
 API_URL = "https://api.telegram.org/bot{token}/{method}"
 SITE_URL = config.SITE_URL
-PENDING: dict[int, tuple[int, str, str]] = {}
+PENDING: dict[int, tuple[str, int, str, str]] = {}
 
 
 def load_env(path: Path = ENV_PATH) -> None:
@@ -270,6 +270,8 @@ def _welcome(conn, chat_id: int) -> None:
         "**Команды**\n"
         "/market — обзор пяти ниш\n"
         "/top — движения за последний снимок\n"
+        "/check — проверить свою цену\n"
+        "/calc — калькулятор маржи\n"
         "/alerts — твои алерты\n"
         "/help — как пользоваться\n\n"
         f"Сайт: {SITE_URL}/"
@@ -278,6 +280,8 @@ def _welcome(conn, chat_id: int) -> None:
         "inline_keyboard": [
             [{"text": "📊 Обзор рынка", "callback_data": "menu:market"},
              {"text": "🔥 Движения", "callback_data": "menu:top"}],
+            [{"text": "🔎 Проверить цену", "callback_data": "menu:check"},
+             {"text": "🧮 Калькулятор", "callback_data": "menu:calc"}],
             [{"text": "🔔 Мои алерты", "callback_data": "menu:alerts"},
              {"text": "❓ Помощь", "callback_data": "menu:help"}],
             [{"text": "🌐 Открыть сайт", "url": f"{SITE_URL}/"}],
@@ -380,7 +384,7 @@ def _ask_threshold(conn, chat_id: int, cid: int, slug_value: str, direction: str
     row = _segment_row(conn, cid, key)
     label = row["label"] if row else key
     median = _money(row["median"]) if row else "—"
-    PENDING[chat_id] = (cid, key, direction)
+    PENDING[chat_id] = ("alert", cid, key, direction)
     word = "ниже" if direction == "below" else "выше"
     send(
         chat_id,
@@ -390,32 +394,149 @@ def _ask_threshold(conn, chat_id: int, cid: int, slug_value: str, direction: str
     )
 
 
-def _save_alert(conn, chat_id: int, text: str) -> None:
-    pending = PENDING.pop(chat_id, None)
+def _handle_pending(conn, chat_id: int, text: str) -> bool:
+    pending = PENDING.get(chat_id)
     if not pending:
-        send(chat_id, "Не понял. Открой /market и выбери сегмент.")
-        return
-    cid, key, direction = pending
-    try:
-        threshold = float(text.replace(",", "."))
-        if threshold <= 0:
-            raise ValueError
-    except ValueError:
-        PENDING[chat_id] = pending
-        send(chat_id, "Нужна цена числом, например 4500. Попробуй ещё раз.")
-        return
+        return False
+    if text.startswith("/"):
+        PENDING.pop(chat_id, None)
+        return False
+    kind, cid, key, direction = pending
 
-    from .alerts import create_alert
+    if kind == "alert":
+        try:
+            threshold = float(text.replace(",", "."))
+            if threshold <= 0:
+                raise ValueError
+        except ValueError:
+            send(chat_id, "Нужна цена числом, например 4500.")
+            return True
+        from .alerts import create_alert
+        create_alert(conn, str(chat_id), cid, key, direction, threshold)
+        PENDING.pop(chat_id, None)
+        row = _segment_row(conn, cid, key)
+        label = row["label"] if row else key
+        word = "ниже" if direction == "below" else "выше"
+        send(
+            chat_id,
+            f"✅ Алерт создан.\n**{label}**: медиана {word} {_money(threshold)} ₽.\n\n"
+            "Проверка — после каждого снимка, не чаще раза в 6 часов. /alerts — список.",
+        )
+        return True
 
-    create_alert(conn, str(chat_id), cid, key, direction, threshold)
-    row = _segment_row(conn, cid, key)
-    label = row["label"] if row else key
-    word = "ниже" if direction == "below" else "выше"
+    if kind == "check":
+        try:
+            price = float(text.replace(",", "."))
+            if price <= 0:
+                raise ValueError
+        except ValueError:
+            send(chat_id, "Нужна цена числом, например 1250.")
+            return True
+        PENDING.pop(chat_id, None)
+        row = _segment_row(conn, cid, key)
+        if not row:
+            send(chat_id, "Сегмент не найден.")
+            return True
+        p25, median, p75 = row["p25"], row["median"], row["p75"]
+        if price <= p25:
+            title, note = "Дёшево", "Ты ниже p25 — дешевле 75% рынка. Можно поднять цену."
+        elif price <= median:
+            title, note = "В рынке", "Ты между p25 и медианой — хорошая позиция."
+        elif price <= p75:
+            title, note = "Выше медианы", "Ты ещё в рынке, но дороже половины продавцов."
+        else:
+            title, note = "Дорого", "Ты выше p75 — тебя обходят. Смотри дешёвые лоты на сайте."
+        diff = (price - median) / median * 100 if median else 0
+        send(
+            chat_id,
+            f"**{title}**\n{note}\n\n"
+            f"Твоя цена: {_money(price)} ₽\n"
+            f"Медиана: {_money(median)} ₽ · p25 {_money(p25)} · p75 {_money(p75)}\n"
+            f"Отклонение: {diff:+.1f}%\n\n"
+            f"{config.SITE_URL}/c/{cid}/s/{_slug(key)}.html",
+        )
+        return True
+
+    if kind == "calc":
+        parts = [part for part in re.split(r"[\s,]+", text.strip()) if part]
+        try:
+            numbers = [float(part.replace(",", ".")) for part in parts]
+        except ValueError:
+            numbers = []
+        if len(numbers) < 2:
+            send(chat_id, "Нужно минимум два числа: цена продажи и закупка. Пример: 1200 800 10 4")
+            return True
+        PENDING.pop(chat_id, None)
+        price, cost = numbers[0], numbers[1]
+        commission = numbers[2] if len(numbers) > 2 else 10.0
+        tax = numbers[3] if len(numbers) > 3 else 4.0
+        fee = price * commission / 100
+        tax_amount = (price - fee) * tax / 100
+        net = price - fee - tax_amount - cost
+        margin = net / price * 100 if price else 0
+        send(
+            chat_id,
+            f"**Маржа**\nЦена: {_money(price)} ₽\nКомиссия: {_money(fee)} ₽\n"
+            f"Налог: {_money(tax_amount)} ₽\nЗакупка: {_money(cost)} ₽\n\n"
+            f"**Чистая прибыль: {_money(net)} ₽**\n**Маржа: {margin:.1f}%**",
+        )
+        return True
+
+    return False
+
+
+def _check_categories(conn, chat_id: int) -> None:
     send(
         chat_id,
-        f"✅ Алерт создан.\n"
-        f"**{label}**: медиана {word} {_money(threshold)} ₽.\n\n"
-        "Проверка — после каждого снимка, не чаще раза в 6 часов. /alerts — список.",
+        "🔎 Выбери игру для проверки цены:",
+        {"inline_keyboard": [
+            [{"text": category.game, "callback_data": f"checkcat:{category.id}"}]
+            for category in config.CATEGORIES
+        ]},
+    )
+
+
+def _check_segments(conn, chat_id: int, cid: int) -> None:
+    category = next((item for item in config.CATEGORIES if item.id == cid), None)
+    if not category:
+        send(chat_id, "Ниша не найдена.")
+        return
+    segments, _ = _latest_segments(conn, cid, limit=8)
+    buttons = [
+        [{"text": _truncate(item["label"], 42),
+          "callback_data": f"checkseg:{cid}:{_slug(item['segment_key'])}"}]
+        for item in segments
+    ]
+    buttons.append([{"text": "⬅️ Назад", "callback_data": "menu:check"}])
+    send(chat_id, f"🔎 **{category.game}** — выбери сегмент:",
+         {"inline_keyboard": buttons})
+
+
+def _ask_check(conn, chat_id: int, cid: int, slug_value: str) -> None:
+    key = _resolve_slug(conn, cid, slug_value)
+    if not key:
+        send(chat_id, "Сегмент не найден.")
+        return
+    row = _segment_row(conn, cid, key)
+    if not row:
+        send(chat_id, "Нет данных по сегменту.")
+        return
+    PENDING[chat_id] = ("check", cid, key, "")
+    send(
+        chat_id,
+        f"Напиши свою цену числом, ₽.\n\n**{row['label']}**\n"
+        f"Сейчас медиана {_money(row['median'])} ₽, p25 {_money(row['p25'])} ₽, "
+        f"p75 {_money(row['p75'])} ₽.",
+    )
+
+
+def _ask_calc(conn, chat_id: int) -> None:
+    PENDING[chat_id] = ("calc", 0, "", "")
+    send(
+        chat_id,
+        "🧮 Напиши через пробел: цена продажи, закупка, комиссия %, налог %.\n\n"
+        "Пример: 1200 800 10 4\n"
+        "Если комиссию и налог не укажешь — возьму 10% и 4%.",
     )
 
 
@@ -453,6 +574,8 @@ def _help(conn, chat_id: int) -> None:
         "**Команды**\n"
         "/market — ниши и медианы\n"
         "/top — движения за снимок\n"
+        "/check — проверить свою цену\n"
+        "/calc — калькулятор маржи\n"
         "/alerts — мои алерты\n\n"
         f"Сайт: {SITE_URL}/",
     )
@@ -483,13 +606,16 @@ def handle_message(conn, message: dict) -> None:
                     return
         _welcome(conn, chat_id)
         return
-    if chat_id in PENDING and re.fullmatch(r"\d+(?:[.,]\d+)?", text):
-        _save_alert(conn, chat_id, text)
+    if chat_id in PENDING and _handle_pending(conn, chat_id, text):
         return
     if text.split("@")[0] == "/market":
         _market(conn, chat_id)
     elif text.split("@")[0] == "/top":
         _top(conn, chat_id)
+    elif text.split("@")[0] == "/check":
+        _check_categories(conn, chat_id)
+    elif text.split("@")[0] == "/calc":
+        _ask_calc(conn, chat_id)
     elif text.split("@")[0] == "/alerts":
         _alerts(conn, chat_id)
     elif text.split("@")[0] == "/help":
@@ -529,10 +655,19 @@ def handle_callback(conn, query: dict) -> None:
         _market(conn, chat_id)
     elif data == "menu:top":
         _top(conn, chat_id)
+    elif data == "menu:check":
+        _check_categories(conn, chat_id)
+    elif data == "menu:calc":
+        _ask_calc(conn, chat_id)
     elif data == "menu:alerts":
         _alerts(conn, chat_id)
     elif data == "menu:help":
         _help(conn, chat_id)
+    elif data.startswith("checkcat:"):
+        _check_segments(conn, chat_id, int(data.split(":")[1]))
+    elif data.startswith("checkseg:"):
+        _, cid, slug_value = data.split(":", 2)
+        _ask_check(conn, chat_id, int(cid), slug_value)
     elif data.startswith("cat:"):
         _category(conn, chat_id, int(data.split(":")[1]))
     elif data.startswith("seg:"):

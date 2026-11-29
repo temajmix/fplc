@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import math
 import re
 import shutil
 import sys
@@ -27,16 +28,188 @@ from .web import (
 SITE_DIR = config.ROOT / "site"
 BOT_URL = "https://t.me/FunPayExtAnalyticBot"
 BASE_HTML = (config.ROOT / "src/templates/base.html").read_text(encoding="utf-8")
-CSS = re.search(r"<style>(.*?)</style>", BASE_HTML, re.S).group(1) + """
-.btn {
-  display: inline-block; background: var(--accent); color: #08111d;
-  padding: 10px 14px; border-radius: 10px; font-weight: 650; margin: 8px 0;
+CSS = re.search(r"<style>(.*?)</style>", BASE_HTML, re.S).group(1)
+CSS += """
+.btn { display:inline-block; background:var(--accent); color:#08111d; padding:10px 14px;
+  border-radius:10px; font-weight:650; margin:6px 6px 6px 0; }
+.btn.ghost { background:var(--panel); color:var(--text); border:1px solid var(--line); }
+.hero-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.scenario { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0 0; }
+.scenario > div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; }
+.scenario h4 { margin:0 0 6px; font-size:14px; }
+.scenario p { margin:0; color:var(--muted); font-size:13px; }
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.tool { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.tool:hover { border-color:#3a4656; }
+.tool h4 { margin:0 0 6px; font-size:15px; }
+.tool p { margin:0; color:var(--muted); font-size:13px; }
+.chart { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+.field { display:flex; flex-direction:column; gap:6px; margin:0 0 12px; }
+.field span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.field input, .field select { background:var(--panel2); border:1px solid var(--line); color:var(--text);
+  padding:10px 12px; border-radius:9px; font:inherit; outline:none; }
+.field input:focus, .field select:focus { border-color:#3a4656; }
+.tool-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; max-width:760px; }
+.result { margin-top:14px; padding:14px; border-radius:12px; background:var(--panel2); border:1px solid var(--line); }
+.result.good { border-color:rgba(63,185,80,.4); }
+.result.warn { border-color:rgba(240,180,60,.4); }
+.result.bad { border-color:rgba(248,81,73,.4); }
+.result h3 { margin:0 0 6px; font-size:18px; }
+.big { font-size:28px; font-weight:700; letter-spacing:-.03em; }
+.bar { height:10px; background:var(--panel2); border-radius:999px; overflow:hidden; margin:10px 0; }
+.bar > i { display:block; height:100%; background:var(--accent); }
+.faq details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; }
+.faq summary { cursor:pointer; font-weight:600; }
+.faq p { color:var(--muted); margin:8px 0 0; }
+.kv { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+.kv > div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.kv span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.kv strong { font-size:16px; }
+.search-results { margin-top:12px; }
+.search-results a { display:block; padding:10px 12px; border-bottom:1px solid var(--line); }
+.search-results a:hover { background:var(--panel); }
+.search-results small { color:var(--muted); }
+"""
+
+APP_JS = r"""
+const root = document.body.dataset.root || "";
+
+async function loadSegments() {
+  const response = await fetch(root + "data/segments.json");
+  return response.json();
 }
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.scenario { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 0; }
-.scenario > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-.scenario h4 { margin: 0 0 6px; font-size: 14px; }
-.scenario p { margin: 0; color: var(--muted); font-size: 13px; }
+
+function verdict(price, p25, median, p75) {
+  if (!(price > 0)) return null;
+  if (price <= p25) return {tone: "good", title: "Дёшево", text: "Ты ниже p25 — дешевле 75% рынка. Можно поднять цену."};
+  if (price <= median) return {tone: "good", title: "В рынке", text: "Ты между p25 и медианой — хорошая позиция."};
+  if (price <= p75) return {tone: "warn", title: "Выше медианы", text: "Ты ещё в рынке, но уже дороже половины продавцов."};
+  return {tone: "bad", title: "Дорого", text: "Ты выше p75 — тебя обходят. Смотри дешёвые лоты ниже."};
+}
+
+function renderVerdict(box, price, seg) {
+  const v = verdict(price, seg.p25, seg.median, seg.p75);
+  if (!v) { box.innerHTML = '<div class="empty">Введи цену больше нуля.</div>'; return; }
+  const diff = ((price - seg.median) / seg.median) * 100;
+  const pos = Math.max(0, Math.min(100, ((price - seg.p25) / Math.max(seg.p75 - seg.p25, 1)) * 100));
+  box.className = "result " + v.tone;
+  box.innerHTML = `
+    <h3>${v.title}</h3>
+    <p>${v.text}</p>
+    <div class="big">${price.toLocaleString("ru-RU")} ₽</div>
+    <p class="muted">Медиана ${seg.median.toLocaleString("ru-RU")} ₽ · p25 ${seg.p25.toLocaleString("ru-RU")} ₽ · p75 ${seg.p75.toLocaleString("ru-RU")} ₽</p>
+    <p class="muted">Отклонение от медианы: ${diff >= 0 ? "+" : ""}${diff.toFixed(1)}%</p>
+    <div class="bar"><i style="width:${pos}%"></i></div>
+    <p class="muted">Лотов в сегменте: ${seg.lots}. <a href="${root}c/${seg.category_id}/s/${seg.slug}.html">Открыть сегмент →</a></p>`;
+}
+
+function initChecker() {
+  const select = document.getElementById("check-segment");
+  const price = document.getElementById("check-price");
+  const form = document.getElementById("check-form");
+  const box = document.getElementById("check-result");
+  if (!select || !form) return;
+  loadSegments().then((segments) => {
+    const groups = {};
+    for (const seg of segments) {
+      (groups[seg.game] ||= []).push(seg);
+    }
+    for (const [game, items] of Object.entries(groups)) {
+      const group = document.createElement("optgroup");
+      group.label = game;
+      for (const seg of items) {
+        const option = document.createElement("option");
+        option.value = seg.category_id + ":" + seg.slug;
+        option.textContent = seg.label + " · " + Math.round(seg.median) + " ₽";
+        group.appendChild(option);
+      }
+      select.appendChild(group);
+    }
+    const params = new URLSearchParams(location.search);
+    if (params.get("cid") && params.get("slug")) {
+      select.value = params.get("cid") + ":" + params.get("slug");
+    }
+    const selected = () => segments.find((s) => s.category_id + ":" + s.slug === select.value);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const seg = selected();
+      if (!seg) return;
+      renderVerdict(box, Number(price.value.replace(",", ".")), seg);
+    });
+    select.addEventListener("change", () => {
+      const seg = selected();
+      if (seg && price.value) renderVerdict(box, Number(price.value.replace(",", ".")), seg);
+    });
+  });
+}
+
+function initSearch() {
+  const input = document.getElementById("search-input");
+  const results = document.getElementById("search-results");
+  if (!input || !results) return;
+  loadSegments().then((segments) => {
+    const render = () => {
+      const query = input.value.trim().toLowerCase();
+      if (!query) { results.innerHTML = ""; return; }
+      const found = segments.filter((s) => (s.label + " " + s.game).toLowerCase().includes(query)).slice(0, 40);
+      results.innerHTML = found.map((s) => `
+        <a href="${root}c/${s.category_id}/s/${s.slug}.html">
+          <strong>${s.label}</strong><br>
+          <small>${s.game} · медиана ${Math.round(s.median).toLocaleString("ru-RU")} ₽ · ${s.lots} лотов</small>
+        </a>`).join("") || '<div class="empty">Ничего не найдено.</div>';
+    };
+    input.addEventListener("input", render);
+    render();
+  });
+}
+
+function initCalc() {
+  const form = document.getElementById("calc-form");
+  if (!form) return;
+  const fields = ["price", "cost", "commission", "tax"].reduce((acc, id) => {
+    acc[id] = document.getElementById(id);
+    return acc;
+  }, {});
+  const out = document.getElementById("calc-result");
+  const update = () => {
+    const price = Number(fields.price.value.replace(",", ".")) || 0;
+    const cost = Number(fields.cost.value.replace(",", ".")) || 0;
+    const commission = Number(fields.commission.value.replace(",", ".")) || 0;
+    const tax = Number(fields.tax.value.replace(",", ".")) || 0;
+    const fee = price * commission / 100;
+    const taxAmount = (price - fee) * tax / 100;
+    const net = price - fee - taxAmount - cost;
+    const margin = price > 0 ? net / price * 100 : 0;
+    out.innerHTML = `
+      <div class="kv">
+        <div><span>Комиссия</span><strong>${fee.toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Налог</span><strong>${taxAmount.toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Чистая прибыль</span><strong>${net.toLocaleString("ru-RU")} ₽</strong></div>
+        <div><span>Маржа</span><strong>${margin.toFixed(1)}%</strong></div>
+      </div>
+      <div class="bar"><i style="width:${Math.max(0, Math.min(100, margin))}%; background:${margin < 0 ? "var(--down)" : "var(--up)"}"></i></div>`;
+  };
+  form.addEventListener("input", update);
+  update();
+}
+
+function initGameFilter() {
+  const input = document.getElementById("game-filter");
+  if (!input) return;
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    document.querySelectorAll("[data-game]").forEach((card) => {
+      card.style.display = card.dataset.game.toLowerCase().includes(q) ? "" : "none";
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initChecker();
+  initSearch();
+  initCalc();
+  initGameFilter();
+});
 """
 
 
@@ -52,6 +225,10 @@ def money_out(value) -> str:
     return money(value)
 
 
+def short_ts(value) -> str:
+    return str(value or "").replace("T", " ")[5:16]
+
+
 def delta_badge(value) -> str:
     if value is None:
         return '<span class="delta flat">—</span>'
@@ -59,11 +236,24 @@ def delta_badge(value) -> str:
     return f'<span class="delta {css}">{value:+.1f}%</span>'
 
 
+def root_for(depth: int) -> str:
+    return "../" * depth
+
+
+def nav(root: str) -> str:
+    return "".join([
+        f'<a href="{root}index.html">Обзор</a>',
+        f'<a href="{root}games/">Игры</a>',
+        f'<a href="{root}market/">Движения</a>',
+        f'<a href="{root}tools/check/">Проверка цены</a>',
+        f'<a href="{root}tools/calc/">Калькулятор</a>',
+        f'<a href="{root}search/">Поиск</a>',
+        f'<a href="{root}api/">API</a>',
+        f'<a href="{root}faq/">FAQ</a>',
+    ])
+
+
 def page(title: str, content: str, root: str, description: str) -> str:
-    nav = "".join(
-        f'<a href="{root}c/{category.id}/">{esc(category.game)}</a>'
-        for category in config.CATEGORIES
-    )
     return f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -73,30 +263,75 @@ def page(title: str, content: str, root: str, description: str) -> str:
 <meta name="description" content="{esc(description)}">
 <style>{CSS}</style>
 </head>
-<body>
+<body data-root="{root}">
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="{root}index.html">FPLC <span>index</span></a>
-    <nav>{nav}</nav>
+    <nav>{nav(root)}</nav>
   </div>
 </header>
 <main class="wrap">{content}</main>
 <footer class="wrap">
   FPLC · публичные лоты FunPay · обновлено {datetime.now():%Y-%m-%d %H:%M} ·
-  <a href="{BOT_URL}">бот</a>
+  <a href="{BOT_URL}">бот</a> · <a href="{root}about/">о проекте</a> ·
+  <a href="{root}api/">API</a>
 </footer>
+<script src="{root}assets/app.js"></script>
 </body>
 </html>"""
+
+
+def line_chart(values: list[float], labels: list[str] | None = None,
+               width: int = 900, height: int = 240) -> str:
+    values = [float(value) for value in values if value is not None]
+    if len(values) < 2:
+        return '<div class="empty">История только началась — график появится через пару снимков.</div>'
+    low, high = min(values), max(values)
+    span = high - low or 1.0
+    pad_l, pad_r, pad_t, pad_b = 58, 18, 18, 30
+    plot_w = width - pad_l - pad_r
+    plot_h = height - pad_t - pad_b
+    points = []
+    for index, value in enumerate(values):
+        x = pad_l + index / (len(values) - 1) * plot_w
+        y = pad_t + (1 - (value - low) / span) * plot_h
+        points.append((x, y))
+    polyline = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    area = f"{pad_l},{pad_t + plot_h} " + polyline + f" {pad_l + plot_w},{pad_t + plot_h}"
+    grid = []
+    for level in (low, (low + high) / 2, high):
+        y = pad_t + (1 - (level - low) / span) * plot_h
+        grid.append(
+            f'<line x1="{pad_l}" y1="{y:.1f}" x2="{width - pad_r}" y2="{y:.1f}" '
+            f'stroke="var(--line)" stroke-width="1"/>'
+            f'<text x="{pad_l - 8}" y="{y + 3:.1f}" text-anchor="end" '
+            f'fill="var(--muted)" font-size="10">{level:,.0f}</text>'.replace(",", " ")
+        )
+    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="var(--accent)"/>' for x, y in points)
+    date_labels = ""
+    if labels:
+        date_labels = (
+            f'<text x="{pad_l}" y="{height - 8}" fill="var(--muted)" font-size="10">{esc(labels[0])}</text>'
+            f'<text x="{width - pad_r}" y="{height - 8}" text-anchor="end" '
+            f'fill="var(--muted)" font-size="10">{esc(labels[-1])}</text>'
+        )
+    return (
+        f'<svg class="chart" viewBox="0 0 {width} {height}" preserveAspectRatio="xMidYMid meet" role="img">'
+        f'{"".join(grid)}'
+        f'<polygon points="{area}" fill="rgba(88,166,255,.12)"/>'
+        f'<polyline points="{polyline}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>'
+        f'{dots}{date_labels}</svg>'
+    )
 
 
 def card_html(card: dict, root: str) -> str:
     snapshot = card["snapshot"]
     metrics = card["metrics"]
-    return f"""<a class="card" href="{root}c/{card['category'].id}/">
+    return f"""<a class="card" data-game="{esc(card['category'].game)}" href="{root}c/{card['category'].id}/">
   <header>
     <div>
       <h2>{esc(card['category'].game)} <span class="muted">/ {esc(card['category'].section)}</span></h2>
-      <p class="sub">снимок {esc(str(snapshot['ts']).replace('T', ' ')[5:16])}</p>
+      <p class="sub">снимок {short_ts(snapshot['ts'])}</p>
     </div>
     {delta_badge(card['delta'])}
   </header>
@@ -112,39 +347,44 @@ def card_html(card: dict, root: str) -> str:
 </a>"""
 
 
-def index_page(conn) -> str:
-    cards = []
+def cards(conn) -> list[dict]:
+    result = []
     for category in config.CATEGORIES:
         rows = snapshots(conn, category.id)
         if not rows:
             continue
         latest = rows[0]
         previous = rows[1] if len(rows) > 1 else None
-        cards.append({
+        result.append({
             "category": category,
             "snapshot": latest,
             "delta": delta_pct(latest, previous),
             "history": median_history(conn, category.id),
             "metrics": category_metrics(conn, category.id),
         })
+    return result
 
+
+def example_html(conn) -> str:
     example = conn.execute(
         "SELECT label, p25, median, p75 FROM segment_stats "
         "WHERE category_id = 967 AND label LIKE '170%' ORDER BY ts DESC LIMIT 1"
     ).fetchone()
-    example_html = ""
-    if example:
-        example_html = (
-            f'<p class="note">Пример: <b>{esc(example["label"])}</b> — '
-            f'p25 {money_out(example["p25"])} ₽, медиана {money_out(example["median"])} ₽, '
-            f'p75 {money_out(example["p75"])} ₽. Выше p75 — дорого, ниже p25 — дёшево.</p>'
-        )
+    if not example:
+        return ""
+    return (
+        f'<p class="note">Пример: <b>{esc(example["label"])}</b> — '
+        f'p25 {money_out(example["p25"])} ₽, медиана {money_out(example["median"])} ₽, '
+        f'p75 {money_out(example["p75"])} ₽. Выше p75 — дорого, ниже p25 — дёшево.</p>'
+    )
 
+
+def movers_table(conn, root: str = "") -> str:
     movers = segment_movers(conn, limit=12)
-    mover_rows = "".join(
+    rows = "".join(
         f"""<tr>
           <td class="muted">{esc(item['category'].game)}</td>
-          <td class="title"><a href="c/{item['category'].id}/s/{slug(item['key'])}.html">{esc(item['label'])}</a></td>
+          <td class="title"><a href="{root}c/{item['category'].id}/s/{slug(item['key'])}.html">{esc(item['label'])}</a></td>
           <td class="num">{item['lots']}</td>
           <td class="num">{money_out(item['old'])}</td>
           <td class="num"><strong>{money_out(item['new'])}</strong></td>
@@ -152,48 +392,81 @@ def index_page(conn) -> str:
         </tr>"""
         for item in movers
     )
+    return f"""<div class="table-wrap"><table>
+<thead><tr><th>Ниша</th><th>Сегмент</th><th class="num">Лоты</th><th class="num">Было</th><th class="num">Стало</th><th class="num">Δ</th></tr></thead>
+<tbody>{rows or '<tr><td colspan="6" class="empty">Движений больше 1% пока нет.</td></tr>'}</tbody>
+</table></div>"""
 
+
+def index_page(conn) -> str:
     content = f"""
 <section class="hero">
   <h1>Индекс рынка цифровых товаров</h1>
   <p>Цены, сегменты и история публичных лотов FunPay. Смотрим не на отдельный лот, а на рынок целиком.</p>
-  {example_html}
+  {example_html(conn)}
   <div class="hero-actions">
     <a class="btn" href="{BOT_URL}">Открыть бота</a>
-    <a class="btn" href="#how" style="background:var(--panel);color:var(--text);border:1px solid var(--line)">Как пользоваться</a>
+    <a class="btn ghost" href="tools/check/">Проверить свою цену</a>
+    <a class="btn ghost" href="games/">Все игры</a>
   </div>
 </section>
 
-<div class="grid">{''.join(card_html(card, '') for card in cards)}</div>
+<div class="grid">{''.join(card_html(card, '') for card in cards(conn))}</div>
+
+<h3>Инструменты</h3>
+<div class="tool-grid">
+  <a class="tool" href="tools/check/"><h4>Проверка цены</h4><p>Введи цену — покажу, дёшево это, в рынке или дорого.</p></a>
+  <a class="tool" href="tools/calc/"><h4>Калькулятор маржи</h4><p>Комиссия, налог, закупка — сколько останется на руки.</p></a>
+  <a class="tool" href="market/"><h4>Движения рынка</h4><p>Где цена просела, а где выросла за последний снимок.</p></a>
+  <a class="tool" href="api/"><h4>JSON API</h4><p>Срезы и история для ботов и таблиц.</p></a>
+</div>
 
 <h3>Движения рынка</h3>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Ниша</th><th>Сегмент</th><th class="num">Лоты</th><th class="num">Было</th><th class="num">Стало</th><th class="num">Δ</th></tr></thead>
-    <tbody>{mover_rows or '<tr><td colspan="6" class="empty">Движений больше 1% пока нет.</td></tr>'}</tbody>
-  </table>
-</div>
+{movers_table(conn)}
 
 <h3 id="how">Как этим пользоваться</h3>
 <div class="scenario">
-  <div><h4>Продавцу</h4><p>Открой нишу, найди свой сегмент и сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
-  <div><h4>Оптовику</h4><p>Смотри «Движения рынка»: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
-  <div><h4>Алерты</h4><p>На странице сегмента нажми «Алерт в Telegram». Бот спросит порог и напишет, когда медиана его пересечёт.</p></div>
+  <div><h4>Продавцу</h4><p>Найди свой сегмент, сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
+  <div><h4>Оптовику</h4><p>Смотри движения: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
+  <div><h4>Покупателю</h4><p>Проверь, не просят ли с тебя выше p75. Дешёвые лоты видны на странице сегмента.</p></div>
 </div>
 """
     return page("FPLC — индекс рынка цифровых товаров", content, "", "Цены, сегменты и история публичных лотов FunPay.")
 
 
+def games_page(conn) -> str:
+    content = f"""
+<div class="crumb"><a href="../index.html">Обзор</a> / Игры</div>
+<h1>Игры и ниши</h1>
+<p class="muted">Пять рынков, которые собираются каждый час. Выбери нишу — увидишь сегменты и цены.</p>
+<input id="game-filter" class="search" placeholder="Фильтр по игре…" autocomplete="off">
+<div class="grid">{''.join(card_html(card, '../') for card in cards(conn))}</div>
+"""
+    return page("Игры — FPLC", content, "../", "Каталог игр и ниш FunPay.")
+
+
+def top_sellers(conn, cid: int, limit: int = 10):
+    return conn.execute(
+        "SELECT seller_name, COUNT(*) AS lots, MAX(seller_reviews) AS reviews, "
+        "AVG(online) AS online FROM lots WHERE category_id = ? AND active = 1 "
+        "AND seller_name != '' GROUP BY seller_name ORDER BY lots DESC LIMIT ?",
+        (cid, limit),
+    ).fetchall()
+
+
 def category_page(conn, category) -> str:
     rows = snapshots(conn, category.id)
     if not rows:
-        return page(category.game, '<div class="empty">Нет данных.</div>', "../../", "")
+        return page(category.game, '<div class="empty">Нет данных.</div>', "../../",
+                    f"{category.game} — FPLC")
     latest = rows[0]
     previous = rows[1] if len(rows) > 1 else None
     segments, segments_ts = latest_segments(conn, category.id)
     metrics = category_metrics(conn, category.id)
+    history = median_history(conn, category.id)
+    sellers = top_sellers(conn, category.id)
 
-    table_rows = "".join(
+    segment_rows = "".join(
         f"""<tr>
           <td class="title"><a href="s/{slug(item['segment_key'])}.html">{esc(item['label'])}</a></td>
           <td class="num">{item['lots']}</td>
@@ -206,13 +479,18 @@ def category_page(conn, category) -> str:
         </tr>"""
         for item in segments
     )
+    seller_rows = "".join(
+        f"""<tr><td>{esc(row['seller_name'])}</td><td class="num">{row['lots']}</td>
+        <td class="num">{row['reviews'] or '—'}</td><td class="num">{row['online']:.0%}</td></tr>"""
+        for row in sellers
+    )
 
     content = f"""
-<div class="crumb"><a href="../../index.html">Обзор</a> / {esc(category.game)} / {esc(category.section)}</div>
+<div class="crumb"><a href="../../index.html">Обзор</a> / <a href="../../games/">Игры</a> / {esc(category.game)}</div>
 <section class="head">
   <div>
     <h1>{esc(category.game)} <span class="muted">/ {esc(category.section)}</span></h1>
-    <p class="sub">Снимок {esc(str(latest['ts']).replace('T', ' ')[5:16])} · {latest['lots']} лотов · {latest['sellers']} продавцов</p>
+    <p class="sub">Снимок {short_ts(latest['ts'])} · {latest['lots']} лотов · {latest['sellers']} продавцов</p>
   </div>
   <div class="head-stats">
     <div><span>Медиана</span><strong>{money_out(latest['median'])} ₽</strong></div>
@@ -221,16 +499,29 @@ def category_page(conn, category) -> str:
     <div><span>Топ-10</span><strong>{metrics['top10']:.0%}</strong></div>
   </div>
 </section>
-{delta_badge(delta_pct(latest, previous))}
-{sparkline(median_history(conn, category.id))}
-<input id="search" class="search" placeholder="Поиск по сегментам…" autocomplete="off">
-<div class="table-wrap">
-  <table id="segments">
-    <thead><tr><th>Сегмент</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">p25</th><th class="num">Медиана</th><th class="num">p75</th><th class="num">Макс</th></tr></thead>
-    <tbody>{table_rows or '<tr><td colspan="8" class="empty">Сегменты ещё не накоплены.</td></tr>'}</tbody>
-  </table>
+<div class="hero-actions">
+  {delta_badge(delta_pct(latest, previous))}
+  <a class="btn" href="../../tools/check/?cid={category.id}">Проверить цену</a>
+  <a class="btn ghost" href="../../market/">Движения рынка</a>
 </div>
-<p class="note">Снимок {esc(str(segments_ts).replace('T', ' ')[5:16])}. Нажми на сегмент, чтобы увидеть историю, текущие лоты и алерт.</p>
+
+<h3>История медианы</h3>
+{line_chart(history, labels=[short_ts(row['ts']) for row in snapshots(conn, category.id)] if False else [])}
+
+<h3>Сегменты</h3>
+<input id="search" class="search" placeholder="Поиск по сегментам…" autocomplete="off">
+<div class="table-wrap"><table id="segments">
+<thead><tr><th>Сегмент</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">p25</th><th class="num">Медиана</th><th class="num">p75</th><th class="num">Макс</th></tr></thead>
+<tbody>{segment_rows or '<tr><td colspan="8" class="empty">Сегменты ещё не накоплены.</td></tr>'}</tbody>
+</table></div>
+<p class="note">Снимок {short_ts(segments_ts)}. Нажми на сегмент → история, текущие лоты и алерт.</p>
+
+<h3>Крупнейшие продавцы</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Продавец</th><th class="num">Лотов</th><th class="num">Отзывов</th><th class="num">Онлайн</th></tr></thead>
+<tbody>{seller_rows or '<tr><td colspan="4" class="empty">Нет данных.</td></tr>'}</tbody>
+</table></div>
+
 <script>
 const input = document.getElementById('search');
 if (input) {{
@@ -254,7 +545,6 @@ def segment_page(conn, category, key: str) -> str:
     latest = history[-1]
     lots = segment_lots(conn, category.id, key)
     slug_value = slug(key)
-    label = latest["label"] if "label" in latest.keys() else key
     label = conn.execute(
         "SELECT label FROM segment_stats WHERE category_id = ? AND segment_key = ? "
         "ORDER BY ts DESC LIMIT 1",
@@ -262,34 +552,28 @@ def segment_page(conn, category, key: str) -> str:
     ).fetchone()[0] or key
 
     history_rows = "".join(
-        f"""<tr>
-          <td>{esc(str(row['ts']).replace('T', ' ')[5:16])}</td>
-          <td class="num">{row['lots']}</td>
-          <td class="num">{row['sellers']}</td>
-          <td class="num">{money_out(row['min_price'])}</td>
-          <td class="num"><strong>{money_out(row['median'])}</strong></td>
-          <td class="num">{money_out(row['max_price'])}</td>
-        </tr>"""
+        f"""<tr><td>{short_ts(row['ts'])}</td><td class="num">{row['lots']}</td>
+        <td class="num">{row['sellers']}</td><td class="num">{money_out(row['min_price'])}</td>
+        <td class="num"><strong>{money_out(row['median'])}</strong></td>
+        <td class="num">{money_out(row['max_price'])}</td></tr>"""
         for row in reversed(history)
     )
     lot_rows = "".join(
-        f"""<tr>
-          <td class="title">{esc(row['title'])}</td>
-          <td>{esc(row['seller_name'])}</td>
-          <td>{'<span class="tag on">online</span>' if row['online'] else '<span class="tag off">offline</span>'}</td>
-          <td class="num">{row['qty'] if row['qty'] is not None else '—'}</td>
-          <td class="num"><strong>{money_out(row['price'])} ₽</strong></td>
-          <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id={row['offer_id']}" target="_blank" rel="noopener">FunPay</a></td>
-        </tr>"""
+        f"""<tr><td class="title">{esc(row['title'])}</td><td>{esc(row['seller_name'])}</td>
+        <td>{'<span class="tag on">online</span>' if row['online'] else '<span class="tag off">offline</span>'}</td>
+        <td class="num">{row['qty'] if row['qty'] is not None else '—'}</td>
+        <td class="num"><strong>{money_out(row['price'])} ₽</strong></td>
+        <td class="num"><a class="pill" href="https://funpay.com/lots/offer?id={row['offer_id']}" target="_blank" rel="noopener">FunPay</a></td></tr>"""
         for row in lots
     )
 
     content = f"""
-<div class="crumb"><a href="../../../index.html">Обзор</a> / <a href="../"> {esc(category.game)}</a> / {esc(label)}</div>
+<div class="crumb"><a href="../../../index.html">Обзор</a> /
+  <a href="../">{esc(category.game)}</a> / {esc(label)}</div>
 <section class="head">
   <div>
     <h1>{esc(label)}</h1>
-    <p class="sub">{esc(category.game)} / {esc(category.section)} · последний снимок {esc(str(latest['ts']).replace('T', ' ')[5:16])}</p>
+    <p class="sub">{esc(category.game)} / {esc(category.section)} · снимок {short_ts(latest['ts'])}</p>
   </div>
   <div class="head-stats">
     <div><span>Медиана</span><strong>{money_out(latest['median'])} ₽</strong></div>
@@ -299,25 +583,200 @@ def segment_page(conn, category, key: str) -> str:
   </div>
 </section>
 
-<a class="btn" href="{BOT_URL}?start=alert_{category.id}_{slug_value}">🔔 Алерт в Telegram</a>
-<p class="note">Бот спросит направление и порог, а потом напишет, когда медиана сегмента его пересечёт.</p>
+<div class="hero-actions">
+  <a class="btn" href="{BOT_URL}?start=alert_{category.id}_{slug_value}">🔔 Алерт в Telegram</a>
+  <a class="btn ghost" href="../../../tools/check/?cid={category.id}&slug={slug_value}">Проверить свою цену</a>
+</div>
 
-{sparkline([row['median'] for row in history])}
+<h3>Динамика медианы</h3>
+{line_chart([row['median'] for row in history], labels=[short_ts(row['ts']) for row in history])}
 
 <h3>История</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Снимок</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Мин</th><th class="num">Медиана</th><th class="num">Макс</th></tr></thead>
-<tbody>{history_rows}</tbody>
-</table></div>
+<tbody>{history_rows}</tbody></table></div>
 
 <h3>Сейчас в продаже</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Лот</th><th>Продавец</th><th>Статус</th><th class="num">Наличие</th><th class="num">Цена</th><th></th></tr></thead>
-<tbody>{lot_rows or '<tr><td colspan="6" class="empty">Активных лотов нет.</td></tr>'}</tbody>
-</table></div>
+<tbody>{lot_rows or '<tr><td colspan="6" class="empty">Активных лотов нет.</td></tr>'}</tbody></table></div>
 <p class="note">До 100 самых дешёвых активных лотов сегмента.</p>
 """
     return page(f"{label} — FPLC", content, "../../../", f"История цен: {label}.")
+
+
+def market_page(conn) -> str:
+    rows = []
+    for category in config.CATEGORIES:
+        latest_rows = snapshots(conn, category.id)
+        if not latest_rows:
+            continue
+        latest = latest_rows[0]
+        previous = latest_rows[1] if len(latest_rows) > 1 else None
+        metrics = category_metrics(conn, category.id)
+        rows.append(
+            f"<tr><td>{esc(category.game)}</td><td class='num'>{latest['lots']}</td>"
+            f"<td class='num'>{latest['sellers']}</td><td class='num'>{money_out(latest['median'])} ₽</td>"
+            f"<td class='num'>{money_out(latest['p25'])}–{money_out(latest['p75'])}</td>"
+            f"<td class='num'>{metrics['online']:.0%}</td>"
+            f"<td class='num'>{delta_badge(delta_pct(latest, previous))}</td></tr>"
+        )
+    content = f"""
+<div class="crumb"><a href="../index.html">Обзор</a> / Движения</div>
+<h1>Рынок и движения</h1>
+<p class="muted">Сводка по нишам и самые заметные изменения медианы между снимками.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ниша</th><th class="num">Лоты</th><th class="num">Продавцы</th><th class="num">Медиана</th><th class="num">p25–p75</th><th class="num">Онлайн</th><th class="num">Δ</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>
+<h3>Движения</h3>
+{movers_table(conn, "../")}
+"""
+    return page("Движения — FPLC", content, "../", "Движения цен и структура рынка FunPay.")
+
+
+def check_page(conn) -> str:
+    content = """
+<div class="crumb"><a href="../../index.html">Обзор</a> / Проверка цены</div>
+<h1>Проверка цены</h1>
+<p class="muted">Выбери сегмент и введи свою цену. Покажу, где ты относительно p25, медианы и p75.</p>
+<div class="tool-card">
+  <form id="check-form">
+    <label class="field"><span>Сегмент</span>
+      <select id="check-segment" required><option value="">Выбери сегмент…</option></select>
+    </label>
+    <label class="field"><span>Твоя цена, ₽</span>
+      <input id="check-price" type="number" min="0" step="0.01" placeholder="например 1250" required>
+    </label>
+    <button class="btn" type="submit">Проверить</button>
+  </form>
+  <div id="check-result" class="result"><div class="empty">Заполни сегмент и цену.</div></div>
+</div>
+"""
+    return page("Проверка цены — FPLC", content, "../../", "Сравни свою цену с медианой и p25–p75 рынка.")
+
+
+def calc_page(conn) -> str:
+    content = """
+<div class="crumb"><a href="../../index.html">Обзор</a> / Калькулятор</div>
+<h1>Калькулятор маржи</h1>
+<p class="muted">Считает комиссию, налог и чистую прибыль. Комиссия FunPay по умолчанию 10%.</p>
+<div class="tool-card">
+  <form id="calc-form">
+    <label class="field"><span>Цена продажи, ₽</span><input id="price" type="number" min="0" step="0.01" value="1000"></label>
+    <label class="field"><span>Закупка, ₽</span><input id="cost" type="number" min="0" step="0.01" value="700"></label>
+    <label class="field"><span>Комиссия, %</span><input id="commission" type="number" min="0" step="0.1" value="10"></label>
+    <label class="field"><span>Налог, %</span><input id="tax" type="number" min="0" step="0.1" value="4"></label>
+  </form>
+  <div id="calc-result" class="result"></div>
+</div>
+"""
+    return page("Калькулятор маржи — FPLC", content, "../../", "Калькулятор чистой прибыли и маржи для продавца FunPay.")
+
+
+def about_page(conn) -> str:
+    content = """
+<div class="crumb"><a href="../index.html">Обзор</a> / О проекте</div>
+<h1>О проекте</h1>
+<p>FPLC собирает публичные лоты FunPay и превращает их в индекс: медиана, p25–p75, история, движения и проверка цены.</p>
+<h3>Зачем</h3>
+<ul>
+  <li>Продавцу — не продавать выше p75 и видеть, где ты относительно рынка.</li>
+  <li>Оптовику — понимать, где дефицит, а где демпинг.</li>
+  <li>Покупателю — проверять, не просят ли с него выше рынка.</li>
+</ul>
+<h3>Как считаем</h3>
+<ul>
+  <li>Только активные лоты стороны «продажа»; «куплю» и аренда отфильтрованы.</li>
+  <li>Медиана — центральная цена сегмента, p25/p75 — границы дешёвой и дорогой трети.</li>
+  <li>Сегменты: CS2 — скин × качество; Brawl/CoC — объём гемов; Genshin — AR × тип × примогемы; Roblox — voice × регион.</li>
+</ul>
+<h3>Ограничения</h3>
+<ul>
+  <li>Данные публичные, без персональных данных покупателей.</li>
+  <li>Роблокс с зарубежных IP может отдавать 404 — в облаке иногда 4 ниши вместо 5.</li>
+  <li>Не является инвестиционной рекомендацией.</li>
+</ul>
+"""
+    return page("О проекте — FPLC", content, "../", "Как устроен FPLC.")
+
+
+def faq_page(conn) -> str:
+    content = """
+<div class="crumb"><a href="../index.html">Обзор</a> / FAQ</div>
+<h1>FAQ</h1>
+<div class="faq">
+<details><summary>Что такое p25, медиана и p75?</summary><p>Это цены, которые делят рынок: 25% лотов дешевле p25, половина дешевле медианы, 25% дороже p75.</p></details>
+<details><summary>Как часто обновляются данные?</summary><p>В облаке — каждый час. Локально можно снимать каждые 30 минут.</p></details>
+<details><summary>Почему в облаке иногда 4 игры, а не 5?</summary><p>Roblox Accounts отдаёт 404 с зарубежных IP. С российского IP категория доступна.</p></details>
+<details><summary>Как поставить алерт?</summary><p>Открой сегмент, нажми «Алерт в Telegram», выбери направление и порог. Бот напишет, когда медиана пересечёт порог.</p></details>
+<details><summary>Это легально?</summary><p>Мы собираем только публичные страницы каталога и не храним персональные данные покупателей.</p></details>
+<details><summary>Есть API?</summary><p>Да, статические JSON-файлы: <a href="../api/">описание</a>.</p></details>
+</div>
+"""
+    return page("FAQ — FPLC", content, "../", "Ответы на частые вопросы о FPLC.")
+
+
+def api_page(conn) -> str:
+    content = """
+<div class="crumb"><a href="../index.html">Обзор</a> / API</div>
+<h1>JSON API</h1>
+<p class="muted">Статические файлы, обновляются вместе с сайтом. Без ключа.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Endpoint</th><th>Что внутри</th></tr></thead>
+<tbody>
+<tr><td><code>api/overview.json</code></td><td>5 ниш: медиана, p25–p75, лоты, продавцы, Δ</td></tr>
+<tr><td><code>api/segments.json</code></td><td>все сегменты: label, p25, median, p75, lots</td></tr>
+<tr><td><code>api/c/&lt;id&gt;/segments.json</code></td><td>сегменты одной ниши</td></tr>
+<tr><td><code>api/c/&lt;id&gt;/s/&lt;slug&gt;.json</code></td><td>история сегмента</td></tr>
+<tr><td><code>api/health.json</code></td><td>статус, время, число страниц</td></tr>
+</tbody></table></div>
+<p class="note">Пример: <code>curl https://temajmix.github.io/fplc/api/overview.json</code></p>
+"""
+    return page("API — FPLC", content, "../", "JSON API индекса FPLC.")
+
+
+def search_page(conn) -> str:
+    content = """
+<div class="crumb"><a href="../index.html">Обзор</a> / Поиск</div>
+<h1>Поиск по сегментам</h1>
+<input id="search-input" class="search" placeholder="Скин, игра, объём гемов…" autocomplete="off">
+<div id="search-results" class="search-results"></div>
+"""
+    return page("Поиск — FPLC", content, "../", "Поиск сегментов рынка FunPay.")
+
+
+def not_found_page(conn) -> str:
+    content = """
+<div class="hero">
+  <h1>404</h1>
+  <p>Страница не найдена. Возможно, сегмент переименован или удалён.</p>
+  <div class="hero-actions">
+    <a class="btn" href="/fplc/index.html">На главную</a>
+    <a class="btn ghost" href="/fplc/search/">Поиск</a>
+  </div>
+</div>
+"""
+    return page("404 — FPLC", content, "", "Страница не найдена.")
+
+
+def segments_payload(conn) -> list[dict]:
+    payload = []
+    for category in config.CATEGORIES:
+        segments, _ = latest_segments(conn, category.id)
+        for item in segments:
+            payload.append({
+                "category_id": category.id,
+                "game": category.game,
+                "section": category.section,
+                "label": item["label"],
+                "slug": slug(item["segment_key"]),
+                "lots": item["lots"],
+                "sellers": item["sellers"],
+                "p25": item["p25"],
+                "median": item["median"],
+                "p75": item["p75"],
+            })
+    return payload
 
 
 def write(path: Path, text: str) -> None:
@@ -331,34 +790,56 @@ def write_json(path: Path, payload) -> None:
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    for name in ("assets", "c", "api"):
+    for name in ("assets", "c", "api", "data", "games", "market", "tools", "about", "faq", "search"):
         target = SITE_DIR / name
         if target.is_dir():
             shutil.rmtree(target, ignore_errors=True)
-    index = SITE_DIR / "index.html"
-    if index.exists():
-        index.unlink()
+    for name in ("index.html", "404.html", "robots.txt", "sitemap.xml"):
+        target = SITE_DIR / name
+        if target.exists():
+            target.unlink()
+
     (SITE_DIR / "assets").mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "assets/style.css").write_text(CSS, encoding="utf-8")
+    (SITE_DIR / "assets/app.js").write_text(APP_JS, encoding="utf-8")
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     conn = connect()
-    pages = 0
+    pages = []
     write(SITE_DIR / "index.html", index_page(conn))
-    pages += 1
+    pages.append("index.html")
+    write(SITE_DIR / "games/index.html", games_page(conn))
+    pages.append("games/index.html")
+    write(SITE_DIR / "market/index.html", market_page(conn))
+    pages.append("market/index.html")
+    write(SITE_DIR / "tools/check/index.html", check_page(conn))
+    pages.append("tools/check/index.html")
+    write(SITE_DIR / "tools/calc/index.html", calc_page(conn))
+    pages.append("tools/calc/index.html")
+    write(SITE_DIR / "about/index.html", about_page(conn))
+    pages.append("about/index.html")
+    write(SITE_DIR / "faq/index.html", faq_page(conn))
+    pages.append("faq/index.html")
+    write(SITE_DIR / "api/index.html", api_page(conn))
+    pages.append("api/index.html")
+    write(SITE_DIR / "search/index.html", search_page(conn))
+    pages.append("search/index.html")
+    write(SITE_DIR / "404.html", not_found_page(conn))
 
     overview = []
+    category_payloads = {}
     for category in config.CATEGORIES:
         rows = snapshots(conn, category.id)
         if not rows:
-            write(SITE_DIR / f"c/{category.id}/index.html", category_page(conn, category))
-            pages += 1
+            write(SITE_DIR / f"c/{category.id}/index.html",
+                  page(category.game, '<div class="empty">Нет данных.</div>', "../../", ""))
+            pages.append(f"c/{category.id}/index.html")
             continue
         latest = rows[0]
         previous = rows[1] if len(rows) > 1 else None
-        segments, segments_ts = latest_segments(conn, category.id)
+        segments, _ = latest_segments(conn, category.id)
         write(SITE_DIR / f"c/{category.id}/index.html", category_page(conn, category))
-        pages += 1
+        pages.append(f"c/{category.id}/index.html")
 
         overview.append({
             "id": category.id,
@@ -372,10 +853,11 @@ def main() -> int:
             "p75": latest["p75"],
             "delta_pct": delta_pct(latest, previous),
         })
-        write_json(SITE_DIR / f"api/c/{category.id}/segments.json", [
+        category_payloads[category.id] = [
             {
                 "key": item["segment_key"],
                 "label": item["label"],
+                "slug": slug(item["segment_key"]),
                 "lots": item["lots"],
                 "sellers": item["sellers"],
                 "min": item["min_price"],
@@ -385,13 +867,13 @@ def main() -> int:
                 "max": item["max_price"],
             }
             for item in segments
-        ])
+        ]
 
         for item in segments:
             key = item["segment_key"]
             slug_value = slug(key)
             write(SITE_DIR / f"c/{category.id}/s/{slug_value}.html", segment_page(conn, category, key))
-            pages += 1
+            pages.append(f"c/{category.id}/s/{slug_value}.html")
             history = segment_history(conn, category.id, key)
             write_json(SITE_DIR / f"api/c/{category.id}/s/{slug_value}.json", {
                 "key": key,
@@ -412,7 +894,29 @@ def main() -> int:
             })
 
     write_json(SITE_DIR / "api/overview.json", overview)
-    print("pages:", pages, "dir:", SITE_DIR)
+    write_json(SITE_DIR / "api/segments.json", segments_payload(conn))
+    write_json(SITE_DIR / "data/segments.json", segments_payload(conn))
+    for cid, payload in category_payloads.items():
+        write_json(SITE_DIR / f"api/c/{cid}/segments.json", payload)
+    write_json(SITE_DIR / "api/health.json", {
+        "status": "ok",
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "pages": len(pages) + 1,
+        "categories": len(overview),
+    })
+
+    sitemap_urls = "".join(
+        f"<url><loc>https://temajmix.github.io/fplc/{esc(path)}</loc></url>"
+        for path in pages
+    )
+    write(SITE_DIR / "sitemap.xml",
+          '<?xml version="1.0" encoding="UTF-8"?>'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          f"{sitemap_urls}</urlset>")
+    write(SITE_DIR / "robots.txt",
+          "User-agent: *\nAllow: /\nSitemap: https://temajmix.github.io/fplc/sitemap.xml\n")
+
+    print("pages:", len(pages) + 1, "dir:", SITE_DIR)
     return 0
 
 
