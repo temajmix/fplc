@@ -14,8 +14,8 @@
 
 1. `actions/checkout` — код из `master`.
 2. `actions/cache` — восстанавливает `data/market.db` из последнего кэша.
-3. `python -m src.crawl --all` — снимает 5 категорий (Roblox с зарубежного IP
-   отдаёт 404, поэтому в облаке обычно 4).
+3. `python -m src.crawl --all` — снимает 5 категорий (Roblox иногда отдаёт 404
+   с зарубежного IP, тогда остаётся 4).
 4. `python -m src.site` — генерирует статический сайт.
 5. `peaceiris/actions-gh-pages` — публикует сайт в ветку `gh-pages`.
 6. `python -m src.telegram --send` — отправляет сводку в `FPLC_TELEGRAM_CHAT`.
@@ -63,8 +63,8 @@ gh secret list --repo temajmix/fplc
 - `fplc-hourly.timer` — каждый час: crawl всех 5 категорий + проверка алертов.
 - Диск: ~440 МБ свободно, поэтому сайт на VPS не генерируется — только бот,
   сбор и алерты; сайт публикует GitHub Actions.
-- Сводку в канал отправляет GitHub Actions (4 категории). VPS-данные (5 категорий)
-  используются ботом и алертами.
+- Сводку в канал отправляет GitHub Actions (5 категорий, если Roblox не 404).
+  VPS-данные (5 категорий) используются ботом и алертами.
 
 Проверка:
 

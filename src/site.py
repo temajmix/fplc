@@ -7,7 +7,7 @@ import math
 import re
 import shutil
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import config
@@ -26,6 +26,7 @@ from .web import (
 )
 
 SITE_DIR = config.ROOT / "site"
+MSK = timezone(timedelta(hours=3))
 BOT_URL = "https://t.me/FunPayExtAnalyticBot"
 BASE_HTML = (config.ROOT / "src/templates/base.html").read_text(encoding="utf-8")
 CSS = re.search(r"<style>(.*?)</style>", BASE_HTML, re.S).group(1)
@@ -557,7 +558,7 @@ def page(title: str, content: str, root: str, description: str) -> str:
 <footer class="foot">
   <div class="wrap foot-inner">
     <div>FPLC — альманах цен FunPay</div>
-    <div>Публичные лоты · обновлено {datetime.now():%d.%m.%Y %H:%M}</div>
+    <div>Публичные лоты · обновлено {datetime.now(MSK):%d.%m.%Y %H:%M}</div>
     <div><a href="{root}about/">О проекте</a> · <a href="{BOT_URL}">Бот</a> · <a href="{root}api/">API</a></div>
   </div>
 </footer>
@@ -710,7 +711,7 @@ def index_page(conn) -> str:
   <div class="cover-inner">
     <div class="cover-copy">
       <div class="cover-rule" aria-hidden="true"></div>
-      <p class="cover-kicker">Выпуск {datetime.now():%d.%m.%Y}</p>
+      <p class="cover-kicker">Выпуск {datetime.now(MSK):%d.%m.%Y}</p>
       <h1>Цена<br>рынка</h1>
       <p class="cover-lead">Медианы, сегменты и история цен на FunPay. Сравни свой лот с рынком, а не с соседом по чату.</p>
       <div class="cover-actions">
@@ -1230,7 +1231,7 @@ def main() -> int:
         write_json(SITE_DIR / f"api/c/{cid}/segments.json", payload)
     write_json(SITE_DIR / "api/health.json", {
         "status": "ok",
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "generated_at": datetime.now(MSK).isoformat(timespec="seconds"),
         "pages": len(pages) + 1,
         "categories": len(overview),
     })
