@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import json
 import os
 import re
 import shutil
@@ -20,7 +21,33 @@ from .digest import build_digest
 ENV_PATH = config.ROOT / ".env"
 API_URL = "https://api.telegram.org/bot{token}/{method}"
 SITE_URL = config.SITE_URL
-PENDING: dict[int, tuple[str, int, str, str]] = {}
+STATE_PATH = config.DATA_DIR / "bot_state.json"
+
+
+def _load_state() -> dict:
+    try:
+        return json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _save_state(offset: int | None = None) -> None:
+    try:
+        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "offset": offset if offset is not None else STATE.get("offset"),
+            "pending": {str(key): list(value) for key, value in PENDING.items()},
+        }
+        STATE_PATH.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    except Exception as error:  # noqa: BLE001
+        print("state save failed:", error)
+
+
+STATE = _load_state()
+PENDING: dict[int, tuple[str, int, str, str]] = {
+    int(key): tuple(value) for key, value in (STATE.get("pending") or {}).items()
+}
+EDIT_MESSAGE_ID: int | None = None
 
 
 def load_env(path: Path = ENV_PATH) -> None:
@@ -78,7 +105,7 @@ def to_telegram_html(text: str) -> str:
     return escaped
 
 
-def send(chat_id, text: str, reply_markup: dict | None = None) -> dict:
+def _send_new(chat_id, text: str, reply_markup: dict | None = None) -> dict:
     params = {
         "chat_id": chat_id,
         "text": to_telegram_html(text),
@@ -90,6 +117,32 @@ def send(chat_id, text: str, reply_markup: dict | None = None) -> dict:
     return call("sendMessage", **params)
 
 
+def reply(chat_id, text: str, reply_markup: dict | None = None,
+          message_id: int | None = None) -> dict:
+    if message_id:
+        params = {
+            "chat_id": chat_id,
+            "message_id": message_id,
+            "text": to_telegram_html(text),
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+        }
+        if reply_markup is not None:
+            params["reply_markup"] = reply_markup
+        try:
+            return call("editMessageText", **params)
+        except SystemExit as error:
+            if "message is not modified" in str(error):
+                return {}
+    return _send_new(chat_id, text, reply_markup)
+
+
+def send(chat_id, text: str, reply_markup: dict | None = None) -> dict:
+    if EDIT_MESSAGE_ID is not None:
+        return reply(chat_id, text, reply_markup, EDIT_MESSAGE_ID)
+    return _send_new(chat_id, text, reply_markup)
+
+
 def answer_callback(callback_id: str, text: str | None = None) -> None:
     params = {"callback_query_id": callback_id}
     if text:
@@ -98,6 +151,40 @@ def answer_callback(callback_id: str, text: str | None = None) -> None:
         call("answerCallbackQuery", **params)
     except SystemExit:
         pass
+
+
+def configure_bot() -> None:
+    commands = [
+        {"command": "start", "description": "Главное меню"},
+        {"command": "market", "description": "Обзор рынка"},
+        {"command": "top", "description": "Движения за час"},
+        {"command": "check", "description": "Проверить цену"},
+        {"command": "calc", "description": "Калькулятор маржи"},
+        {"command": "alerts", "description": "Мои алерты"},
+        {"command": "site", "description": "Открыть сайт"},
+        {"command": "help", "description": "Как пользоваться"},
+    ]
+    call("setMyCommands", commands=commands)
+    call(
+        "setMyDescription",
+        description="FPLC — индекс цен FunPay: медианы, сегменты и история. "
+                    "Проверь свою цену и получай алерты.",
+    )
+    call(
+        "setMyShortDescription",
+        short_description="Индекс цен FunPay: проверка, алерты, история.",
+    )
+    try:
+        call(
+            "setChatMenuButton",
+            menu_button={
+                "type": "web_app",
+                "text": "Открыть сайт",
+                "web_app": {"url": f"{SITE_URL}/"},
+            },
+        )
+    except SystemExit:
+        call("setChatMenuButton", menu_button={"type": "commands"})
 
 
 def discover_chats() -> dict[int, tuple]:
@@ -259,6 +346,21 @@ def _truncate(text: str, limit: int = 42) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+def _short_label(label: str, limit: int = 38) -> str:
+    text = label.split(" (")[0]
+    parts = [part.strip() for part in text.split(" · ")]
+    result = ""
+    for part in parts:
+        candidate = f"{result} · {part}" if result else part
+        if len(candidate) > limit:
+            break
+        result = candidate
+    result = result or text[:limit].rstrip()
+    if len(result) > limit:
+        result = result[:limit].rsplit(" ", 1)[0]
+    return result
+
+
 # ---------------------------------------------------------------------------
 # Bot screens
 # ---------------------------------------------------------------------------
@@ -273,6 +375,7 @@ def _welcome(conn, chat_id: int) -> None:
         "/check — проверить свою цену\n"
         "/calc — калькулятор маржи\n"
         "/alerts — твои алерты\n"
+        "/site — открыть сайт\n"
         "/help — как пользоваться\n\n"
         f"Сайт: {SITE_URL}/"
     )
@@ -309,6 +412,7 @@ def _market(conn, chat_id: int) -> None:
         for category in config.CATEGORIES
     ]
     buttons.append([{"text": "🌐 Открыть сайт", "url": f"{SITE_URL}/"}])
+    buttons.append([{"text": "⬅️ В меню", "callback_data": "menu:start"}])
     send(chat_id, "\n".join(lines), {"inline_keyboard": buttons})
 
 
@@ -339,7 +443,7 @@ def _category(conn, chat_id: int, cid: int) -> None:
             f"{_money(item['median'])} ₽ ({item['lots']} лотов)"
         )
         buttons.append([{
-            "text": _truncate(item["label"], 42),
+            "text": _short_label(item["label"], 38),
             "callback_data": f"seg:{cid}:{_slug(item['segment_key'])}",
         }])
     buttons.append([{"text": "⬅️ К рынку", "callback_data": "menu:market"}])
@@ -385,12 +489,16 @@ def _ask_threshold(conn, chat_id: int, cid: int, slug_value: str, direction: str
     label = row["label"] if row else key
     median = _money(row["median"]) if row else "—"
     PENDING[chat_id] = ("alert", cid, key, direction)
+    _save_state()
     word = "ниже" if direction == "below" else "выше"
     send(
         chat_id,
         f"Порог для **{label}**\n"
         f"Сейчас медиана: {median} ₽\n\n"
         f"Напиши цену числом — алерт сработает, когда медиана будет **{word}** порога.",
+        {"inline_keyboard": [[
+            {"text": "⬅️ Назад", "callback_data": f"seg:{cid}:{slug_value}"},
+        ]]},
     )
 
 
@@ -400,6 +508,7 @@ def _handle_pending(conn, chat_id: int, text: str) -> bool:
         return False
     if text.startswith("/"):
         PENDING.pop(chat_id, None)
+        _save_state()
         return False
     kind, cid, key, direction = pending
 
@@ -414,6 +523,7 @@ def _handle_pending(conn, chat_id: int, text: str) -> bool:
         from .alerts import create_alert
         create_alert(conn, str(chat_id), cid, key, direction, threshold)
         PENDING.pop(chat_id, None)
+        _save_state()
         row = _segment_row(conn, cid, key)
         label = row["label"] if row else key
         word = "ниже" if direction == "below" else "выше"
@@ -433,6 +543,7 @@ def _handle_pending(conn, chat_id: int, text: str) -> bool:
             send(chat_id, "Нужна цена числом, например 1250.")
             return True
         PENDING.pop(chat_id, None)
+        _save_state()
         row = _segment_row(conn, cid, key)
         if not row:
             send(chat_id, "Сегмент не найден.")
@@ -467,6 +578,7 @@ def _handle_pending(conn, chat_id: int, text: str) -> bool:
             send(chat_id, "Нужно минимум два числа: цена продажи и закупка. Пример: 1200 800 10 4")
             return True
         PENDING.pop(chat_id, None)
+        _save_state()
         price, cost = numbers[0], numbers[1]
         commission = numbers[2] if len(numbers) > 2 else 10.0
         tax = numbers[3] if len(numbers) > 3 else 4.0
@@ -486,13 +598,15 @@ def _handle_pending(conn, chat_id: int, text: str) -> bool:
 
 
 def _check_categories(conn, chat_id: int) -> None:
+    buttons = [
+        [{"text": category.game, "callback_data": f"checkcat:{category.id}"}]
+        for category in config.CATEGORIES
+    ]
+    buttons.append([{"text": "⬅️ В меню", "callback_data": "menu:start"}])
     send(
         chat_id,
         "🔎 Выбери игру для проверки цены:",
-        {"inline_keyboard": [
-            [{"text": category.game, "callback_data": f"checkcat:{category.id}"}]
-            for category in config.CATEGORIES
-        ]},
+        {"inline_keyboard": buttons},
     )
 
 
@@ -503,7 +617,7 @@ def _check_segments(conn, chat_id: int, cid: int) -> None:
         return
     segments, _ = _latest_segments(conn, cid, limit=8)
     buttons = [
-        [{"text": _truncate(item["label"], 42),
+        [{"text": _short_label(item["label"], 38),
           "callback_data": f"checkseg:{cid}:{_slug(item['segment_key'])}"}]
         for item in segments
     ]
@@ -522,21 +636,29 @@ def _ask_check(conn, chat_id: int, cid: int, slug_value: str) -> None:
         send(chat_id, "Нет данных по сегменту.")
         return
     PENDING[chat_id] = ("check", cid, key, "")
+    _save_state()
     send(
         chat_id,
         f"Напиши свою цену числом, ₽.\n\n**{row['label']}**\n"
         f"Сейчас медиана {_money(row['median'])} ₽, p25 {_money(row['p25'])} ₽, "
         f"p75 {_money(row['p75'])} ₽.",
+        {"inline_keyboard": [[
+            {"text": "⬅️ Назад", "callback_data": f"checkcat:{cid}"},
+        ]]},
     )
 
 
 def _ask_calc(conn, chat_id: int) -> None:
     PENDING[chat_id] = ("calc", 0, "", "")
+    _save_state()
     send(
         chat_id,
         "🧮 Напиши через пробел: цена продажи, закупка, комиссия %, налог %.\n\n"
         "Пример: 1200 800 10 4\n"
         "Если комиссию и налог не укажешь — возьму 10% и 4%.",
+        {"inline_keyboard": [[
+            {"text": "⬅️ В меню", "callback_data": "menu:start"},
+        ]]},
     )
 
 
@@ -550,6 +672,10 @@ def _alerts(conn, chat_id: int) -> None:
             chat_id,
             "🔔 Алертов пока нет.\n\nОткрой сегмент на сайте и нажми «Алерт в Telegram» "
             f"или выбери нишу: {SITE_URL}/",
+            {"inline_keyboard": [
+                [{"text": "⬅️ В меню", "callback_data": "menu:start"}],
+                [{"text": "Открыть сайт", "url": f"{SITE_URL}/"}],
+            ]},
         )
         return
     lines = ["🔔 **Твои алерты**", ""]
@@ -560,6 +686,7 @@ def _alerts(conn, chat_id: int) -> None:
         word = "ниже" if row["direction"] == "below" else "выше"
         lines.append(f"#{row['id']} · {_truncate(label, 42)} — {word} {_money(row['threshold'])} ₽")
         buttons.append([{"text": f"🗑 Удалить #{row['id']}", "callback_data": f"del:{row['id']}"}])
+    buttons.append([{"text": "⬅️ В меню", "callback_data": "menu:start"}])
     send(chat_id, "\n".join(lines), {"inline_keyboard": buttons})
 
 
@@ -576,8 +703,21 @@ def _help(conn, chat_id: int) -> None:
         "/top — движения за снимок\n"
         "/check — проверить свою цену\n"
         "/calc — калькулятор маржи\n"
-        "/alerts — мои алерты\n\n"
+        "/alerts — мои алерты\n"
+        "/site — открыть сайт\n\n"
         f"Сайт: {SITE_URL}/",
+        {"inline_keyboard": [[{"text": "⬅️ В меню", "callback_data": "menu:start"}]]},
+    )
+
+
+def _site(conn, chat_id: int) -> None:
+    send(
+        chat_id,
+        "FPLC — индекс цен FunPay. Медианы, сегменты и история.",
+        {"inline_keyboard": [
+            [{"text": "Открыть сайт", "url": f"{SITE_URL}/"}],
+            [{"text": "⬅️ В меню", "callback_data": "menu:start"}],
+        ]},
     )
 
 
@@ -616,6 +756,8 @@ def handle_message(conn, message: dict) -> None:
         _check_categories(conn, chat_id)
     elif text.split("@")[0] == "/calc":
         _ask_calc(conn, chat_id)
+    elif text.split("@")[0] == "/site":
+        _site(conn, chat_id)
     elif text.split("@")[0] == "/alerts":
         _alerts(conn, chat_id)
     elif text.split("@")[0] == "/help":
@@ -627,7 +769,8 @@ def handle_message(conn, message: dict) -> None:
 def _top(conn, chat_id: int) -> None:
     movers = _movers(conn, limit=5)
     if not movers:
-        send(chat_id, "За последний снимок движений больше 1% нет.")
+        send(chat_id, "За последний снимок движений больше 1% нет.",
+             {"inline_keyboard": [[{"text": "⬅️ В меню", "callback_data": "menu:start"}]]})
         return
     lines = ["🔥 **Движения за последний снимок**", ""]
     buttons = []
@@ -638,51 +781,59 @@ def _top(conn, chat_id: int) -> None:
             f"{_money(item['old'])} → {_money(item['new'])} ({item['change']:+.1f}%)"
         )
         buttons.append([{
-            "text": f"{arrow} {_truncate(item['label'], 36)}",
+            "text": f"{arrow} {_short_label(item['label'], 34)}",
             "callback_data": f"seg:{item['category'].id}:{_slug(item['key'])}",
         }])
+    buttons.append([{"text": "⬅️ В меню", "callback_data": "menu:start"}])
     send(chat_id, "\n".join(lines), {"inline_keyboard": buttons})
 
 
 def handle_callback(conn, query: dict) -> None:
+    global EDIT_MESSAGE_ID
     answer_callback(query["id"])
     message = query.get("message") or {}
     chat_id = (message.get("chat") or {}).get("id")
     data = query.get("data") or ""
     if chat_id is None:
         return
-    if data == "menu:market":
-        _market(conn, chat_id)
-    elif data == "menu:top":
-        _top(conn, chat_id)
-    elif data == "menu:check":
-        _check_categories(conn, chat_id)
-    elif data == "menu:calc":
-        _ask_calc(conn, chat_id)
-    elif data == "menu:alerts":
-        _alerts(conn, chat_id)
-    elif data == "menu:help":
-        _help(conn, chat_id)
-    elif data.startswith("checkcat:"):
-        _check_segments(conn, chat_id, int(data.split(":")[1]))
-    elif data.startswith("checkseg:"):
-        _, cid, slug_value = data.split(":", 2)
-        _ask_check(conn, chat_id, int(cid), slug_value)
-    elif data.startswith("cat:"):
-        _category(conn, chat_id, int(data.split(":")[1]))
-    elif data.startswith("seg:"):
-        _, cid, slug_value = data.split(":", 2)
-        _segment_view(conn, chat_id, int(cid), slug_value)
-    elif data.startswith("dir:"):
-        _, cid, slug_value, direction = data.split(":", 3)
-        _ask_threshold(conn, chat_id, int(cid), slug_value, direction)
-    elif data.startswith("del:"):
-        alert_id = int(data.split(":")[1])
-        cursor = conn.execute(
-            "DELETE FROM alerts WHERE id = ? AND chat_id = ?", (alert_id, str(chat_id))
-        )
-        conn.commit()
-        send(chat_id, "Удалено." if cursor.rowcount else "Не нашёл такой алерт.")
+    EDIT_MESSAGE_ID = message.get("message_id")
+    try:
+        if data == "menu:start":
+            _welcome(conn, chat_id)
+        elif data == "menu:market":
+            _market(conn, chat_id)
+        elif data == "menu:top":
+            _top(conn, chat_id)
+        elif data == "menu:check":
+            _check_categories(conn, chat_id)
+        elif data == "menu:calc":
+            _ask_calc(conn, chat_id)
+        elif data == "menu:alerts":
+            _alerts(conn, chat_id)
+        elif data == "menu:help":
+            _help(conn, chat_id)
+        elif data.startswith("checkcat:"):
+            _check_segments(conn, chat_id, int(data.split(":")[1]))
+        elif data.startswith("checkseg:"):
+            _, cid, slug_value = data.split(":", 2)
+            _ask_check(conn, chat_id, int(cid), slug_value)
+        elif data.startswith("cat:"):
+            _category(conn, chat_id, int(data.split(":")[1]))
+        elif data.startswith("seg:"):
+            _, cid, slug_value = data.split(":", 2)
+            _segment_view(conn, chat_id, int(cid), slug_value)
+        elif data.startswith("dir:"):
+            _, cid, slug_value, direction = data.split(":", 3)
+            _ask_threshold(conn, chat_id, int(cid), slug_value, direction)
+        elif data.startswith("del:"):
+            alert_id = int(data.split(":")[1])
+            conn.execute(
+                "DELETE FROM alerts WHERE id = ? AND chat_id = ?", (alert_id, str(chat_id))
+            )
+            conn.commit()
+            _alerts(conn, chat_id)
+    finally:
+        EDIT_MESSAGE_ID = None
 
 
 def handle_membership(conn, payload: dict) -> None:
@@ -696,14 +847,17 @@ def handle_membership(conn, payload: dict) -> None:
     if not chat_id:
         return
     save_env("FPLC_TELEGRAM_CHAT", str(chat_id))
-    gh = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
-    result = subprocess.run(
-        [gh, "secret", "set", "FPLC_TELEGRAM_CHAT", "--repo", "temajmix/fplc",
-         "--body", str(chat_id)],
-        capture_output=True, text=True, check=False,
-    )
-    if result.returncode != 0:
-        print("gh secret set failed:", result.stderr.strip()[:200])
+    try:
+        gh = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
+        result = subprocess.run(
+            [gh, "secret", "set", "FPLC_TELEGRAM_CHAT", "--repo", "temajmix/fplc",
+             "--body", str(chat_id)],
+            capture_output=True, text=True, check=False,
+        )
+        if result.returncode != 0:
+            print("gh secret set failed:", result.stderr.strip()[:200])
+    except Exception as error:  # noqa: BLE001
+        print("gh secret set skipped:", error)
     send(chat_id, build_digest(conn))
     send(
         chat_id,
@@ -715,9 +869,14 @@ def handle_membership(conn, payload: dict) -> None:
 
 def run_bot() -> None:
     load_env()
+    try:
+        configure_bot()
+        print("bot profile configured")
+    except SystemExit as error:
+        print("configure failed:", error)
     conn = connect()
-    offset = None
-    print("FPLC bot is running. Commands: /market /top /check /calc /alerts /help")
+    offset = STATE.get("offset")
+    print("FPLC bot is running. Commands: /market /top /check /calc /alerts /site /help")
     while True:
         try:
             params = {
@@ -746,6 +905,8 @@ def run_bot() -> None:
                     handle_membership(conn, update["my_chat_member"])
             except Exception as error:  # noqa: BLE001
                 print("handler error:", type(error).__name__, error)
+            STATE["offset"] = offset
+            _save_state(offset)
         time.sleep(0.3)
 
 
@@ -755,6 +916,7 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description="FPLC Telegram bot")
     parser.add_argument("--check", action="store_true", help="show bot identity")
+    parser.add_argument("--configure", action="store_true", help="set bot commands and description")
     parser.add_argument("--setup", action="store_true", help="print channel setup steps")
     parser.add_argument("--discover", action="store_true", help="list chats from recent updates")
     parser.add_argument("--set-chat", metavar="ID_OR_@USERNAME", help="verify and save chat")
@@ -768,6 +930,11 @@ def main(argv: list[str] | None = None) -> int:
         os.environ["FPLC_BOT_USERNAME"] = me.get("username", "")
         save_env("FPLC_BOT_USERNAME", me.get("username", ""))
         print(f"bot: @{me.get('username')} (id {me.get('id')})")
+        return 0
+
+    if args.configure:
+        configure_bot()
+        print("bot profile configured")
         return 0
 
     if args.setup:

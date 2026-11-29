@@ -108,13 +108,17 @@ python -m src.web --port 8010
 ```powershell
 python -m src.telegram --setup      # шаги и ссылка на добавление в канал
 python -m src.telegram --check      # проверить токен и имя бота
+python -m src.telegram --configure  # команды, описание, меню-кнопка
 python -m src.telegram --discover   # найти chat_id канала
 python -m src.telegram --set-chat <id>
 python -m src.telegram --send       # опубликовать дайджест
 python -m src.telegram --run        # слушать команды
 ```
 
-Команды: `/market`, `/top`, `/check`, `/calc`, `/alerts`, `/help`.
+Команды: `/market`, `/top`, `/check`, `/calc`, `/alerts`, `/site`, `/help`.
+Навигация редактирует текущее сообщение (одно окно), у экранов есть «Назад».
+`--configure` ставит команды, описание и меню-кнопку на сайт.
+Подробнее: [docs/bot.md](docs/bot.md).
 
 Добавление в канал: `https://t.me/FunPayExtAnalyticBot?startchannel=true`.
 Бот сам сохранит `chat_id`, поставит секрет GitHub и пришлёт первую сводку.

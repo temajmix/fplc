@@ -5,6 +5,7 @@ data/market.db
 data/market.db-*
 data/raw/
 data/*.log
+data/bot_state.json
 reports/
 .venv/
 site/

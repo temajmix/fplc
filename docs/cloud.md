@@ -51,8 +51,8 @@ gh secret list --repo temajmix/fplc
 ## Локальный бот
 
 `bot.bat` (или Startup `FPLC Bot.bat`) поднимает интерактивного бота:
-`/market`, `/top`, `/check`, `/calc`, `/alerts`, `/help`. Он нужен для команд и алертов; сводка в
-канал от него не зависит.
+`/market`, `/top`, `/check`, `/calc`, `/alerts`, `/site`, `/help`. Он нужен для команд и алертов; сводка в
+канал от него не зависит. `--configure` обновляет команды, описание и меню-кнопку.
 
 ## VPS
 
