@@ -325,7 +325,7 @@ if (canvas && hero) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     const aspect = width / height;
-    viewRadius = aspect < 0.8 ? 22 : aspect < 1.0 ? 19 : 16;
+    viewRadius = Math.max(16, 18 / Math.min(aspect, 1));
   }
 
   if (renderer && data.length) {
@@ -355,7 +355,7 @@ if (canvas && hero) {
 
     const maxLots = Math.max(...data.map((item) => item.lots || 1), 1);
     data.forEach((item, index) => {
-      const height = 1.4 + Math.sqrt((item.lots || 1) / maxLots) * 4.8;
+      const height = 1.8 + Math.sqrt((item.lots || 1) / maxLots) * 5.6;
       const geometry = new THREE.BoxGeometry(1.2, height, 1.2);
       const color = new THREE.Color(item.color || "#E8E4DB");
       const material = new THREE.MeshStandardMaterial({
