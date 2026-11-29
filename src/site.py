@@ -69,7 +69,74 @@ CSS += """
 .search-results a { display:block; padding:10px 12px; border-bottom:1px solid var(--line); }
 .search-results a:hover { background:var(--panel); }
 .search-results small { color:var(--muted); }
+.hero3d {
+  position:relative; min-height:640px; margin:6px 0 28px; border:1px solid var(--line);
+  border-radius:20px; overflow:hidden;
+  background:
+    radial-gradient(1200px 500px at 72% 18%, rgba(88,166,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 18% 82%, rgba(163,113,247,.14), transparent 60%),
+    linear-gradient(180deg, #0b0f14, #0e1116 60%, #0b0f14);
+}
+#hero-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.hero-grain {
+  position:absolute; inset:0; pointer-events:none; opacity:.45;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at 62% 42%, black, transparent 72%);
+}
+.hero-overlay {
+  position:relative; z-index:2; padding:56px 48px; max-width:690px; pointer-events:none;
+  background:linear-gradient(90deg, rgba(11,15,20,.92) 0%, rgba(11,15,20,.62) 58%, transparent 100%);
+}
+.hero-overlay a, .hero-overlay button { pointer-events:auto; }
+.kicker { display:inline-block; font-size:11px; letter-spacing:.18em; color:var(--accent); text-transform:uppercase; margin-bottom:14px; }
+.hero3d h1 { font-size:clamp(34px, 5vw, 64px); line-height:1.02; letter-spacing:-.04em; margin:0 0 14px; }
+.hero3d h1 .grad {
+  background:linear-gradient(90deg, #58a6ff, #a371f7 60%, #3fb950);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero3d p { max-width:520px; color:#b7c2d0; font-size:16px; }
+.hero-legend { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:22px; }
+.legend-item { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; }
+.legend-item i { width:8px; height:8px; border-radius:2px; background:var(--c); box-shadow:0 0 10px var(--c); }
+.hero-toggle {
+  background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--muted);
+  border-radius:999px; padding:5px 10px; font:inherit; font-size:11px; cursor:pointer;
+}
+.hero-toggle:hover { color:var(--text); border-color:#3a4656; }
+.hero-tip {
+  position:absolute; z-index:3; pointer-events:none; padding:7px 10px; border-radius:9px;
+  background:rgba(10,14,20,.94); border:1px solid var(--line); color:var(--text);
+  font-size:12px; opacity:0; transform:translate(-50%,-120%); transition:opacity .15s ease;
+  white-space:nowrap;
+}
+.hero-tip.show { opacity:1; }
+#progress {
+  position:fixed; top:0; left:0; height:2px; width:0; z-index:60;
+  background:linear-gradient(90deg, #58a6ff, #a371f7); transition:width .1s linear;
+}
+.reveal { opacity:1; }
+.js .reveal { opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { opacity:1; transform:none; }
+.card { transform-style:preserve-3d; will-change:transform; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@view-transition { navigation:auto; }
+@media (max-width:760px) {
+  .hero3d { min-height:560px; }
+  .hero-overlay { padding:30px 22px; background:linear-gradient(180deg, rgba(11,15,20,.92), rgba(11,15,20,.55) 72%, transparent); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .js .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+  .hero-tip { transition:none; }
+  #progress { transition:none; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
 """
+
+IMPORT_MAP = '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>'
 
 APP_JS = r"""
 const root = document.body.dataset.root || "";
@@ -204,12 +271,253 @@ function initGameFilter() {
   });
 }
 
+function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    items.forEach((el) => el.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach((el) => io.observe(el));
+}
+
+function initTilt() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) return;
+  document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-2px)`;
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+}
+
+function initProgress() {
+  const bar = document.getElementById("progress");
+  if (!bar) return;
+  const update = () => {
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = height > 0 ? `${(window.scrollY / height) * 100}%` : "0%";
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initChecker();
   initSearch();
   initCalc();
   initGameFilter();
+  initReveal();
+  initTilt();
+  initProgress();
 });
+"""
+
+HERO_JS = r"""
+import * as THREE from "three";
+
+const canvas = document.getElementById("hero-canvas");
+const hero = document.getElementById("hero3d");
+const tip = document.getElementById("hero-tip");
+const toggle = document.getElementById("hero-toggle");
+
+if (canvas && hero) {
+  const data = window.FPLC_3D || [];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.matchMedia("(max-width: 760px)").matches;
+  const radius = isMobile ? 20 : 17;
+  let paused = reduced;
+  let hovered = null;
+  let renderer;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
+  const clock = new THREE.Clock();
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const target = { x: 0, y: 0 };
+  const bars = [];
+
+  scene.fog = new THREE.FogExp2(0x0e1116, 0.03);
+
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  } catch (error) {
+    canvas.style.display = "none";
+  }
+
+  function size() {
+    const width = hero.clientWidth || window.innerWidth;
+    const height = hero.clientHeight || 640;
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height, false);
+    }
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+
+  if (renderer && data.length) {
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    size();
+
+    scene.add(new THREE.AmbientLight(0x8aa4c8, 0.55));
+    const key = new THREE.DirectionalLight(0xffffff, 1.4);
+    key.position.set(6, 12, 8);
+    scene.add(key);
+    const rim = new THREE.PointLight(0x58a6ff, 18, 30, 2);
+    rim.position.set(-8, 5, 6);
+    scene.add(rim);
+
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(80, 80),
+      new THREE.MeshStandardMaterial({ color: 0x090d12, roughness: 1, metalness: 0 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.03;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(60, 60, 0x2b3b50, 0x16212e);
+    grid.material.transparent = true;
+    grid.material.opacity = 0.55;
+    scene.add(grid);
+
+    const maxLots = Math.max(...data.map((item) => item.lots || 1), 1);
+    data.forEach((item, index) => {
+      const height = 1.6 + Math.sqrt((item.lots || 1) / maxLots) * 5.4;
+      const geometry = new THREE.BoxGeometry(1.5, height, 1.5);
+      const color = new THREE.Color(item.color || "#58a6ff");
+      const material = new THREE.MeshStandardMaterial({
+        color, emissive: color, emissiveIntensity: 0.36, roughness: 0.32, metalness: 0.55,
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      const x = (index - (data.length - 1) / 2) * 3.0;
+      mesh.position.set(x, height / 2, 0);
+      mesh.userData = { id: item.id, name: item.name, median: item.median, height, baseX: x, phase: index * 1.7 };
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geometry),
+        new THREE.LineBasicMaterial({ color: color.clone().offsetHSL(0, 0, 0.28), transparent: true, opacity: 0.85 })
+      );
+      mesh.add(edges);
+      scene.add(mesh);
+      bars.push(mesh);
+
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(1.15, 1.42, 56),
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, side: THREE.DoubleSide })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x, 0.015, 0);
+      scene.add(ring);
+    });
+
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(2.5, 1),
+      new THREE.MeshBasicMaterial({ color: 0x58a6ff, wireframe: true, transparent: true, opacity: 0.13 })
+    );
+    core.position.set(0, 6.4, -2.5);
+    scene.add(core);
+
+    const count = isMobile ? 160 : 360;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+      positions[i * 3] = (Math.random() - 0.5) * 36;
+      positions[i * 3 + 1] = Math.random() * 13;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 22;
+    }
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const particles = new THREE.Points(
+      particleGeometry,
+      new THREE.PointsMaterial({ color: 0x8ab4ff, size: 0.055, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false })
+    );
+    scene.add(particles);
+
+    function setHover(bar, event) {
+      hovered = bar;
+      if (!tip) return;
+      if (!bar) {
+        tip.classList.remove("show");
+        canvas.style.cursor = "grab";
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      tip.textContent = `${bar.userData.name} · ${Math.round(bar.userData.median).toLocaleString("ru-RU")} ₽`;
+      tip.style.left = `${event.clientX - rect.left}px`;
+      tip.style.top = `${event.clientY - rect.top}px`;
+      tip.classList.add("show");
+      canvas.style.cursor = "pointer";
+    }
+
+    canvas.addEventListener("pointermove", (event) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      target.x = pointer.x;
+      target.y = pointer.y;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(bars, false);
+      setHover(hits.length ? hits[0].object : null, event);
+    });
+    canvas.addEventListener("pointerleave", () => { target.x = 0; target.y = 0; setHover(null, {}); });
+    canvas.addEventListener("click", () => {
+      if (hovered) window.location.href = `c/${hovered.userData.id}/`;
+    });
+
+    function renderStatic() {
+      camera.position.set(0, 7.8, radius);
+      camera.lookAt(0, 2.2, 0);
+      renderer.render(scene, camera);
+    }
+
+    function frame() {
+      requestAnimationFrame(frame);
+      if (paused || document.hidden) return;
+      const t = clock.getElapsedTime();
+      const angle = t * 0.075;
+      const scroll = Math.min(window.scrollY / 700, 1);
+      camera.position.x += (Math.sin(angle) * radius + target.x * 2.2 - camera.position.x) * 0.035;
+      camera.position.z += (Math.cos(angle) * radius - camera.position.z) * 0.035;
+      camera.position.y += (7.6 + target.y * 1.1 + scroll * 3.2 - camera.position.y) * 0.035;
+      camera.lookAt(0, 2.1 + scroll * 1.6, 0);
+
+      bars.forEach((bar, index) => {
+        bar.position.y = bar.userData.height / 2 + Math.sin(t * 0.7 + bar.userData.phase) * 0.08;
+        bar.rotation.y = Math.sin(t * 0.2 + index) * 0.05;
+      });
+      particles.rotation.y = t * 0.015;
+      core.rotation.y = t * 0.16;
+      core.rotation.x = Math.sin(t * 0.22) * 0.18;
+      renderer.render(scene, camera);
+    }
+
+    if (paused) renderStatic();
+    frame();
+
+    if (toggle) {
+      toggle.textContent = paused ? "Включить 3D" : "Пауза 3D";
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.addEventListener("click", () => {
+        paused = !paused;
+        toggle.textContent = paused ? "Включить 3D" : "Пауза 3D";
+        toggle.setAttribute("aria-pressed", String(paused));
+        if (paused) renderStatic();
+      });
+    }
+
+    window.addEventListener("resize", () => { size(); if (paused) renderStatic(); });
+  }
+}
 """
 
 
@@ -261,9 +569,12 @@ def page(title: str, content: str, root: str, description: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+{IMPORT_MAP}
+<script>document.documentElement.classList.add("js");</script>
 <style>{CSS}</style>
 </head>
 <body data-root="{root}">
+<div id="progress"></div>
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="{root}index.html">FPLC <span>index</span></a>
@@ -327,7 +638,7 @@ def line_chart(values: list[float], labels: list[str] | None = None,
 def card_html(card: dict, root: str) -> str:
     snapshot = card["snapshot"]
     metrics = card["metrics"]
-    return f"""<a class="card" data-game="{esc(card['category'].game)}" href="{root}c/{card['category'].id}/">
+    return f"""<a class="card reveal" data-game="{esc(card['category'].game)}" href="{root}c/{card['category'].id}/">
   <header>
     <div>
       <h2>{esc(card['category'].game)} <span class="muted">/ {esc(card['category'].section)}</span></h2>
@@ -399,26 +710,52 @@ def movers_table(conn, root: str = "") -> str:
 
 
 def index_page(conn) -> str:
+    card_items = cards(conn)
+    colors = {1906: "#58a6ff", 967: "#d29922", 972: "#f85149", 401: "#3fb950", 696: "#a371f7"}
+    scene = [
+        {
+            "id": card["category"].id,
+            "name": card["category"].game,
+            "median": card["snapshot"]["median"] or 0,
+            "lots": card["snapshot"]["lots"] or 1,
+            "color": colors.get(card["category"].id, "#58a6ff"),
+        }
+        for card in card_items
+    ]
+    legend = "".join(
+        f'<span class="legend-item"><i style="--c:{item["color"]}"></i>{esc(item["name"])}</span>'
+        for item in scene
+    )
+    scene_json = json.dumps(scene, ensure_ascii=False).replace("</", "<\\/")
     content = f"""
-<section class="hero">
-  <h1>Индекс рынка цифровых товаров</h1>
-  <p>Цены, сегменты и история публичных лотов FunPay. Смотрим не на отдельный лот, а на рынок целиком.</p>
-  {example_html(conn)}
-  <div class="hero-actions">
-    <a class="btn" href="{BOT_URL}">Открыть бота</a>
-    <a class="btn ghost" href="tools/check/">Проверить свою цену</a>
-    <a class="btn ghost" href="games/">Все игры</a>
+<section class="hero3d" id="hero3d">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-overlay">
+    <span class="kicker">FPLC · MARKET INDEX</span>
+    <h1>Индекс рынка<br><span class="grad">цифровых товаров</span></h1>
+    <p>Цены, сегменты и история публичных лотов FunPay. Смотрим не на отдельный лот, а на рынок целиком.</p>
+    {example_html(conn)}
+    <div class="hero-actions">
+      <a class="btn" href="{BOT_URL}">Открыть бота</a>
+      <a class="btn ghost" href="tools/check/">Проверить цену</a>
+    </div>
+    <div class="hero-legend">
+      {legend}
+      <button id="hero-toggle" class="hero-toggle" type="button" aria-pressed="false">Пауза 3D</button>
+    </div>
   </div>
+  <div id="hero-tip" class="hero-tip" role="status" aria-live="polite"></div>
 </section>
 
-<div class="grid">{''.join(card_html(card, '') for card in cards(conn))}</div>
+<div class="grid">{''.join(card_html(card, '') for card in card_items)}</div>
 
 <h3>Инструменты</h3>
 <div class="tool-grid">
-  <a class="tool" href="tools/check/"><h4>Проверка цены</h4><p>Введи цену — покажу, дёшево это, в рынке или дорого.</p></a>
-  <a class="tool" href="tools/calc/"><h4>Калькулятор маржи</h4><p>Комиссия, налог, закупка — сколько останется на руки.</p></a>
-  <a class="tool" href="market/"><h4>Движения рынка</h4><p>Где цена просела, а где выросла за последний снимок.</p></a>
-  <a class="tool" href="api/"><h4>JSON API</h4><p>Срезы и история для ботов и таблиц.</p></a>
+  <a class="tool reveal" href="tools/check/"><h4>Проверка цены</h4><p>Введи цену — покажу, дёшево это, в рынке или дорого.</p></a>
+  <a class="tool reveal" href="tools/calc/"><h4>Калькулятор маржи</h4><p>Комиссия, налог, закупка — сколько останется на руки.</p></a>
+  <a class="tool reveal" href="market/"><h4>Движения рынка</h4><p>Где цена просела, а где выросла за последний снимок.</p></a>
+  <a class="tool reveal" href="api/"><h4>JSON API</h4><p>Срезы и история для ботов и таблиц.</p></a>
 </div>
 
 <h3>Движения рынка</h3>
@@ -426,10 +763,13 @@ def index_page(conn) -> str:
 
 <h3 id="how">Как этим пользоваться</h3>
 <div class="scenario">
-  <div><h4>Продавцу</h4><p>Найди свой сегмент, сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
-  <div><h4>Оптовику</h4><p>Смотри движения: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
-  <div><h4>Покупателю</h4><p>Проверь, не просят ли с тебя выше p75. Дешёвые лоты видны на странице сегмента.</p></div>
+  <div class="reveal"><h4>Продавцу</h4><p>Найди свой сегмент, сравни цену с медианой и p25. Если ты выше p75 — тебя обходят.</p></div>
+  <div class="reveal"><h4>Оптовику</h4><p>Смотри движения: где медиана просела — там демпинг, где выросла — дефицит.</p></div>
+  <div class="reveal"><h4>Покупателю</h4><p>Проверь, не просят ли с тебя выше p75. Дешёвые лоты видны на странице сегмента.</p></div>
 </div>
+
+<script>window.FPLC_3D = {scene_json};</script>
+<script type="module" src="assets/hero3d.js"></script>
 """
     return page("FPLC — индекс рынка цифровых товаров", content, "", "Цены, сегменты и история публичных лотов FunPay.")
 
@@ -802,6 +1142,7 @@ def main() -> int:
     (SITE_DIR / "assets").mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "assets/style.css").write_text(CSS, encoding="utf-8")
     (SITE_DIR / "assets/app.js").write_text(APP_JS, encoding="utf-8")
+    (SITE_DIR / "assets/hero3d.js").write_text(HERO_JS, encoding="utf-8")
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     conn = connect()
