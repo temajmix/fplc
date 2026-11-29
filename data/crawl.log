@@ -22,3 +22,7 @@
 [1906] Counter-Strike 2 / Skins: lots=3734 sellers=558 median=474.95 RUB new=15 gone=19 up=8 down=4
 [967] Brawl Stars / Gems: lots=1774 sellers=176 median=1279.62 RUB new=22 gone=22 up=5 down=11
 [401] Roblox / Accounts: lots=2920 sellers=1205 median=199.09 RUB new=7 gone=7 up=0 down=0
+2026-11-29 23:40:25,977 INFO fetching https://funpay.com/lots/1906/
+2026-11-29 23:40:53,508 INFO parsed 4000 lots (3731 on sale)
+2026-11-29 23:40:53,851 INFO saved snapshot #16 for Counter-Strike 2 / Skins
+2026-11-29 23:40:59,726 INFO fetching https://funpay.com/lots/967/
