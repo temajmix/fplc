@@ -1,0 +1,16 @@
+{
+  "key": "desert eagle|trigger discipline|поношенное",
+  "label": "desert eagle | Trigger Discipline (поношенное)",
+  "history": [
+    {
+      "ts": "2026-12-01T10:34:43+00:00",
+      "lots": 2,
+      "sellers": 2,
+      "min": 53.194297,
+      "p25": 56.908075,
+      "median": 60.621853,
+      "p75": 64.33563099999999,
+      "max": 68.049409
+    }
+  ]
+}
