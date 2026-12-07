@@ -1,0 +1,16 @@
+{
+  "key": "desert eagle|firebreathing|поношенное",
+  "label": "desert eagle | Firebreathing (поношенное)",
+  "history": [
+    {
+      "ts": "2026-12-07T21:38:29+00:00",
+      "lots": 3,
+      "sellers": 3,
+      "min": 75.560081,
+      "p25": 79.3380855,
+      "median": 83.11609,
+      "p75": 141.55641549999999,
+      "max": 199.996741
+    }
+  ]
+}
