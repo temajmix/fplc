@@ -1,0 +1,16 @@
+{
+  "key": "desert eagle|eastern enigma|закаленное в боях",
+  "label": "desert eagle | Eastern Enigma (закаленное в боях)",
+  "history": [
+    {
+      "ts": "2026-12-20T19:11:33+00:00",
+      "lots": 2,
+      "sellers": 2,
+      "min": 2047.678208,
+      "p25": 2055.25850325,
+      "median": 2062.8387985,
+      "p75": 2070.41909375,
+      "max": 2077.999389
+    }
+  ]
+}
