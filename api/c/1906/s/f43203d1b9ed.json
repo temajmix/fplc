@@ -1,0 +1,16 @@
+{
+  "key": "desert eagle|mecha industries|закаленное в боях",
+  "label": "desert eagle | Mecha Industries (закаленное в боях)",
+  "history": [
+    {
+      "ts": "2026-12-31T22:34:18+00:00",
+      "lots": 2,
+      "sellers": 2,
+      "min": 522.260489,
+      "p25": 523.5746947499999,
+      "median": 524.8889005,
+      "p75": 526.20310625,
+      "max": 527.517312
+    }
+  ]
+}
