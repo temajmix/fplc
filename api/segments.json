@@ -3,6 +3,42 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "ak-47 | Афродита (поношенное)",
+    "slug": "257a2aed409a",
+    "lots": 13,
+    "sellers": 12,
+    "p25": 917.515275,
+    "median": 939.10387,
+    "p75": 949.898167
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a1-s | Чёрный лотос (после полевых испытаний)",
+    "slug": "a8c9ee14244a",
+    "lots": 12,
+    "sellers": 12,
+    "p25": 427.85896125,
+    "median": 450.12219949999997,
+    "p75": 561.0336045
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "ak-47 | Фантомный вредитель (после полевых испытаний)",
+    "slug": "5eec5981b159",
+    "lots": 11,
+    "sellers": 11,
+    "p25": 531.5592825,
+    "median": 626.069246,
+    "p75": 669.246436
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "awp | Древесная гадюка (после полевых испытаний)",
     "slug": "037144559e5d",
     "lots": 11,
@@ -15,25 +51,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Фантомный вредитель (после полевых испытаний)",
-    "slug": "5eec5981b159",
-    "lots": 10,
-    "sellers": 10,
-    "p25": 540.55175975,
-    "median": 657.8584519999999,
-    "p75": 671.31165475
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a1-s | Чёрный лотос (после полевых испытаний)",
-    "slug": "a8c9ee14244a",
-    "lots": 10,
-    "sellers": 10,
-    "p25": 426.26410375,
-    "median": 450.66191449999997,
-    "p75": 546.1914457500001
+    "label": "прочее | Сабля (прямо с завода)",
+    "slug": "4077c5b01a12",
+    "lots": 11,
+    "sellers": 5,
+    "p25": 852.7494905000001,
+    "median": 971.486762,
+    "p75": 1322.3014254999998
   },
   {
     "category_id": 1906,
@@ -45,13 +69,13 @@
     "sellers": 9,
     "p25": 496.537678,
     "median": 518.01833,
-    "p75": 755.600815
+    "p75": 809.999756
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Сланец (после полевых испытаний)",
+    "label": "ak-47 | СЛАНЕЦ (после полевых испытаний)",
     "slug": "a4a00a0c7530",
     "lots": 9,
     "sellers": 9,
@@ -63,25 +87,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Полёт журавля (после полевых испытаний)",
-    "slug": "5e19928eb1a6",
-    "lots": 8,
-    "sellers": 7,
-    "p25": 1414.20407325,
-    "median": 1545.600356,
-    "p75": 1727.62729125
+    "label": "m4a1-s | Уединение (после полевых испытаний)",
+    "slug": "70e5ca1c41a0",
+    "lots": 9,
+    "sellers": 9,
+    "p25": 199.996741,
+    "median": 210.380855,
+    "p75": 239.633401
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Буйство красок (после полевых испытаний)",
-    "slug": "28819d3873c6",
-    "lots": 7,
-    "sellers": 7,
-    "p25": 1365.478615,
-    "median": 1452.727454,
-    "p75": 1700.0478615
+    "label": "awp | Капилляры (после полевых испытаний)",
+    "slug": "ac329d9e338c",
+    "lots": 8,
+    "sellers": 8,
+    "p25": 74.21079399999999,
+    "median": 91.211813,
+    "p75": 97.148676
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "прочее | Профессионалы (не покрашено)",
+    "slug": "e5d87d1d8816",
+    "lots": 8,
+    "sellers": 4,
+    "p25": 3645.34667275,
+    "median": 6594.215278,
+    "p75": 8392.56619125
   },
   {
     "category_id": 1906,
@@ -91,9 +127,93 @@
     "slug": "6ad7b865b11c",
     "lots": 7,
     "sellers": 7,
-    "p25": 599.040326,
+    "p25": 596.3417515000001,
     "median": 615.274949,
     "p75": 771.7088185
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "desert eagle | Поток информации (после полевых испытаний)",
+    "slug": "e158e0a0878d",
+    "lots": 7,
+    "sellers": 7,
+    "p25": 3808.0446030000003,
+    "median": 4101.832994,
+    "p75": 4141.7718939999995
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "glock-18 | Лунная ночь (после полевых испытаний)",
+    "slug": "8feb02a26876",
+    "lots": 7,
+    "sellers": 7,
+    "p25": 103.08554,
+    "median": 107.942974,
+    "p75": 115.3478615
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a1-s | Грязевой стандарт (после полевых испытаний)",
+    "slug": "6c667911c9a0",
+    "lots": 7,
+    "sellers": 7,
+    "p25": 45.875764000000004,
+    "median": 48.574338,
+    "p75": 49.114053
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "usp-s | Горный камуфляж (после полевых испытаний)",
+    "slug": "0a2c1c2c82ea",
+    "lots": 7,
+    "sellers": 7,
+    "p25": 43.1771895,
+    "median": 50.733198,
+    "p75": 63.68635449999999
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "тычковые ножи | Легенды (поношенное)",
+    "slug": "ab1143d9962c",
+    "lots": 7,
+    "sellers": 7,
+    "p25": 4317.718941,
+    "median": 4317.718941,
+    "p75": 4891.2426275
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "тычковые ножи | Черный глянец (поношенное)",
+    "slug": "029618cdad6f",
+    "lots": 7,
+    "sellers": 7,
+    "p25": 4155.8044805,
+    "median": 4317.718941,
+    "p75": 4317.718941
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "ak-47 | Полёт журавля (после полевых испытаний)",
+    "slug": "5e19928eb1a6",
+    "lots": 7,
+    "sellers": 6,
+    "p25": 1404.4136454999998,
+    "median": 1619.144603,
+    "p75": 1734.6435845
   },
   {
     "category_id": 1906,
@@ -103,8 +223,8 @@
     "slug": "67d4c239bffb",
     "lots": 6,
     "sellers": 6,
-    "p25": 1628.930713,
-    "median": 1722.618737,
+    "p25": 1677.7036662500002,
+    "median": 1739.349898,
     "p75": 1774.280244
   },
   {
@@ -127,33 +247,45 @@
     "slug": "344740aadb8e",
     "lots": 6,
     "sellers": 6,
-    "p25": 2914.45299925,
-    "median": 3118.4131365000003,
-    "p75": 3158.184725
+    "p25": 3099.02657825,
+    "median": 3138.0209775000003,
+    "p75": 3176.999185
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Chromatic Aberration (после полевых испытаний)",
-    "slug": "c362b95fd1f0",
+    "label": "ak-47 | Буйство красок (после полевых испытаний)",
+    "slug": "28819d3873c6",
     "lots": 6,
     "sellers": 6,
-    "p25": 3538.8456215,
-    "median": 3575.600204,
-    "p75": 3575.600204
+    "p25": 1351.9857432499998,
+    "median": 1365.478615,
+    "p75": 1678.4322809999999
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Printstream (после полевых испытаний)",
-    "slug": "24958f01f7fb",
+    "label": "ak-47 | Затерянная земля (после полевых испытаний)",
+    "slug": "338c8930132e",
     "lots": 6,
     "sellers": 6,
-    "p25": 4606.331736,
-    "median": 4977.6828205,
-    "p75": 5215.826069
+    "p25": 86.354379,
+    "median": 94.423116,
+    "p75": 118.72377825000001
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | Гадюка (после полевых испытаний)",
+    "slug": "06d6bbdb2a4a",
+    "lots": 6,
+    "sellers": 6,
+    "p25": 110.8952135,
+    "median": 121.435845,
+    "p75": 153.77825875
   },
   {
     "category_id": 1906,
@@ -171,61 +303,61 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "awp | Разлив мышьяка (после полевых испытаний)",
+    "slug": "f4ce9e9489a9",
+    "lots": 6,
+    "sellers": 6,
+    "p25": 45.614002,
+    "median": 47.494908499999994,
+    "p75": 50.193483
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "desert eagle | Mecha Industries (после полевых испытаний)",
+    "slug": "9abf9d9b4013",
+    "lots": 6,
+    "sellers": 6,
+    "p25": 592.965835,
+    "median": 602.408147,
+    "p75": 607.89165
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "desert eagle | Printstream (после полевых испытаний)",
     "slug": "1c44c447dc3a",
     "lots": 6,
     "sellers": 6,
-    "p25": 3746.365178,
-    "median": 3989.8907335000004,
+    "p25": 3864.5473522499997,
+    "median": 3953.4923625,
     "p75": 4018.878819
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "desert eagle | Недовольство (после полевых испытаний)",
-    "slug": "a7a41f9da2cc",
+    "label": "m4a1-s | Ночной ужас (после полевых испытаний)",
+    "slug": "7f2213ea130b",
     "lots": 6,
     "sellers": 6,
-    "p25": 22.60190975,
-    "median": 27.4472,
-    "p75": 34.19093675
+    "p25": 99.82026474999999,
+    "median": 108.9198575,
+    "p75": 124.649847
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "desert eagle | Поток информации (после полевых испытаний)",
-    "slug": "e158e0a0878d",
+    "label": "m4a4 | Temukau (после полевых испытаний)",
+    "slug": "b8ab89d39d93",
     "lots": 6,
     "sellers": 6,
-    "p25": 3742.09379975,
-    "median": 4101.832994,
-    "p75": 4161.741344
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "glock-18 | Мода (после полевых испытаний)",
-    "slug": "66708647a6e9",
-    "lots": 6,
-    "sellers": 6,
-    "p25": 391.887113,
-    "median": 465.8861915,
-    "p75": 528.8957435
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a4 | Безлюдный космос (после полевых испытаний)",
-    "slug": "bf0b33a85503",
-    "lots": 6,
-    "sellers": 6,
-    "p25": 1270.7748475,
-    "median": 1405.449898,
-    "p75": 1476.120163
+    "p25": 3378.520621,
+    "median": 3524.72668,
+    "p75": 3653.567413
   },
   {
     "category_id": 1906,
@@ -235,9 +367,21 @@
     "slug": "db3b9a8ded8b",
     "lots": 6,
     "sellers": 6,
-    "p25": 4100.3342057499995,
-    "median": 4112.6737065,
-    "p75": 4123.518737
+    "p25": 4064.036762,
+    "median": 4093.7858450000003,
+    "p75": 4132.326884
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "наваха | Африканская сетка (после полевых испытаний)",
+    "slug": "2445df4f42a3",
+    "lots": 6,
+    "sellers": 6,
+    "p25": 4317.718941,
+    "median": 4317.718941,
+    "p75": 4317.718941
   },
   {
     "category_id": 1906,
@@ -247,7 +391,7 @@
     "slug": "f4d3616418cf",
     "lots": 6,
     "sellers": 6,
-    "p25": 3713.1001220000003,
+    "p25": 3590.631263,
     "median": 4034.7248474999997,
     "p75": 4174.69450075
   },
@@ -255,37 +399,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Карамельное яблоко (после полевых испытаний)",
-    "slug": "f3b4b1e65306",
+    "label": "m4a1-s | Эмфорозавр-S (после полевых испытаний)",
+    "slug": "7cbc1e181ba6",
     "lots": 6,
     "sellers": 5,
-    "p25": 160.4545315,
-    "median": 313.034623,
-    "p75": 426.37474525
+    "p25": 52.35234199999999,
+    "median": 86.3435845,
+    "p75": 116.303157
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "прочее | Профессионалы (не покрашено)",
-    "slug": "e5d87d1d8816",
+    "label": "usp-s | Извилины (поношенное)",
+    "slug": "fef47e4a5cb0",
     "lots": 6,
-    "sellers": 3,
-    "p25": 3502.83771225,
-    "median": 4532.048732,
-    "p75": 7798.101759250001
+    "sellers": 5,
+    "p25": 308.9503305,
+    "median": 380.4989815,
+    "p75": 531.3492875000001
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Cartel (после полевых испытаний)",
-    "slug": "a225961ead77",
+    "label": "ak-47 | Ice Coaled (после полевых испытаний)",
+    "slug": "8923390d6cb4",
     "lots": 5,
     "sellers": 5,
-    "p25": 1553.718208,
-    "median": 1684.914257,
-    "p75": 1684.914257
+    "p25": 479.342363,
+    "median": 495.015682,
+    "p75": 495.015682
   },
   {
     "category_id": 1906,
@@ -303,6 +447,30 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "ak-47 | Phantom Disruptor (после полевых испытаний)",
+    "slug": "82b5552ac533",
+    "lots": 5,
+    "sellers": 5,
+    "p25": 577.494908,
+    "median": 609.1222,
+    "p75": 609.1222
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "ak-47 | Slate (после полевых испытаний)",
+    "slug": "135bf2802899",
+    "lots": 5,
+    "sellers": 5,
+    "p25": 480.497352,
+    "median": 492.662525,
+    "p75": 492.662525
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "ak-47 | Снежный вихрь (после полевых испытаний)",
     "slug": "8adba25ef148",
     "lots": 5,
@@ -310,6 +478,18 @@
     "p25": 1826.395112,
     "median": 1991.439919,
     "p75": 3135.743381
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | Chromatic Aberration (после полевых испытаний)",
+    "slug": "c362b95fd1f0",
+    "lots": 5,
+    "sellers": 5,
+    "p25": 3575.600204,
+    "median": 3575.600204,
+    "p75": 3575.600204
   },
   {
     "category_id": 1906,
@@ -327,13 +507,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Hyper Beast (после полевых испытаний)",
-    "slug": "bcd71f1f7efe",
+    "label": "awp | Fever Dream (после полевых испытаний)",
+    "slug": "ef3bf2f11f37",
     "lots": 5,
     "sellers": 5,
-    "p25": 3398.940733,
-    "median": 3683.759063,
-    "p75": 3683.759063
+    "p25": 1284.521385,
+    "median": 1326.30611,
+    "p75": 1326.30611
   },
   {
     "category_id": 1906,
@@ -351,31 +531,7 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Капилляры (после полевых испытаний)",
-    "slug": "ac329d9e338c",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 70.162933,
-    "median": 75.560081,
-    "p75": 91.751527
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | ЛАПКИ (после полевых испытаний)",
-    "slug": "2901066fb7a4",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 199.694501,
-    "median": 205.09165,
-    "p75": 323.720978
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Мортис (после полевых испытаний)",
+    "label": "awp | МОРТИС (после полевых испытаний)",
     "slug": "27afbbac41d6",
     "lots": 5,
     "sellers": 5,
@@ -387,37 +543,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | НЕОНУАР (после полевых испытаний)",
-    "slug": "104672eaf1ed",
+    "label": "desert eagle | Недовольство (после полевых испытаний)",
+    "slug": "a7a41f9da2cc",
     "lots": 5,
     "sellers": 5,
-    "p25": 4076.523605,
-    "median": 4641.547862,
-    "p75": 4856.246436
+    "p25": 24.994196,
+    "median": 29.900204,
+    "p75": 35.621181
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "desert eagle | Mecha Industries (после полевых испытаний)",
-    "slug": "9abf9d9b4013",
+    "label": "desert eagle | Рельсотрон (после полевых испытаний)",
+    "slug": "79491785b183",
     "lots": 5,
     "sellers": 5,
-    "p25": 597.44277,
-    "median": 607.89165,
-    "p75": 607.89165
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "desert eagle | Стрелковая дисциплина (после полевых испытаний)",
-    "slug": "2ad12c252ad2",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 86.354379,
-    "median": 86.354379,
-    "p75": 129.531568
+    "p25": 160.835031,
+    "median": 161.91446,
+    "p75": 253.665988
   },
   {
     "category_id": 1906,
@@ -427,7 +571,7 @@
     "slug": "ba8d497203fb",
     "lots": 5,
     "sellers": 5,
-    "p25": 3730.217719,
+    "p25": 3705.941344,
     "median": 4274.012831,
     "p75": 4274.012831
   },
@@ -439,7 +583,7 @@
     "slug": "6dba27a5c201",
     "lots": 5,
     "sellers": 5,
-    "p25": 414.501018,
+    "p25": 406.394501,
     "median": 420.945214,
     "p75": 420.945214
   },
@@ -447,13 +591,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Ночной ужас (после полевых испытаний)",
-    "slug": "7f2213ea130b",
+    "label": "glock-18 | Блок-18 (после полевых испытаний)",
+    "slug": "7100b4bf04ee",
     "lots": 5,
     "sellers": 5,
-    "p25": 97.148676,
-    "median": 107.835031,
-    "p75": 110.004684
+    "p25": 48.574338,
+    "median": 53.971487,
+    "p75": 56.281466
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a1-s | Black Lotus (после полевых испытаний)",
+    "slug": "9e537372f552",
+    "lots": 5,
+    "sellers": 5,
+    "p25": 440.407332,
+    "median": 451.514664,
+    "p75": 451.514664
   },
   {
     "category_id": 1906,
@@ -464,56 +620,32 @@
     "lots": 5,
     "sellers": 5,
     "p25": 323.828921,
-    "median": 415.580448,
+    "median": 404.786151,
     "p75": 437.169043
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Уединение (после полевых испытаний)",
-    "slug": "70e5ca1c41a0",
+    "label": "m4a1-s | Электрум (поношенное)",
+    "slug": "a4e97e3247aa",
     "lots": 5,
     "sellers": 5,
-    "p25": 173.788187,
-    "median": 199.996741,
-    "p75": 210.380855
+    "p25": 97.148676,
+    "median": 102.545825,
+    "p75": 106.863544
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Хрусталь (после полевых испытаний)",
-    "slug": "454726b05211",
+    "label": "mac-10 | Пискля (после полевых испытаний)",
+    "slug": "c4aec7caabcf",
     "lots": 5,
     "sellers": 5,
-    "p25": 986.777963,
-    "median": 1079.321792,
-    "p75": 1452.912424
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a1-s | Эмфорозавр-S (после полевых испытаний)",
-    "slug": "7cbc1e181ba6",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 48.574338,
-    "median": 50.733198,
-    "p75": 109.000815
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a4 | Temukau (после полевых испытаний)",
-    "slug": "b8ab89d39d93",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 3435.252749,
-    "median": 3653.567413,
-    "p75": 3653.567413
+    "p25": 34.552546,
+    "median": 37.780041,
+    "p75": 64.765784
   },
   {
     "category_id": 1906,
@@ -523,33 +655,9 @@
     "slug": "4b0539c8bd9d",
     "lots": 5,
     "sellers": 5,
-    "p25": 438.82057,
+    "p25": 446.80835,
     "median": 446.80835,
     "p75": 446.80835
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "usp-s | The Traitor (после полевых испытаний)",
-    "slug": "aa18964e535f",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 3656.952505,
-    "median": 3985.945418,
-    "p75": 3985.945418
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "usp-s | Горный камуфляж (после полевых испытаний)",
-    "slug": "0a2c1c2c82ea",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 30.224033,
-    "median": 44.256619,
-    "p75": 48.574338
   },
   {
     "category_id": 1906,
@@ -567,7 +675,7 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "usp-s | Извилины (после полевых испытаний)",
+    "label": "usp-s | ИЗВИЛИНЫ (после полевых испытаний)",
     "slug": "bb09a1fe8f58",
     "lots": 5,
     "sellers": 5,
@@ -579,25 +687,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "usp-s | Поток информации (после полевых испытаний)",
-    "slug": "7a806f763d0b",
+    "label": "glock-18 | Карамельное яблоко (после полевых испытаний)",
+    "slug": "f3b4b1e65306",
     "lots": 5,
-    "sellers": 5,
-    "p25": 3791.414908,
-    "median": 4101.832994,
-    "p75": 4398.676171
+    "sellers": 4,
+    "p25": 141.977393,
+    "median": 215.885947,
+    "p75": 410.183299
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "usp-s | Извилины (поношенное)",
-    "slug": "fef47e4a5cb0",
+    "label": "ak-47 | Защитная сетка (после полевых испытаний)",
+    "slug": "e12ec784b6d4",
     "lots": 5,
-    "sellers": 4,
-    "p25": 286.000305,
-    "median": 383.197556,
-    "p75": 580.733198
+    "sellers": 3,
+    "p25": 215.885947,
+    "median": 215.885947,
+    "p75": 307.637475
   },
   {
     "category_id": 1906,
@@ -607,9 +715,9 @@
     "slug": "f8f98595dc1e",
     "lots": 5,
     "sellers": 2,
-    "p25": 1572.104051,
-    "median": 1572.104051,
-    "p75": 1708.397237
+    "p25": 1562.639246,
+    "median": 1562.639246,
+    "p75": 1703.664835
   },
   {
     "category_id": 1906,
@@ -619,7 +727,7 @@
     "slug": "7b38ca544c60",
     "lots": 4,
     "sellers": 4,
-    "p25": 4639.0209165,
+    "p25": 4705.771231999999,
     "median": 4732.576171,
     "p75": 4732.576171
   },
@@ -627,13 +735,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Ice Coaled (после полевых испытаний)",
-    "slug": "8923390d6cb4",
+    "label": "ak-47 | Cartel (после полевых испытаний)",
+    "slug": "a225961ead77",
     "lots": 4,
     "sellers": 4,
-    "p25": 493.412729,
-    "median": 495.015682,
-    "p75": 495.015682
+    "p25": 1607.4354889999997,
+    "median": 1684.914257,
+    "p75": 1684.914257
   },
   {
     "category_id": 1906,
@@ -643,45 +751,21 @@
     "slug": "62c5be27476d",
     "lots": 4,
     "sellers": 4,
-    "p25": 3435.03686375,
-    "median": 3559.883707,
-    "p75": 3775.57535675
+    "p25": 3438.369603,
+    "median": 3558.2645620000003,
+    "p75": 3773.14663925
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Phantom Disruptor (после полевых испытаний)",
-    "slug": "82b5552ac533",
+    "label": "ak-47 | Жгучая ярость (поношенное)",
+    "slug": "9e020903d35d",
     "lots": 4,
     "sellers": 4,
-    "p25": 583.3427192500001,
-    "median": 609.1222,
-    "p75": 609.1222
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Slate (после полевых испытаний)",
-    "slug": "135bf2802899",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 491.64786125,
-    "median": 492.662525,
-    "p75": 492.662525
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Афродита (поношенное)",
-    "slug": "257a2aed409a",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 933.7067212500001,
-    "median": 955.295316,
-    "p75": 1011.60241875
+    "p25": 490.87067225,
+    "median": 533.2382895000001,
+    "p75": 566.7006112500001
   },
   {
     "category_id": 1906,
@@ -691,21 +775,9 @@
     "slug": "5f8a9bb8e56d",
     "lots": 4,
     "sellers": 4,
-    "p25": 580.65224025,
+    "p25": 582.271385,
     "median": 588.235234,
     "p75": 607.1792257500001
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Затерянная земля (после полевых испытаний)",
-    "slug": "338c8930132e",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 98.4574845,
-    "median": 113.31313650000001,
-    "p75": 128.59383250000002
   },
   {
     "category_id": 1906,
@@ -715,21 +787,9 @@
     "slug": "5c3b2a50e567",
     "lots": 4,
     "sellers": 4,
-    "p25": 364.30753550000003,
-    "median": 632.00611,
+    "p25": 418.27902224999997,
+    "median": 658.9918534999999,
     "p75": 944.5010185000001
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Наследство (после полевых испытаний)",
-    "slug": "423807266c22",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 3368.2225915000004,
-    "median": 3684.7213745,
-    "p75": 3840.61099775
   },
   {
     "category_id": 1906,
@@ -759,37 +819,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Atheris (немного поношенное)",
-    "slug": "209adbc07338",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 759.43548875,
-    "median": 774.4066395,
-    "p75": 793.2194805
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "awp | Atheris (после полевых испытаний)",
     "slug": "d2b91ec4beca",
     "lots": 4,
     "sellers": 4,
-    "p25": 496.0465375,
-    "median": 497.368839,
-    "p75": 497.368839
+    "p25": 504.83309575,
+    "median": 506.770672,
+    "p75": 506.770672
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Fever Dream (после полевых испытаний)",
-    "slug": "ef3bf2f11f37",
+    "label": "awp | Hyper Beast (после полевых испытаний)",
+    "slug": "bcd71f1f7efe",
     "lots": 4,
     "sellers": 4,
-    "p25": 1291.91817725,
-    "median": 1326.30611,
-    "p75": 1326.30611
+    "p25": 3612.5544805,
+    "median": 3683.759063,
+    "p75": 3683.759063
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | Printstream (после полевых испытаний)",
+    "slug": "24958f01f7fb",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 5052.3518327500005,
+    "median": 5215.826069,
+    "p75": 5215.826069
   },
   {
     "category_id": 1906,
@@ -799,7 +859,7 @@
     "slug": "4aad9ef043d5",
     "lots": 4,
     "sellers": 4,
-    "p25": 393.56547824999996,
+    "p25": 395.203513,
     "median": 420.923625,
     "p75": 446.32800399999996
   },
@@ -807,49 +867,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | ЛЕДЯНОЙ УГОЛЬ (после полевых испытаний)",
-    "slug": "60abfbf0a5cb",
+    "label": "awp | ЛАПКИ (после полевых испытаний)",
+    "slug": "2901066fb7a4",
     "lots": 4,
     "sellers": 4,
-    "p25": 788.9659875000001,
-    "median": 863.543788,
-    "p75": 952.56975575
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Разлив мышьяка (после полевых испытаний)",
-    "slug": "f4ce9e9489a9",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 41.10873575,
-    "median": 46.960590499999995,
-    "p75": 48.70926675
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | ХРОМОВАЯ ПУШКА (после полевых испытаний)",
-    "slug": "0df8e6f2efa3",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 2754.62142525,
-    "median": 3276.484287,
-    "p75": 4001.65543775
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Экзотермия (после полевых испытаний)",
-    "slug": "ce6c1dd48803",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 264.46028475,
-    "median": 293.6048875,
-    "p75": 476.83808525
+    "p25": 201.32713875,
+    "median": 264.406314,
+    "p75": 358.5595725
   },
   {
     "category_id": 1906,
@@ -860,8 +884,8 @@
     "lots": 4,
     "sellers": 4,
     "p25": 4747.89867625,
-    "median": 4921.886558,
-    "p75": 4921.886558
+    "median": 4955.985743499999,
+    "p75": 4990.084929
   },
   {
     "category_id": 1906,
@@ -871,21 +895,45 @@
     "slug": "eb8dd0bf7c94",
     "lots": 4,
     "sellers": 4,
-    "p25": 1907.4521895,
-    "median": 1965.932994,
-    "p75": 1965.932994
+    "p25": 1987.100611,
+    "median": 1987.100611,
+    "p75": 2124.1369145
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "desert eagle | Рельсотрон (после полевых испытаний)",
-    "slug": "79491785b183",
+    "label": "desert eagle | Недовольство (немного поношенное)",
+    "slug": "7f808028cbd8",
     "lots": 4,
     "sellers": 4,
-    "p25": 148.96130374999998,
-    "median": 161.3747455,
-    "p75": 184.852342
+    "p25": 60.507433999999996,
+    "median": 63.546028500000006,
+    "p75": 89.59266775
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "desert eagle | Синяя фанера (поношенное)",
+    "slug": "3c1d72ef4b26",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 51.812627250000006,
+    "median": 70.162933,
+    "p75": 89.86252575
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "desert eagle | Стрелковая дисциплина (после полевых испытаний)",
+    "slug": "2ad12c252ad2",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 83.51547875,
+    "median": 86.354379,
+    "p75": 114.51670075
   },
   {
     "category_id": 1906,
@@ -903,49 +951,49 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Блок-18 (после полевых испытаний)",
-    "slug": "7100b4bf04ee",
+    "label": "glock-18 | Зелёная ветка (поношенное)",
+    "slug": "fa7bbcec26e9",
     "lots": 4,
     "sellers": 4,
-    "p25": 51.272912500000004,
-    "median": 55.1264765,
-    "p75": 89.5494905
+    "p25": 47.764765999999995,
+    "median": 50.193483,
+    "p75": 51.54277025
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Лунная ночь (после полевых испытаний)",
-    "slug": "8feb02a26876",
+    "label": "glock-18 | Кролик в тени (после полевых испытаний)",
+    "slug": "c6e0ec8352a3",
     "lots": 4,
     "sellers": 4,
-    "p25": 102.01642075000001,
-    "median": 109.95071300000001,
-    "p75": 121.74887975
+    "p25": 59.90835,
+    "median": 66.9246435,
+    "p75": 135.73828924999998
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Black Lotus (после полевых испытаний)",
-    "slug": "9e537372f552",
+    "label": "glock-18 | МОДА (после полевых испытаний)",
+    "slug": "66708647a6e9",
     "lots": 4,
     "sellers": 4,
-    "p25": 449.7875765,
-    "median": 451.514664,
-    "p75": 451.514664
+    "p25": 416.584006,
+    "median": 485.1496945,
+    "p75": 540.0394425000001
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Nightmare (после полевых испытаний)",
-    "slug": "eb2bc86202d9",
+    "label": "m4a1-s | Decimator (после полевых испытаний)",
+    "slug": "f91a2d20e65c",
     "lots": 4,
     "sellers": 4,
-    "p25": 998.3999132499999,
-    "median": 1022.943177,
-    "p75": 1022.943177
+    "p25": 1414.7033097499998,
+    "median": 1428.592872,
+    "p75": 1428.592872
   },
   {
     "category_id": 1906,
@@ -955,9 +1003,9 @@
     "slug": "64a7c36b5b47",
     "lots": 4,
     "sellers": 4,
-    "p25": 38.872963,
-    "median": 43.177189,
-    "p75": 48.598625
+    "p25": 37.410335999999994,
+    "median": 43.5010185,
+    "p75": 49.958707
   },
   {
     "category_id": 1906,
@@ -975,25 +1023,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Грязевой стандарт (после полевых испытаний)",
-    "slug": "6c667911c9a0",
+    "label": "m4a1-s | НИТРО (после полевых испытаний)",
+    "slug": "08e8edbfc608",
     "lots": 4,
     "sellers": 4,
-    "p25": 45.875764,
-    "median": 48.034623499999995,
-    "p75": 62.87678224999999
+    "p25": 61.7973525,
+    "median": 66.2553975,
+    "p75": 79.38666025
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Ликвидация (после полевых испытаний)",
-    "slug": "eb5014d222ad",
+    "label": "m4a1-s | Помой меня пж (прямо с завода)",
+    "slug": "67b582ce8861",
     "lots": 4,
     "sellers": 4,
-    "p25": 213.187373,
-    "median": 237.47454199999999,
-    "p75": 256.09470475
+    "p25": 48.050459000000004,
+    "median": 62.06721,
+    "p75": 152.73930775
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a1-s | Хрусталь (после полевых испытаний)",
+    "slug": "454726b05211",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 1021.99058025,
+    "median": 1266.117108,
+    "p75": 1508.5030552500002
   },
   {
     "category_id": 1906,
@@ -1003,9 +1063,9 @@
     "slug": "f437b52919f6",
     "lots": 4,
     "sellers": 4,
-    "p25": 3672.157892,
-    "median": 3722.564562,
-    "p75": 3722.564562
+    "p25": 3681.8646642500003,
+    "median": 3735.506925,
+    "p75": 3735.506925
   },
   {
     "category_id": 1906,
@@ -1015,9 +1075,21 @@
     "slug": "53f8371fc542",
     "lots": 4,
     "sellers": 4,
-    "p25": 402.9295315,
+    "p25": 402.6380855,
     "median": 404.473116,
     "p75": 404.473116
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a4 | Безлюдный космос (после полевых испытаний)",
+    "slug": "bf0b33a85503",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 1399.2107945,
+    "median": 1468.0244400000001,
+    "p75": 1544.6369654999999
   },
   {
     "category_id": 1906,
@@ -1027,7 +1099,7 @@
     "slug": "526593a6207c",
     "lots": 4,
     "sellers": 4,
-    "p25": 425.85122175000004,
+    "p25": 425.57866575,
     "median": 491.1405295,
     "p75": 552.9108965
   },
@@ -1035,25 +1107,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a4 | Темукау (после полевых испытаний)",
-    "slug": "1767c12c5bf6",
+    "label": "mac-10 | Саккаку (закаленное в боях)",
+    "slug": "d36aa35a2c9f",
     "lots": 4,
     "sellers": 4,
-    "p25": 3454.9836455,
-    "median": 3681.395112,
-    "p75": 3916.14409375
+    "p25": 38.58961275,
+    "median": 49.1140525,
+    "p75": 71.51221975
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "mac-10 | Пискля (после полевых испытаний)",
-    "slug": "c4aec7caabcf",
+    "label": "mag-7 | Зов монстра (после полевых испытаний)",
+    "slug": "cf7746b2ff3b",
     "lots": 4,
     "sellers": 4,
-    "p25": 32.53977275,
-    "median": 36.166293499999995,
-    "p75": 88.08389525
+    "p25": 54.464521000000005,
+    "median": 60.98778,
+    "p75": 68.5437885
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "sg 553 | Техника дракона (после полевых испытаний)",
+    "slug": "d8ca2ecb0402",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 56.130346,
+    "median": 57.7494905,
+    "p75": 60.1782075
   },
   {
     "category_id": 1906,
@@ -1071,13 +1155,49 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "usp-s | The Traitor (после полевых испытаний)",
+    "slug": "aa18964e535f",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 3899.7313647500005,
+    "median": 3992.994094,
+    "p75": 3992.994094
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "usp-s | Бесшумный выстрел (после полевых испытаний)",
+    "slug": "2febce18334d",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 49.35692425,
+    "median": 51.4348265,
+    "p75": 55.05091625
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "usp-s | Поток информации (после полевых испытаний)",
+    "slug": "7a806f763d0b",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 3453.1705432500003,
+    "median": 3949.338177,
+    "p75": 4652.2683845
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "прочее | NSWC SEAL (прямо с завода)",
     "slug": "77fa9261c0f2",
     "lots": 4,
     "sellers": 4,
-    "p25": 752.092668,
-    "median": 798.238289,
-    "p75": 906.72097725
+    "p25": 942.6120165,
+    "median": 1044.348269,
+    "p75": 1137.4490835000001
   },
   {
     "category_id": 1906,
@@ -1095,6 +1215,18 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "usp-s | Зубоскал (поношенное)",
+    "slug": "f5f1a85a585f",
+    "lots": 4,
+    "sellers": 3,
+    "p25": 318.85274975,
+    "median": 365.1279025,
+    "p75": 404.786151
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "прочее | Партизаны (исключительное)",
     "slug": "522f28d8132a",
     "lots": 4,
@@ -1102,6 +1234,18 @@
     "p25": 1929.5211305,
     "median": 2131.900713,
     "p75": 2506.97556
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "прочее | Элитный отряд (прямо с завода)",
+    "slug": "94dddf4d3b4e",
+    "lots": 4,
+    "sellers": 3,
+    "p25": 1109.11405325,
+    "median": 1376.2729125,
+    "p75": 1524.6945007499999
   },
   {
     "category_id": 1906,
@@ -1123,9 +1267,9 @@
     "slug": "66f30c069bae",
     "lots": 4,
     "sellers": 2,
-    "p25": 1034.79167675,
-    "median": 1302.1460465,
-    "p75": 1568.325051
+    "p25": 1002.69981,
+    "median": 1276.5722765,
+    "p75": 1564.14495925
   },
   {
     "category_id": 1906,
@@ -1159,33 +1303,9 @@
     "slug": "68f880ace8d6",
     "lots": 3,
     "sellers": 3,
-    "p25": 753.506721,
+    "p25": 769.4067210000001,
     "median": 773.260285,
     "p75": 793.3808555
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Head Shot (закаленное в боях)",
-    "slug": "58b7421f49e3",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 2279.8311605,
-    "median": 2540.675356,
-    "p75": 2553.4703765000004
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Slate (закаленное в боях)",
-    "slug": "afcea41e9112",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 374.2005095,
-    "median": 386.889206,
-    "p75": 463.30203700000004
   },
   {
     "category_id": 1906,
@@ -1197,7 +1317,7 @@
     "sellers": 3,
     "p25": 93.17637450000001,
     "median": 95.561914,
-    "p75": 100.521894
+    "p75": 98.6922605
   },
   {
     "category_id": 1906,
@@ -1207,21 +1327,21 @@
     "slug": "1e0670d29e32",
     "lots": 3,
     "sellers": 3,
-    "p25": 13.6499285,
-    "median": 14.994358,
-    "p75": 18.3994195
+    "p25": 18.3994195,
+    "median": 21.804481,
+    "p75": 27.093686499999997
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Афродита (после полевых испытаний)",
-    "slug": "1c8855264802",
+    "label": "ak-47 | Дилетанты (поношенное)",
+    "slug": "43cdb03aabb4",
     "lots": 3,
     "sellers": 3,
-    "p25": 1744.5063340000002,
-    "median": 1792.93279,
-    "p75": 1835.03055
+    "p25": 568.666253,
+    "median": 630.00053,
+    "p75": 644.226334
   },
   {
     "category_id": 1906,
@@ -1231,69 +1351,21 @@
     "slug": "bb802fb48e3f",
     "lots": 3,
     "sellers": 3,
-    "p25": 906.667006,
-    "median": 917.515275,
-    "p75": 944.5010185
+    "p25": 771.738289,
+    "median": 895.818737,
+    "p75": 906.667006
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Защитная сетка (немного поношенное)",
-    "slug": "fa01e721166d",
+    "label": "ak-47 | Нуво Руж (поношенное)",
+    "slug": "fa8e18e9dbae",
     "lots": 3,
     "sellers": 3,
-    "p25": 411.9319755,
-    "median": 446.063544,
-    "p75": 448.6325865
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Колымага (после полевых испытаний)",
-    "slug": "cf86d4fed69a",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 461.456212,
-    "median": 507.331976,
-    "p75": 522.9297355
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Наследство (закаленное в боях)",
-    "slug": "0d6debba3914",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 3513.2188800000004,
-    "median": 4150.000387,
-    "p75": 4678.260886
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Нуво Руж (после полевых испытаний)",
-    "slug": "c73d7da589fc",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 761.3827799999999,
-    "median": 875.107719,
-    "p75": 921.678096
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Оливковый поликамуфляж (немного поношенное)",
-    "slug": "6913e5d2dbc7",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 17.449521,
-    "median": 19.904684,
-    "p75": 20.2069245
+    "p25": 601.7820775,
+    "median": 663.849287,
+    "p75": 719.4248064999999
   },
   {
     "category_id": 1906,
@@ -1303,7 +1375,7 @@
     "slug": "d1ca212c711a",
     "lots": 3,
     "sellers": 3,
-    "p25": 245.51629350000002,
+    "p25": 256.3105905,
     "median": 302.132383,
     "p75": 315.56642550000004
   },
@@ -1315,21 +1387,9 @@
     "slug": "25827ef10c84",
     "lots": 3,
     "sellers": 3,
-    "p25": 317.892057,
+    "p25": 320.5906315,
     "median": 322.749491,
-    "p75": 338.40122199999996
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Прорыв (после полевых испытаний)",
-    "slug": "13631c92c230",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 229.37881900000002,
-    "median": 237.474542,
-    "p75": 307.583503
+    "p75": 341.6395115
   },
   {
     "category_id": 1906,
@@ -1339,7 +1399,7 @@
     "slug": "310451acba04",
     "lots": 3,
     "sellers": 3,
-    "p25": 665.4008249999999,
+    "p25": 671.8774035,
     "median": 838.581691,
     "p75": 913.669664
   },
@@ -1347,11 +1407,11 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Элитное снаряжение (после полевых испытаний)",
+    "label": "ak-47 | ЭЛИТНОЕ СНАРЯЖЕНИЕ (после полевых испытаний)",
     "slug": "48fab1ea31aa",
     "lots": 3,
     "sellers": 3,
-    "p25": 232.3622335,
+    "p25": 229.99603199999999,
     "median": 269.749491,
     "p75": 405.5275815
   },
@@ -1363,9 +1423,21 @@
     "slug": "caba826c4155",
     "lots": 3,
     "sellers": 3,
-    "p25": 78.663442,
-    "median": 78.668839,
-    "p75": 109.4973525
+    "p25": 77.4490835,
+    "median": 77.459878,
+    "p75": 108.892872
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | Exothermic (прямо с завода)",
+    "slug": "c092790c4d5d",
+    "lots": 3,
+    "sellers": 3,
+    "p25": 855.3509165,
+    "median": 855.728717,
+    "p75": 881.764562
   },
   {
     "category_id": 1906,
@@ -1375,15 +1447,15 @@
     "slug": "c4406cdb4db4",
     "lots": 3,
     "sellers": 3,
-    "p25": 1407.0145315,
-    "median": 1445.268982,
-    "p75": 1448.011273
+    "p25": 1380.676986,
+    "median": 1381.292261,
+    "p75": 1423.039206
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | АХЕРОН (после полевых испытаний)",
+    "label": "awp | Ахерон (после полевых испытаний)",
     "slug": "d01d8c0eb457",
     "lots": 3,
     "sellers": 3,
@@ -1395,23 +1467,11 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Бдыщ (после полевых испытаний)",
-    "slug": "5daa57d4155f",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 2459.1341545,
-    "median": 2542.057026,
-    "p75": 3271.0283095
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "awp | Бог червей (немного поношенное)",
     "slug": "e390e4d45daa",
     "lots": 3,
     "sellers": 3,
-    "p25": 363.804521,
+    "p25": 349.23221950000004,
     "median": 366.000081,
     "p75": 506.289246
   },
@@ -1423,57 +1483,9 @@
     "slug": "e9b0aeb5561d",
     "lots": 3,
     "sellers": 3,
-    "p25": 289.573218,
+    "p25": 285.7466395,
     "median": 345.417515,
     "p75": 1198.1670060000001
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Гадюка (немного поношенное)",
-    "slug": "374b772bef92",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 130.7376825,
-    "median": 140.325866,
-    "p75": 240.712831
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Гадюка (после полевых испытаний)",
-    "slug": "06d6bbdb2a4a",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 135.9703665,
-    "median": 161.860489,
-    "p75": 178.07892049999998
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Горячечные грёзы (после полевых испытаний)",
-    "slug": "74c7c2f53231",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 1355.9639815,
-    "median": 1511.201629,
-    "p75": 1754.0733194999998
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Дикое пламя (после полевых испытаний)",
-    "slug": "8436e9113934",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 4182.1965375,
-    "median": 4586.389002,
-    "p75": 4721.9114055
   },
   {
     "category_id": 1906,
@@ -1491,13 +1503,49 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "awp | ЛЕДЯНОЙ УГОЛЬ (после полевых испытаний)",
+    "slug": "60abfbf0a5cb",
+    "lots": 3,
+    "sellers": 3,
+    "p25": 757.565377,
+    "median": 885.132383,
+    "p75": 1020.0071284999999
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | НЕОНУАР (после полевых испытаний)",
+    "slug": "104672eaf1ed",
+    "lots": 3,
+    "sellers": 3,
+    "p25": 4320.7737275,
+    "median": 4641.547862,
+    "p75": 4748.897149
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "awp | Экзоскелет (после полевых испытаний)",
     "slug": "77ce8d823b27",
     "lots": 3,
     "sellers": 3,
-    "p25": 521.48037,
-    "median": 545.112016,
-    "p75": 785.285132
+    "p25": 509.9310985,
+    "median": 534.317719,
+    "p75": 779.8879835
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | Экзотермия (после полевых испытаний)",
+    "slug": "ce6c1dd48803",
+    "lots": 3,
+    "sellers": 3,
+    "p25": 272.016293,
+    "median": 311.955193,
+    "p75": 641.7209775
   },
   {
     "category_id": 1906,
@@ -1507,21 +1555,9 @@
     "slug": "3eca702a9f3d",
     "lots": 3,
     "sellers": 3,
-    "p25": 2920.920672,
-    "median": 3032.118126,
-    "p75": 3550.376848
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "desert eagle | Printstream (немного поношенное)",
-    "slug": "ae35cec9c085",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 4454.909063,
-    "median": 4830.829104,
-    "p75": 4884.6100715
+    "p25": 2827.193788,
+    "median": 2934.96945,
+    "p75": 3501.80251
   },
   {
     "category_id": 1906,
@@ -1539,13 +1575,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "desert eagle | Послание коринфянам (после полевых испытаний)",
+    "slug": "502f49f79989",
+    "lots": 3,
+    "sellers": 3,
+    "p25": 61.867515000000004,
+    "median": 67.604684,
+    "p75": 76.97953150000001
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "desert eagle | Поток информации (закаленное в боях)",
     "slug": "6de2189156de",
     "lots": 3,
     "sellers": 3,
-    "p25": 3993.7880145,
+    "p25": 3804.9898169999997,
     "median": 4587.576375,
     "p75": 4587.576375
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "desert eagle | Стрелковая дисциплина (поношенное)",
+    "slug": "9ab5e1e670b8",
+    "lots": 3,
+    "sellers": 3,
+    "p25": 70.1629325,
+    "median": 75.560081,
+    "p75": 78.2586555
   },
   {
     "category_id": 1906,
@@ -1555,9 +1615,9 @@
     "slug": "65bacebf4c5c",
     "lots": 3,
     "sellers": 3,
-    "p25": 4.3501015,
-    "median": 6.001629,
-    "p75": 9.477393
+    "p25": 4.0478615,
+    "median": 5.397149,
+    "p75": 5.397149
   },
   {
     "category_id": 1906,
@@ -1575,18 +1635,6 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Shinobu (немного поношенное)",
-    "slug": "472c8ee3b2ee",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 835.3080649999999,
-    "median": 850.411446,
-    "p75": 860.2159065
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "glock-18 | Water Elemental (после полевых испытаний)",
     "slug": "f2b702cb9a3e",
     "lots": 3,
@@ -1599,37 +1647,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Дух воды (после полевых испытаний)",
-    "slug": "5042d34a7a26",
+    "label": "glock-18 | Зелёная ветка (после полевых испытаний)",
+    "slug": "0f76a5406b3e",
     "lots": 3,
     "sellers": 3,
-    "p25": 2135.270692,
-    "median": 2289.470468,
-    "p75": 2291.6293275
+    "p25": 41.784724999999995,
+    "median": 48.574338,
+    "p75": 56.670061
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Кролик в тени (после полевых испытаний)",
-    "slug": "c6e0ec8352a3",
+    "label": "glock-18 | Пришелец (после полевых испытаний)",
+    "slug": "1a31556ff23a",
     "lots": 3,
     "sellers": 3,
-    "p25": 59.368635499999996,
-    "median": 70.162933,
-    "p75": 201.3136455
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "glock-18 | Мода (закаленное в боях)",
-    "slug": "1a4e2af7f1dc",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 383.2407335,
-    "median": 388.594705,
-    "p75": 469.2971895
+    "p25": 45.6005095,
+    "median": 49.653768,
+    "p75": 62.6069245
   },
   {
     "category_id": 1906,
@@ -1647,25 +1683,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Синобу (после полевых испытаний)",
-    "slug": "07509b37a68b",
+    "label": "m4a1-s | Nightmare (после полевых испытаний)",
+    "slug": "eb2bc86202d9",
     "lots": 3,
     "sellers": 3,
-    "p25": 543.4928715,
-    "median": 552.668024,
-    "p75": 572.583503
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a1-s | Decimator (после полевых испытаний)",
-    "slug": "f91a2d20e65c",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 1428.592872,
-    "median": 1428.592872,
-    "p75": 1428.592872
+    "p25": 1022.943177,
+    "median": 1022.943177,
+    "p75": 1022.943177
   },
   {
     "category_id": 1906,
@@ -1675,21 +1699,9 @@
     "slug": "a2ae03890c7c",
     "lots": 3,
     "sellers": 3,
-    "p25": 520.5387985,
-    "median": 523.145621,
-    "p75": 536.7626270000001
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a1-s | Party Animal (после полевых испытаний)",
-    "slug": "7d596d1a8e0f",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 653.7388085,
-    "median": 657.013259,
-    "p75": 672.305
+    "p25": 519.4539715,
+    "median": 522.055397,
+    "p75": 535.6400205
   },
   {
     "category_id": 1906,
@@ -1699,21 +1711,9 @@
     "slug": "643bb9e27e0f",
     "lots": 3,
     "sellers": 3,
-    "p25": 155.6483705,
-    "median": 165.573727,
-    "p75": 206.9271665
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a1-s | Глюк-краска (после полевых испытаний)",
-    "slug": "52314ccf388b",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 123.0549895,
-    "median": 129.531568,
-    "p75": 133.309572
+    "p25": 158.541242,
+    "median": 171.35947,
+    "p75": 209.820038
   },
   {
     "category_id": 1906,
@@ -1725,19 +1725,19 @@
     "sellers": 3,
     "p25": 687.0570265,
     "median": 726.456212,
-    "p75": 770.712831
+    "p75": 771.792261
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | НИТРО (после полевых испытаний)",
-    "slug": "08e8edbfc608",
+    "label": "m4a1-s | Ликвидация (после полевых испытаний)",
+    "slug": "eb5014d222ad",
     "lots": 3,
     "sellers": 3,
-    "p25": 63.017108,
-    "median": 69.90387,
-    "p75": 88.8694505
+    "p25": 205.09165000000002,
+    "median": 221.283096,
+    "p75": 242.3319755
   },
   {
     "category_id": 1906,
@@ -1755,42 +1755,6 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Опустошитель (после полевых испытаний)",
-    "slug": "5eca631df8c1",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 1176.534155,
-    "median": 1253.067882,
-    "p75": 1314.6703969999999
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a1-s | Помой меня пж (после полевых испытаний)",
-    "slug": "ad92395f5016",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 12.645519499999999,
-    "median": 12.98554,
-    "p75": 22.684216
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a1-s | Помой меня пж (прямо с завода)",
-    "slug": "67b582ce8861",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 42.129431000000004,
-    "median": 53.971487,
-    "p75": 227.21995950000002
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "m4a4 | Desolate Space (после полевых испытаний)",
     "slug": "d719d0005ad3",
     "lots": 3,
@@ -1803,25 +1767,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a4 | Адок (после полевых испытаний)",
-    "slug": "0cd0d711b524",
+    "label": "m4a4 | Мастер травли (закаленное в боях)",
+    "slug": "a555f5f4cc16",
     "lots": 3,
     "sellers": 3,
-    "p25": 2227.300713,
-    "median": 2374.745418,
-    "p75": 2687.3725565
+    "p25": 66.3849285,
+    "median": 75.560081,
+    "p75": 83.65580449999999
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a4 | Полимерный рожок (после полевых испытаний)",
-    "slug": "a6cd2c36a2e2",
+    "label": "m4a4 | Мастер травли (поношенное)",
+    "slug": "c9c342069ac7",
     "lots": 3,
     "sellers": 3,
-    "p25": 12.0135135,
-    "median": 14.032587,
-    "p75": 15.1120165
+    "p25": 59.368635,
+    "median": 59.368635,
+    "p75": 62.0672095
   },
   {
     "category_id": 1906,
@@ -1843,69 +1807,81 @@
     "slug": "44a39161bca2",
     "lots": 3,
     "sellers": 3,
-    "p25": 2526.0490835,
+    "p25": 2535.97444,
     "median": 2584.154786,
-    "p75": 2600.346232
+    "p75": 2610.6008145
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "mp9 | Звёздный защитник (после полевых испытаний)",
-    "slug": "72142147f372",
+    "label": "p2000 | Хваткая лента (после полевых испытаний)",
+    "slug": "af7c778cfb9f",
     "lots": 3,
     "sellers": 3,
-    "p25": 5905.3533705,
-    "median": 6017.820774,
-    "p75": 6138.8734215
+    "p25": 29.6843175,
+    "median": 38.85947,
+    "p75": 46.415478500000006
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "mp9 | Сосна (после полевых испытаний)",
-    "slug": "e3c7ce4308bc",
+    "label": "p250 | Киберпанцирь (после полевых испытаний)",
+    "slug": "9c8f5d8e5181",
     "lots": 3,
     "sellers": 3,
-    "p25": 4.3501015,
-    "median": 6.001629,
-    "p75": 67.7665985
+    "p25": 48.574338,
+    "median": 53.971487,
+    "p75": 56.1033605
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "p250 | Franklin (после полевых испытаний)",
-    "slug": "114c3be90c56",
+    "label": "p250 | Рентген (после полевых испытаний)",
+    "slug": "62ee46e440a0",
     "lots": 3,
     "sellers": 3,
-    "p25": 148.2057025,
-    "median": 149.608961,
-    "p75": 149.61435849999998
+    "p25": 52.892057,
+    "median": 53.971487,
+    "p75": 63.146639500000006
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "pp-bizon | Дощатый камуфляж (после полевых испытаний)",
-    "slug": "160e33ae5cd4",
+    "label": "p250 | Франклин (после полевых испытаний)",
+    "slug": "7f49cdab6d35",
     "lots": 3,
     "sellers": 3,
-    "p25": 4.3501015,
-    "median": 6.001629,
-    "p75": 10.017108
+    "p25": 187.281059,
+    "median": 194.297352,
+    "p75": 232.077393
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "sawed-off | Сток (после полевых испытаний)",
-    "slug": "ecd98bf9d4ee",
+    "label": "ssg 08 | Пучина (после полевых испытаний)",
+    "slug": "94c06d2a97a7",
     "lots": 3,
     "sellers": 3,
-    "p25": 2.4287165,
-    "median": 2.698574,
-    "p75": 7.825865499999999
+    "p25": 69.623218,
+    "median": 70.162933,
+    "p75": 70.162933
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "usp-s | 27 (поношенное)",
+    "slug": "aa20e5153ec6",
+    "lots": 3,
+    "sellers": 3,
+    "p25": 50.1934825,
+    "median": 51.812627,
+    "p75": 53.9714865
   },
   {
     "category_id": 1906,
@@ -1915,9 +1891,9 @@
     "slug": "492ef6bebf3c",
     "lots": 3,
     "sellers": 3,
-    "p25": 83.974236,
-    "median": 104.262118,
-    "p75": 160.0740325
+    "p25": 89.457739,
+    "median": 115.229124,
+    "p75": 165.5575355
   },
   {
     "category_id": 1906,
@@ -1927,7 +1903,7 @@
     "slug": "4be3395fe96a",
     "lots": 3,
     "sellers": 3,
-    "p25": 146.89244399999998,
+    "p25": 148.42158849999998,
     "median": 215.885947,
     "p75": 215.885947
   },
@@ -1935,13 +1911,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "usp-s | Поток информации (закаленное в боях)",
-    "slug": "4cac6f9b3aaf",
+    "label": "usp-s | Тропический бриз (после полевых испытаний)",
+    "slug": "c16c1c637935",
     "lots": 3,
     "sellers": 3,
-    "p25": 2995.859542,
-    "median": 3031.717658,
-    "p75": 3620.7468124999996
+    "p25": 34.5795315,
+    "median": 35.621181,
+    "p75": 39.399185
   },
   {
     "category_id": 1906,
@@ -1959,13 +1935,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "охотничий нож | Bright Water (после полевых испытаний)",
-    "slug": "04b0f9a807b4",
+    "label": "керамбит | Автотроника (после полевых испытаний)",
+    "slug": "1a4a564e9b44",
     "lots": 3,
     "sellers": 3,
-    "p25": 4807.623523,
-    "median": 5189.585132,
-    "p75": 5208.302444
+    "p25": 84735.23421600001,
+    "median": 85274.949084,
+    "p75": 89592.6680245
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "нож выживания | Африканская сетка (после полевых испытаний)",
+    "slug": "6149e7f3aaa0",
+    "lots": 3,
+    "sellers": 3,
+    "p25": 4479.633401,
+    "median": 4533.604888,
+    "p75": 4965.376781999999
   },
   {
     "category_id": 1906,
@@ -1987,45 +1975,9 @@
     "slug": "27fcaccad041",
     "lots": 3,
     "sellers": 3,
-    "p25": 1688.7863515,
+    "p25": 1850.700812,
     "median": 2082.257021,
     "p75": 2930.1305469999998
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "прочее | Сабля (прямо с завода)",
-    "slug": "4077c5b01a12",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 934.2464359999999,
-    "median": 1134.480652,
-    "p75": 1430.784114
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "тычковые ножи | Легенды (поношенное)",
-    "slug": "ab1143d9962c",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 4317.718941,
-    "median": 4317.718941,
-    "p75": 4858.8597355
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "тычковые ножи | Ультрафиолет (после полевых испытаний)",
-    "slug": "ff1bdb35a0ef",
-    "lots": 3,
-    "sellers": 3,
-    "p25": 3965.824847,
-    "median": 4153.645621,
-    "p75": 4775.3971485
   },
   {
     "category_id": 1906,
@@ -2043,11 +1995,23 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "ak-47 | Зимняя зелень с наклейками,брелоком,нейм тегом (после полевых испытаний)",
+    "slug": "8a359d8004b2",
+    "lots": 3,
+    "sellers": 2,
+    "p25": 99.8472505,
+    "median": 102.545825,
+    "p75": 105.2443995
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "ak-47 | Картель (после полевых испытаний)",
     "slug": "1a826aed0db0",
     "lots": 3,
     "sellers": 2,
-    "p25": 2263.6535985,
+    "p25": 2237.6253855,
     "median": 3022.403259,
     "p75": 4074.8472505
   },
@@ -2055,13 +2019,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "desert eagle | Механо-пушка (закаленное в боях)",
-    "slug": "445e2fab7a56",
+    "label": "awp | Хроматическая аберрация (после полевых испытаний)",
+    "slug": "b520776dcd9f",
     "lots": 3,
     "sellers": 2,
-    "p25": 480.371599,
-    "median": 485.743381,
-    "p75": 582.8715480000001
+    "p25": 3075.0000915,
+    "median": 3100.000224,
+    "p75": 3300.0002034999998
   },
   {
     "category_id": 1906,
@@ -2071,9 +2035,9 @@
     "slug": "df1591b1b975",
     "lots": 3,
     "sellers": 2,
-    "p25": 74.9394095,
+    "p25": 74.9340125,
     "median": 74.944807,
-    "p75": 95.08696549999999
+    "p75": 94.4716905
   },
   {
     "category_id": 1906,
@@ -2083,9 +2047,33 @@
     "slug": "65ab0882cc01",
     "lots": 3,
     "sellers": 2,
-    "p25": 666.160238,
+    "p25": 664.7405170000001,
     "median": 1057.841141,
     "p75": 1487.9938905
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "usp-s | Тропический бриз с брелоком (после полевых испытаний)",
+    "slug": "88faf4b90e84",
+    "lots": 3,
+    "sellers": 2,
+    "p25": 45.8757635,
+    "median": 48.574338,
+    "p75": 51.272912500000004
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "прочее | SWAT (прямо с завода)",
+    "slug": "cba1e59e9d07",
+    "lots": 3,
+    "sellers": 2,
+    "p25": 1036.252546,
+    "median": 1241.344196,
+    "p75": 1349.2871695
   },
   {
     "category_id": 1906,
@@ -2095,33 +2083,45 @@
     "slug": "13c309a7af7d",
     "lots": 3,
     "sellers": 2,
-    "p25": 4057.5617485,
-    "median": 4189.122533,
-    "p75": 4523.278171
+    "p25": 3937.35873,
+    "median": 4089.742085,
+    "p75": 4473.587947
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Африканская сетка 🟦 С 5х наклейками (после полевых испытаний)",
-    "slug": "c9da112203bd",
+    "label": "прочее | Феникс (прямо с завода)",
+    "slug": "ec59d5f8a4d9",
+    "lots": 3,
+    "sellers": 2,
+    "p25": 655.213849,
+    "median": 809.572301,
+    "p75": 824.1446025
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "aug | Наемник 1 НАКЛЕЙКА (после полевых испытаний)",
+    "slug": "4b47da31ac74",
     "lots": 3,
     "sellers": 1,
-    "p25": 35.0814665,
-    "median": 37.780041,
-    "p75": 43.1771895
+    "p25": 37.780041000000004,
+    "median": 53.971487,
+    "p75": 70.162933
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Aphrodite (немного поношенное)",
-    "slug": "81b8619d3f67",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 3681.3168530000003,
-    "median": 4253.260794,
-    "p75": 4825.204734999999
+    "label": "tec-9 | Грунтовая вода 1 НАКЛЕЙКА (после полевых испытаний)",
+    "slug": "33d0fa7ca12d",
+    "lots": 3,
+    "sellers": 1,
+    "p25": 37.7800405,
+    "median": 48.574338,
+    "p75": 78.258656
   },
   {
     "category_id": 1906,
@@ -2131,21 +2131,9 @@
     "slug": "04de756febc0",
     "lots": 2,
     "sellers": 2,
-    "p25": 650.10814675,
-    "median": 659.7258655,
-    "p75": 669.34358425
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Breakthrough (прямо с завода)",
-    "slug": "b2592eaae30f",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 879.916848,
-    "median": 882.12779,
-    "p75": 884.338732
+    "p25": 642.56023425,
+    "median": 647.8575355,
+    "p75": 653.15483675
   },
   {
     "category_id": 1906,
@@ -2155,9 +2143,21 @@
     "slug": "23c3c548701d",
     "lots": 2,
     "sellers": 2,
-    "p25": 374.56211825,
-    "median": 398.3095725,
-    "p75": 422.05702675
+    "p25": 372.40325874999996,
+    "median": 393.9918535,
+    "p75": 415.58044825
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "ak-47 | Head Shot (закаленное в боях)",
+    "slug": "58b7421f49e3",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 2411.70509125,
+    "median": 2804.4232174999997,
+    "p75": 3197.14134375
   },
   {
     "category_id": 1906,
@@ -2167,9 +2167,9 @@
     "slug": "3accde8fcee9",
     "lots": 2,
     "sellers": 2,
-    "p25": 810.4925155000001,
-    "median": 840.989104,
-    "p75": 871.4856924999999
+    "p25": 800.7236765,
+    "median": 821.4514260000001,
+    "p75": 842.1791754999999
   },
   {
     "category_id": 1906,
@@ -2191,9 +2191,9 @@
     "slug": "8b59ae2e1629",
     "lots": 2,
     "sellers": 2,
-    "p25": 523.5746947499999,
-    "median": 524.8889005,
-    "p75": 526.20310625
+    "p25": 521.41043775,
+    "median": 522.7192465,
+    "p75": 524.0280552500001
   },
   {
     "category_id": 1906,
@@ -2203,9 +2203,9 @@
     "slug": "33a72dd21f94",
     "lots": 2,
     "sellers": 2,
-    "p25": 2106.0510695,
-    "median": 2106.5233200000002,
-    "p75": 2106.9955705
+    "p25": 2067.825764,
+    "median": 2069.892872,
+    "p75": 2071.9599799999996
   },
   {
     "category_id": 1906,
@@ -2215,21 +2215,9 @@
     "slug": "61d8133fafad",
     "lots": 2,
     "sellers": 2,
-    "p25": 1180.8181412499998,
-    "median": 1183.7841445,
-    "p75": 1186.75014775
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Redline (закаленное в боях)",
-    "slug": "ec5c871de8f2",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 2018.3919297500001,
-    "median": 2026.0167515,
-    "p75": 2033.64157325
+    "p25": 1300.62377775,
+    "median": 1303.8917515,
+    "p75": 1307.15972525
   },
   {
     "category_id": 1906,
@@ -2239,9 +2227,9 @@
     "slug": "a548fa8f5919",
     "lots": 2,
     "sellers": 2,
-    "p25": 1073.42270875,
-    "median": 1089.4576375000001,
-    "p75": 1105.49256625
+    "p25": 1013.8921585,
+    "median": 1028.901629,
+    "p75": 1043.9110994999999
   },
   {
     "category_id": 1906,
@@ -2259,25 +2247,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Searing Rage (немного поношенное)",
-    "slug": "2ad0d7b0d3fd",
+    "label": "ak-47 | Slate (закаленное в боях)",
+    "slug": "afcea41e9112",
     "lots": 2,
     "sellers": 2,
-    "p25": 669.3341395,
-    "median": 691.010438,
-    "p75": 712.6867365
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Slate (немного поношенное)",
-    "slug": "c7d21f2d2c6c",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 698.07287675,
-    "median": 703.5760795,
-    "p75": 709.07928225
+    "p25": 371.18890050000005,
+    "median": 377.595316,
+    "p75": 384.00173149999995
   },
   {
     "category_id": 1906,
@@ -2299,9 +2275,9 @@
     "slug": "393566d93fa8",
     "lots": 2,
     "sellers": 2,
-    "p25": 51.583248749999996,
-    "median": 52.433299500000004,
-    "p75": 53.28335025
+    "p25": 49.96410374999999,
+    "median": 51.3538695,
+    "p75": 52.74363525
   },
   {
     "category_id": 1906,
@@ -2311,81 +2287,33 @@
     "slug": "98fd04ca59f7",
     "lots": 2,
     "sellers": 2,
-    "p25": 59.6196025,
-    "median": 59.87057,
-    "p75": 60.1215375
+    "p25": 59.87866575,
+    "median": 60.388696499999995,
+    "p75": 60.89872724999999
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Азимов (после полевых испытаний)",
-    "slug": "78acd8edf061",
+    "label": "ak-47 | Афродита (после полевых испытаний)",
+    "slug": "1c8855264802",
     "lots": 2,
     "sellers": 2,
-    "p25": 5167.7698575,
-    "median": 6017.820774,
-    "p75": 6867.8716905
+    "p25": 1813.9816700000001,
+    "median": 1835.03055,
+    "p75": 1856.07943
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Афродита (закаленное в боях)",
-    "slug": "b8e9d66c2c42",
+    "label": "ak-47 | Затерянная земля (закаленное в боях)",
+    "slug": "d82b03f02c9d",
     "lots": 2,
     "sellers": 2,
-    "p25": 954.96770875,
-    "median": 992.4201425,
-    "p75": 1029.87257625
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Дилетанты (закаленное в боях)",
-    "slug": "ceb98e5b9a17",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 647.6578415,
-    "median": 755.600815,
-    "p75": 863.5437885
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Дилетанты (поношенное)",
-    "slug": "43cdb03aabb4",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 635.764145,
-    "median": 641.52776,
-    "p75": 647.291375
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Жгучая ярость (поношенное)",
-    "slug": "9e020903d35d",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 566.7006112500001,
-    "median": 593.6863545,
-    "p75": 620.6720977499999
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Защитная сетка (после полевых испытаний)",
-    "slug": "e12ec784b6d4",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 352.1639515,
-    "median": 396.690428,
-    "p75": 441.2169045
+    "p25": 70.16293275,
+    "median": 75.5600815,
+    "p75": 80.95723025
   },
   {
     "category_id": 1906,
@@ -2407,81 +2335,57 @@
     "slug": "40ddc1b2dd9b",
     "lots": 2,
     "sellers": 2,
-    "p25": 1162.2759675,
-    "median": 2034.185336,
-    "p75": 2906.0947045000003
+    "p25": 1163.89511175,
+    "median": 2035.2647655,
+    "p75": 2906.63441925
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Кровавый спорт (немного поношенное)",
-    "slug": "b345b625c365",
+    "label": "ak-47 | Колымага (после полевых испытаний)",
+    "slug": "cf86d4fed69a",
     "lots": 2,
     "sellers": 2,
-    "p25": 16131.4834455,
-    "median": 17150.950598,
-    "p75": 18170.417750499997
+    "p25": 515.13085575,
+    "median": 522.9297355,
+    "p75": 530.7286152500001
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Легион Анубиса (поношенное)",
-    "slug": "9c4edc870d5f",
+    "label": "ak-47 | Наследство (после полевых испытаний)",
+    "slug": "423807266c22",
     "lots": 2,
     "sellers": 2,
-    "p25": 3697.0468435000003,
-    "median": 4155.804481,
-    "p75": 4614.5621185
+    "p25": 3840.61099775,
+    "median": 3903.2179225,
+    "p75": 3965.82484725
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Легион Анубиса (после полевых испытаний)",
-    "slug": "756c470b9742",
+    "label": "ak-47 | Нуво Руж (после полевых испытаний)",
+    "slug": "c73d7da589fc",
     "lots": 2,
     "sellers": 2,
-    "p25": 3306.3510287500003,
-    "median": 3499.1539105,
-    "p75": 3691.9567922499996
+    "p25": 727.8054989999999,
+    "median": 807.9531569999999,
+    "p75": 888.100815
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Наследство (немного поношенное)",
-    "slug": "d8abf5463a53",
+    "label": "ak-47 | Оливковый поликамуфляж (немного поношенное)",
+    "slug": "6913e5d2dbc7",
     "lots": 2,
     "sellers": 2,
-    "p25": 5615.751278,
-    "median": 5615.7855500000005,
-    "p75": 5615.8198219999995
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Нуво Руж (немного поношенное)",
-    "slug": "afc265ea96d6",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 1765.4613035,
-    "median": 1911.7780039999998,
-    "p75": 2058.0947045
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Нуво Руж (поношенное)",
-    "slug": "fa8e18e9dbae",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 683.5413239999999,
-    "median": 714.027658,
-    "p75": 744.513992
+    "p25": 16.2219395,
+    "median": 17.449521,
+    "p75": 18.6771025
   },
   {
     "category_id": 1906,
@@ -2499,25 +2403,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ak-47 | Пожелание на ночь (после полевых испытаний)",
-    "slug": "19cadee73d4b",
+    "label": "ak-47 | Прорыв (после полевых испытаний)",
+    "slug": "13631c92c230",
     "lots": 2,
     "sellers": 2,
-    "p25": 6376.67368125,
-    "median": 6432.1755295,
-    "p75": 6487.67737775
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Полёт журавля (закаленное в боях)",
-    "slug": "270d80ad9208",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 752.8515072499999,
-    "median": 764.5622404999999,
-    "p75": 776.27297375
+    "p25": 272.5290225,
+    "median": 307.583503,
+    "p75": 342.63798349999996
   },
   {
     "category_id": 1906,
@@ -2527,9 +2419,9 @@
     "slug": "6034251a95fe",
     "lots": 2,
     "sellers": 2,
-    "p25": 1716.72962525,
-    "median": 2079.9921875,
-    "p75": 2443.25474975
+    "p25": 1738.0254357499998,
+    "median": 2094.1893945,
+    "p75": 2450.35335325
   },
   {
     "category_id": 1906,
@@ -2539,45 +2431,9 @@
     "slug": "528bcc359d49",
     "lots": 2,
     "sellers": 2,
-    "p25": 638.3315680000001,
-    "median": 786.807128,
-    "p75": 935.282688
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Сланец (немного поношенное)",
-    "slug": "c6e287cb8b0e",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 696.77189375,
-    "median": 714.5824845,
-    "p75": 732.39307525
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Смешанный серый камуфляж (после полевых испытаний)",
-    "slug": "1174ccbc0177",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 17.01586025,
-    "median": 19.6753055,
-    "p75": 22.334750749999998
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "ak-47 | Фантомный вредитель (немного поношенное)",
-    "slug": "4942f4adcd22",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 669.81124725,
-    "median": 691.9646534999999,
-    "p75": 714.1180597499999
+    "p25": 656.806008,
+    "median": 823.756008,
+    "p75": 990.7060079999999
   },
   {
     "category_id": 1906,
@@ -2595,19 +2451,31 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "aug | Аристократ (после полевых испытаний)",
-    "slug": "1a89830ca499",
+    "label": "ak-47 | Элитное снаряжение (поношенное)",
+    "slug": "9c1d672a37a4",
     "lots": 2,
     "sellers": 2,
-    "p25": 140.43358225,
-    "median": 169.1824695,
-    "p75": 197.93135675
+    "p25": 175.40733225,
+    "median": 178.1059065,
+    "p75": 180.80448074999998
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "aug | Гроза (немного поношенное)",
+    "label": "aug | Аристократ (после полевых испытаний)",
+    "slug": "1a89830ca499",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 142.563163,
+    "median": 170.60219,
+    "p75": 198.64121699999998
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "aug | ГРОЗА (немного поношенное)",
     "slug": "6aa99463094b",
     "lots": 2,
     "sellers": 2,
@@ -2619,13 +2487,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Crakow (закаленное в боях)",
-    "slug": "74a537e1b600",
+    "label": "aug | Рота коммандо (немного поношенное)",
+    "slug": "98b2286757eb",
     "lots": 2,
     "sellers": 2,
-    "p25": 1466.3864052499998,
-    "median": 1478.5326885,
-    "p75": 1490.67897175
+    "p25": 4.31771925,
+    "median": 7.5560085,
+    "p75": 10.79429775
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | Atheris (немного поношенное)",
+    "slug": "209adbc07338",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 769.96262725,
+    "median": 781.3668025,
+    "p75": 792.7709777499999
   },
   {
     "category_id": 1906,
@@ -2635,21 +2515,9 @@
     "slug": "5bce469006dc",
     "lots": 2,
     "sellers": 2,
-    "p25": 234.549287,
-    "median": 239.741344,
-    "p75": 244.933401
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Exothermic (прямо с завода)",
-    "slug": "c092790c4d5d",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 890.54302425,
-    "median": 911.7673115,
-    "p75": 932.99159875
+    "p25": 234.7867615,
+    "median": 239.126069,
+    "p75": 243.46537650000002
   },
   {
     "category_id": 1906,
@@ -2659,9 +2527,9 @@
     "slug": "974af0afcaa7",
     "lots": 2,
     "sellers": 2,
-    "p25": 666.13794775,
-    "median": 678.3606005,
-    "p75": 690.5832532500001
+    "p25": 712.407434,
+    "median": 712.412831,
+    "p75": 712.418228
   },
   {
     "category_id": 1906,
@@ -2679,13 +2547,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Printstream (поношенное)",
-    "slug": "f965df16d904",
+    "label": "awp | Redline (после полевых испытаний)",
+    "slug": "1ee6e70cfff8",
     "lots": 2,
     "sellers": 2,
-    "p25": 3912.1315837499997,
-    "median": 4007.2592975,
-    "p75": 4102.38701125
+    "p25": 3760.35269875,
+    "median": 3818.7687374999996,
+    "p75": 3877.1847762499997
   },
   {
     "category_id": 1906,
@@ -2695,9 +2563,9 @@
     "slug": "b36e4623d4a1",
     "lots": 2,
     "sellers": 2,
-    "p25": 17.511049,
-    "median": 18.549999999999997,
-    "p75": 19.588950999999998
+    "p25": 22.04735275,
+    "median": 26.3596745,
+    "p75": 30.67199625
   },
   {
     "category_id": 1906,
@@ -2707,69 +2575,93 @@
     "slug": "d77053cacecd",
     "lots": 2,
     "sellers": 2,
-    "p25": 655.99913425,
-    "median": 666.3697555,
-    "p75": 676.74037675
+    "p25": 694.510489,
+    "median": 696.253768,
+    "p75": 697.997047
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Азимов (закаленное в боях)",
-    "slug": "8f7e3c1a9bf0",
+    "label": "awp | Wildfire (после полевых испытаний)",
+    "slug": "4406550dea1d",
     "lots": 2,
     "sellers": 2,
-    "p25": 6908.35030525,
-    "median": 7124.2362525,
-    "p75": 7340.12219975
+    "p25": 4418.37630375,
+    "median": 4519.7525665,
+    "p75": 4621.12882925
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Африканская сетка (после полевых испытаний)",
-    "slug": "65ed18ff222a",
+    "label": "awp | Бдыщ (после полевых испытаний)",
+    "slug": "5daa57d4155f",
     "lots": 2,
     "sellers": 2,
-    "p25": 527.7062117500001,
-    "median": 1035.4429735,
-    "p75": 1543.17973525
+    "p25": 2870.11191425,
+    "median": 3246.7411405000003,
+    "p75": 3623.37036675
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Зелёная энергия (после полевых испытаний)",
-    "slug": "e7a9ca3430de",
+    "label": "awp | Гадюка (немного поношенное)",
+    "slug": "374b772bef92",
     "lots": 2,
     "sellers": 2,
-    "p25": 746.15580475,
-    "median": 785.2851324999999,
-    "p75": 824.4144602499999
+    "p25": 175.42721325000002,
+    "median": 230.6514075,
+    "p75": 285.87560175000004
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Конец (закаленное в боях)",
-    "slug": "ff722cda6346",
+    "label": "awp | Горячечные грёзы (после полевых испытаний)",
+    "slug": "74c7c2f53231",
     "lots": 2,
     "sellers": 2,
-    "p25": 585.27921575,
-    "median": 587.6663745000001,
-    "p75": 590.05353325
+    "p25": 1632.6374742499997,
+    "median": 1754.0733194999998,
+    "p75": 1875.50916475
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Конец (после полевых испытаний)",
-    "slug": "cfe0f3b06c4a",
+    "label": "awp | Дикое пламя (после полевых испытаний)",
+    "slug": "8436e9113934",
     "lots": 2,
     "sellers": 2,
-    "p25": 1086.315687,
-    "median": 1119.281741,
-    "p75": 1152.247795
+    "p25": 4654.1502037499995,
+    "median": 4721.9114055,
+    "p75": 4789.6726072500005
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | Красная линия (после полевых испытаний)",
+    "slug": "44fc051007cc",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 3398.243152,
+    "median": 3796.4866089999996,
+    "p75": 4194.730065999999
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "awp | Разлив мышьяка с 5 наклейками,брелоком (после полевых испытаний)",
+    "slug": "17ca7e61d7a5",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 60.71792275,
+    "median": 67.4643585,
+    "p75": 74.21079425
   },
   {
     "category_id": 1906,
@@ -2787,18 +2679,6 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Хромовая пушка (закаленное в боях)",
-    "slug": "b2acb7aa151a",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 2363.557398,
-    "median": 2460.118055,
-    "p75": 2556.678712
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "awp | Черный Нил (после полевых испытаний)",
     "slug": "d2bd6caaf53f",
     "lots": 2,
@@ -2806,6 +2686,18 @@
     "p25": 273.2587165,
     "median": 286.517352,
     "p75": 299.77598750000004
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "cz75-auto | Honey Paisley (немного поношенное)",
+    "slug": "7adcc712a0e1",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 1.17118125,
+    "median": 1.1765785,
+    "p75": 1.1819757499999999
   },
   {
     "category_id": 1906,
@@ -2835,30 +2727,6 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "cz75-auto | Розовый жемчуг (прямо с завода)",
-    "slug": "6bc251255330",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 7.01629325,
-    "median": 9.7148675,
-    "p75": 12.41344175
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "desert eagle | Mecha Industries (закаленное в боях)",
-    "slug": "f43203d1b9ed",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 523.5746947499999,
-    "median": 524.8889005,
-    "p75": 526.20310625
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "desert eagle | Serpent Strike (после полевых испытаний)",
     "slug": "a29c0b40352c",
     "lots": 2,
@@ -2871,13 +2739,49 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "desert eagle | The Daily Deagle (прямо с завода)",
+    "slug": "7633e33cf5ba",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 82.12571249999999,
+    "median": 88.691344,
+    "p75": 95.25697550000001
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "desert eagle | Tilted (закаленное в боях)",
+    "slug": "203ffca0050e",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 33.629633250000005,
+    "median": 33.6350305,
+    "p75": 33.64042775
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "desert eagle | Tilted (немного поношенное)",
+    "slug": "dfe5265440f9",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 52.881263,
+    "median": 55.029328,
+    "p75": 57.177392999999995
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "desert eagle | Trigger Discipline (поношенное)",
     "slug": "a2d964ec2b76",
     "lots": 2,
     "sellers": 2,
-    "p25": 69.44511200000001,
-    "median": 70.34643600000001,
-    "p75": 71.24776
+    "p25": 68.5491855,
+    "median": 69.439715,
+    "p75": 70.3302445
   },
   {
     "category_id": 1906,
@@ -2895,6 +2799,18 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "desert eagle | Дейли Дигл (после полевых испытаний)",
+    "slug": "c228fb2a25b1",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 28.15962325,
+    "median": 33.1654785,
+    "p75": 38.17133375
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "desert eagle | Змеиный выпад (после полевых испытаний)",
     "slug": "2c34824ab3a1",
     "lots": 2,
@@ -2907,61 +2823,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "desert eagle | Код красный (после полевых испытаний)",
-    "slug": "bc8abc866776",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 4942.641023,
-    "median": 5310.029521,
-    "p75": 5677.418019
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "desert eagle | Кровавая паутина (после полевых испытаний)",
-    "slug": "6197ecd535e3",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 1016.1176605,
-    "median": 1024.233627,
-    "p75": 1032.3495935
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "desert eagle | Наследие (после полевых испытаний)",
     "slug": "e71288ca69bb",
     "lots": 2,
     "sellers": 2,
-    "p25": 610.9016330000001,
-    "median": 621.8033270000001,
-    "p75": 632.705021
+    "p25": 605.22275025,
+    "median": 610.4455614999999,
+    "p75": 615.6683727499999
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "desert eagle | Недовольство (немного поношенное)",
-    "slug": "7f808028cbd8",
+    "label": "desert eagle | Огненное дыхание (поношенное)",
+    "slug": "467429e21783",
     "lots": 2,
     "sellers": 2,
-    "p25": 83.71517349999999,
-    "median": 111.580652,
-    "p75": 139.4461305
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "desert eagle | Синяя фанера (поношенное)",
-    "slug": "3c1d72ef4b26",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 89.86252575,
-    "median": 92.2912425,
-    "p75": 94.71995924999999
+    "p25": 97.148676,
+    "median": 97.148676,
+    "p75": 97.148676
   },
   {
     "category_id": 1906,
@@ -3003,6 +2883,30 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "dual berettas | Наемник (после полевых испытаний)",
+    "slug": "66694f3b47f4",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 18.0084485,
+    "median": 30.619747999999998,
+    "p75": 43.2310475
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "famas | Быстрые движения глаз (закаленное в боях)",
+    "slug": "22ee6923a648",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 617.282688,
+    "median": 627.407739,
+    "p75": 637.53279
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "five-seven | Клубничный Журавль (после полевых испытаний)",
     "slug": "0e294e1746de",
     "lots": 2,
@@ -3010,6 +2914,18 @@
     "p25": 39.129328,
     "median": 40.478615,
     "p75": 41.827901999999995
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "five-seven | Термическая обработка (после полевых испытаний)",
+    "slug": "80abbb3ff738",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 755.600815,
+    "median": 755.600815,
+    "p75": 755.600815
   },
   {
     "category_id": 1906,
@@ -3027,6 +2943,18 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "g3sg1 | Тропическая штриховка (после полевых испытаний)",
+    "slug": "0e17732769eb",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 18.0084485,
+    "median": 30.619747999999998,
+    "p75": 43.2310475
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "galil ar | Grey Smoke (немного поношенное)",
     "slug": "fa9c313b5702",
     "lots": 2,
@@ -3039,13 +2967,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "galil ar | Контроль (после полевых испытаний)",
+    "slug": "4c48728393b8",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 51.34417225,
+    "median": 57.257282499999995,
+    "p75": 63.17039274999999
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "galil ar | Подразделение (после полевых испытаний)",
+    "slug": "845ba10c204b",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 56.939918250000005,
+    "median": 57.7494905,
+    "p75": 58.55906275
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "glock-18 | Moonrise (после полевых испытаний)",
     "slug": "e14846bbe9e7",
     "lots": 2,
     "sellers": 2,
-    "p25": 96.49292249999999,
-    "median": 96.495621,
-    "p75": 96.49831950000001
+    "p25": 95.08696574999999,
+    "median": 95.5511205,
+    "p75": 96.01527525
   },
   {
     "category_id": 1906,
@@ -3055,9 +3007,33 @@
     "slug": "d8824a193a0d",
     "lots": 2,
     "sellers": 2,
-    "p25": 48.914358500000006,
-    "median": 49.481059,
-    "p75": 50.0477595
+    "p25": 50.16109975,
+    "median": 50.6252545,
+    "p75": 51.08940925
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "glock-18 | Shinobu (закаленное в боях)",
+    "slug": "f09a24843dc3",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 446.9594705,
+    "median": 453.770672,
+    "p75": 460.58187350000003
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "glock-18 | Shinobu (немного поношенное)",
+    "slug": "472c8ee3b2ee",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 829.0910895000001,
+    "median": 846.332281,
+    "p75": 863.5734725
   },
   {
     "category_id": 1906,
@@ -3067,9 +3043,21 @@
     "slug": "ec0e74471069",
     "lots": 2,
     "sellers": 2,
-    "p25": 728.1050405,
-    "median": 809.2322810000001,
-    "p75": 890.3595215
+    "p25": 706.9590125,
+    "median": 795.134929,
+    "p75": 883.3108455
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "glock-18 | Winterized (после полевых испытаний)",
+    "slug": "5a668e91deab",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 26.937169,
+    "median": 26.942566,
+    "p75": 26.947962999999998
   },
   {
     "category_id": 1906,
@@ -3079,33 +3067,21 @@
     "slug": "86a7bfd9565c",
     "lots": 2,
     "sellers": 2,
-    "p25": 153.81873724999997,
-    "median": 210.48879849999997,
-    "p75": 267.15885975
+    "p25": 97.148676,
+    "median": 97.148676,
+    "p75": 97.148676
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Зелёная ветка (немного поношенное)",
-    "slug": "cb534f0926a6",
+    "label": "glock-18 | Дух воды (после полевых испытаний)",
+    "slug": "5042d34a7a26",
     "lots": 2,
     "sellers": 2,
-    "p25": 88.85703649999999,
-    "median": 113.20951099999999,
-    "p75": 137.5619855
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "glock-18 | Зелёная ветка (после полевых испытаний)",
-    "slug": "0f76a5406b3e",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 42.43778,
-    "median": 49.880448,
-    "p75": 57.323116
+    "p25": 2290.54989775,
+    "median": 2291.6293275,
+    "p75": 2292.70875725
   },
   {
     "category_id": 1906,
@@ -3139,33 +3115,57 @@
     "slug": "eda9d9844d6e",
     "lots": 2,
     "sellers": 2,
-    "p25": 161.06299325,
-    "median": 166.6881045,
-    "p75": 172.31321574999998
+    "p25": 160.11651275,
+    "median": 164.7951435,
+    "p75": 169.47377424999996
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Полный раскрас (после полевых испытаний)",
-    "slug": "16d87dc867c1",
+    "label": "glock-18 | Кролик в тени (поношенное)",
+    "slug": "198c7ac822ef",
     "lots": 2,
     "sellers": 2,
-    "p25": 6359.2891955,
-    "median": 6560.300061,
-    "p75": 6761.3109265
+    "p25": 55.860489,
+    "median": 57.749491000000006,
+    "p75": 59.638493000000004
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "glock-18 | Пришелец (после полевых испытаний)",
-    "slug": "1a31556ff23a",
+    "label": "glock-18 | Лунная ночь (закаленное в боях)",
+    "slug": "13b5e964c148",
     "lots": 2,
     "sellers": 2,
-    "p25": 50.050458500000005,
-    "median": 58.553666,
-    "p75": 67.0568735
+    "p25": 154.62830974999997,
+    "median": 211.02851349999997,
+    "p75": 267.42871725
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "glock-18 | Мода (закаленное в боях)",
+    "slug": "1a4e2af7f1dc",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 416.82665,
+    "median": 461.21765800000003,
+    "p75": 505.60866599999997
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "glock-18 | Синобу (после полевых испытаний)",
+    "slug": "07509b37a68b",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 562.6257635,
+    "median": 572.583503,
+    "p75": 582.5412425
   },
   {
     "category_id": 1906,
@@ -3195,25 +3195,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Nightmare (немного поношенное)",
-    "slug": "b8731fa92f2c",
+    "label": "m4a1-s | Nitro (закаленное в боях)",
+    "slug": "8d51a3fcf25c",
     "lots": 2,
     "sellers": 2,
-    "p25": 2206.34790225,
-    "median": 2211.8896944999997,
-    "p75": 2217.4314867499997
+    "p25": 49.1491345,
+    "median": 49.950611,
+    "p75": 50.7520875
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Nitro (закаленное в боях)",
-    "slug": "8d51a3fcf25c",
+    "label": "m4a1-s | Party Animal (после полевых испытаний)",
+    "slug": "7d596d1a8e0f",
     "lots": 2,
     "sellers": 2,
-    "p25": 50.16109975,
-    "median": 50.6252545,
-    "p75": 51.08940925
+    "p25": 682.464053,
+    "median": 685.254379,
+    "p75": 688.0447049999999
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a1-s | Wash me plz (немного поношенное)",
+    "slug": "0b8cced8b9c3",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 23.008045000000003,
+    "median": 23.013441999999998,
+    "p75": 23.018839
   },
   {
     "category_id": 1906,
@@ -3223,33 +3235,21 @@
     "slug": "2c9b8e3df847",
     "lots": 2,
     "sellers": 2,
-    "p25": 741.6875155,
-    "median": 762.156918,
-    "p75": 782.6263205
+    "p25": 767.58830425,
+    "median": 795.9753665000001,
+    "p75": 824.36242875
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Вейпорвейв (после полевых испытаний)",
-    "slug": "be8d2c1148d6",
+    "label": "m4a1-s | Глюк-краска (после полевых испытаний)",
+    "slug": "52314ccf388b",
     "lots": 2,
     "sellers": 2,
-    "p25": 5067.81358475,
-    "median": 5141.6109575,
-    "p75": 5215.40833025
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a1-s | Градиент (прямо с завода)",
-    "slug": "85c98e3f6aab",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 21697.87711375,
-    "median": 22560.974423500003,
-    "p75": 23424.071733250003
+    "p25": 131.42057,
+    "median": 133.309572,
+    "p75": 135.198574
   },
   {
     "category_id": 1906,
@@ -3259,21 +3259,33 @@
     "slug": "66b2887a0a94",
     "lots": 2,
     "sellers": 2,
-    "p25": 2030.581826,
-    "median": 2595.0654130000003,
-    "p75": 3159.549
+    "p25": 1995.7986687500002,
+    "median": 2571.8766415,
+    "p75": 3147.9546142500003
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a1-s | Поток информации (после полевых испытаний)",
-    "slug": "39d8f4d87b9b",
+    "label": "m4a1-s | Опустошитель (после полевых испытаний)",
+    "slug": "5eca631df8c1",
     "lots": 2,
     "sellers": 2,
-    "p25": 20779.0224035,
-    "median": 24287.169043,
-    "p75": 27795.315682499997
+    "p25": 1165.0206875,
+    "median": 1230.040947,
+    "p75": 1295.0612065
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a1-s | Помой меня пж (после полевых испытаний)",
+    "slug": "ad92395f5016",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 17.834878,
+    "median": 22.684216,
+    "p75": 27.533554
   },
   {
     "category_id": 1906,
@@ -3283,9 +3295,9 @@
     "slug": "c3aa2fdbfc67",
     "lots": 2,
     "sellers": 2,
-    "p25": 1864.5745415,
-    "median": 2536.379226,
-    "p75": 3208.1839105
+    "p25": 1848.383096,
+    "median": 2525.5849289999996,
+    "p75": 3202.786762
   },
   {
     "category_id": 1906,
@@ -3295,9 +3307,9 @@
     "slug": "4f2e2d96c113",
     "lots": 2,
     "sellers": 2,
-    "p25": 1036.0609467499999,
-    "median": 1446.0526475,
-    "p75": 1856.0443482499998
+    "p25": 1043.45234175,
+    "median": 1460.8354375,
+    "p75": 1878.2185332499998
   },
   {
     "category_id": 1906,
@@ -3307,9 +3319,9 @@
     "slug": "9c6c46c3b604",
     "lots": 2,
     "sellers": 2,
-    "p25": 1066.00702675,
-    "median": 1082.0095725,
-    "p75": 1098.01211825
+    "p25": 1071.46894125,
+    "median": 1092.9334015,
+    "p75": 1114.39786175
   },
   {
     "category_id": 1906,
@@ -3319,9 +3331,9 @@
     "slug": "a80ea88cc735",
     "lots": 2,
     "sellers": 2,
-    "p25": 2561.49755625,
-    "median": 2567.9309574999997,
-    "p75": 2574.36435875
+    "p25": 2489.94755625,
+    "median": 2496.2028515,
+    "p75": 2502.45814675
   },
   {
     "category_id": 1906,
@@ -3331,9 +3343,21 @@
     "slug": "5b30d64ac4f9",
     "lots": 2,
     "sellers": 2,
-    "p25": 3515.80249475,
-    "median": 3524.6349284999997,
-    "p75": 3533.46736225
+    "p25": 4007.941497,
+    "median": 4018.009878,
+    "p75": 4028.0782590000003
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a4 | Hellish (закаленное в боях)",
+    "slug": "561cb8696976",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 905.14231125,
+    "median": 907.4172095,
+    "p75": 909.69210775
   },
   {
     "category_id": 1906,
@@ -3343,9 +3367,9 @@
     "slug": "61fe24e582eb",
     "lots": 2,
     "sellers": 2,
-    "p25": 1042.9989815,
-    "median": 1055.142566,
-    "p75": 1067.2861505
+    "p25": 1011.4256614999999,
+    "median": 1034.093686,
+    "p75": 1056.7617105
   },
   {
     "category_id": 1906,
@@ -3355,9 +3379,21 @@
     "slug": "959f42f3c1b5",
     "lots": 2,
     "sellers": 2,
-    "p25": 329.98839499999997,
-    "median": 367.514327,
-    "p75": 405.04025900000005
+    "p25": 332.8278365,
+    "median": 369.407288,
+    "p75": 405.9867395
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "m4a4 | Зарница (после полевых испытаний)",
+    "slug": "96fe53daf9d3",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 80.68737300000001,
+    "median": 82.576375,
+    "p75": 84.46537699999999
   },
   {
     "category_id": 1906,
@@ -3375,37 +3411,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a4 | Император (после полевых испытаний)",
-    "slug": "51b08cadbc33",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 5485.984124,
-    "median": 5681.253503,
-    "p75": 5876.522882
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "m4a4 | Ликорис лучистый (закаленное в боях)",
     "slug": "1f47a13d2e91",
     "lots": 2,
     "sellers": 2,
-    "p25": 561.325051,
-    "median": 592.6501020000001,
-    "p75": 623.975153
+    "p25": 543.851782,
+    "median": 557.7035639999999,
+    "p75": 571.555346
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a4 | Мастер травли (закаленное в боях)",
-    "slug": "a555f5f4cc16",
+    "label": "m4a4 | Полимерный рожок (после полевых испытаний)",
+    "slug": "a6cd2c36a2e2",
     "lots": 2,
     "sellers": 2,
-    "p25": 79.60794274999999,
-    "median": 83.65580449999999,
-    "p75": 87.70366625
+    "p25": 11.543691500000001,
+    "median": 13.092943,
+    "p75": 14.642194499999999
   },
   {
     "category_id": 1906,
@@ -3423,18 +3447,6 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a4 | Рубитель (после полевых испытаний)",
-    "slug": "27c8444784ec",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 21.982586500000004,
-    "median": 27.557841000000003,
-    "p75": 33.1330955
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "m4a4 | Стальной каркас (после полевых испытаний)",
     "slug": "bace093346a9",
     "lots": 2,
@@ -3447,49 +3459,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "m4a4 | Темукау (закаленное в боях)",
-    "slug": "275415ca8cdf",
+    "label": "m4a4 | ТЕМУКАУ (после полевых испытаний)",
+    "slug": "1767c12c5bf6",
     "lots": 2,
     "sellers": 2,
-    "p25": 3034.376023,
-    "median": 3354.214022,
-    "p75": 3674.052021
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "m4a4 | 龍王 (после полевых испытаний)",
-    "slug": "d174376a89d8",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 1496.0030282500002,
-    "median": 1533.4796615,
-    "p75": 1570.9562947499999
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "mac-10 | Disco Tech (после полевых испытаний)",
-    "slug": "8c68fb044f00",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 567.6936862499999,
-    "median": 569.1185335,
-    "p75": 570.54338075
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "mac-10 | Palm (после полевых испытаний)",
-    "slug": "bb574e28fdfa",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 14.577698250000001,
-    "median": 14.583095499999999,
-    "p75": 14.58849275
+    "p25": 3737.22861475,
+    "median": 3912.3391034999995,
+    "p75": 4087.4495922499996
   },
   {
     "category_id": 1906,
@@ -3499,45 +3475,69 @@
     "slug": "c893b6aba0fe",
     "lots": 2,
     "sellers": 2,
-    "p25": 96.954379,
-    "median": 116.44888,
-    "p75": 135.943381
+    "p25": 94.20992875,
+    "median": 114.6192465,
+    "p75": 135.02856425
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "mac-10 | Саккаку (закаленное в боях)",
-    "slug": "d36aa35a2c9f",
+    "label": "mac-10 | Дискотехника (закаленное в боях)",
+    "slug": "0827ea6938fc",
     "lots": 2,
     "sellers": 2,
-    "p25": 55.32077425,
-    "median": 72.8615075,
-    "p75": 90.40224075
+    "p25": 501.08207775,
+    "median": 513.9596745,
+    "p75": 526.83727125
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "mag-7 | Зов монстра (после полевых испытаний)",
-    "slug": "cf7746b2ff3b",
+    "label": "mac-10 | Океанские мотивы (немного поношенное)",
+    "slug": "27ccef23aa01",
     "lots": 2,
     "sellers": 2,
-    "p25": 52.82244975,
-    "median": 63.999759499999996,
-    "p75": 75.17706924999999
+    "p25": 55.6230145,
+    "median": 60.512831,
+    "p75": 65.4026475
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "mp7 | Abyssal Apparition (немного поношенное)",
-    "slug": "1cfa3d510734",
+    "label": "mac-10 | Плотоядный (немного поношенное)",
+    "slug": "d7a655e5636d",
     "lots": 2,
     "sellers": 2,
-    "p25": 754.5402752499999,
-    "median": 757.5060085,
-    "p75": 760.47174175
+    "p25": 58.13268875,
+    "median": 61.063340499999995,
+    "p75": 63.99399225
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "mac-10 | Саккаку (поношенное)",
+    "slug": "5bffd1ee080e",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 55.320774,
+    "median": 56.670061000000004,
+    "p75": 58.019348
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "mag-7 | ПОНТ-7 (поношенное)",
+    "slug": "388d31579a67",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 61.7973525,
+    "median": 62.06721,
+    "p75": 62.3370675
   },
   {
     "category_id": 1906,
@@ -3547,9 +3547,9 @@
     "slug": "c66b55bd716f",
     "lots": 2,
     "sellers": 2,
-    "p25": 643.02708775,
-    "median": 656.9625255,
-    "p75": 670.89796325
+    "p25": 652.23192475,
+    "median": 661.1776985,
+    "p75": 670.1234722500001
   },
   {
     "category_id": 1906,
@@ -3559,21 +3559,9 @@
     "slug": "c62a8247df21",
     "lots": 2,
     "sellers": 2,
-    "p25": 1251.05906325,
-    "median": 1355.7637475000001,
-    "p75": 1460.46843175
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "mp7 | Кровавый спорт (закаленное в боях)",
-    "slug": "a5fa4da86abc",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 2032.802193,
-    "median": 2362.669215,
-    "p75": 2692.5362370000003
+    "p25": 1204.1038695,
+    "median": 1324.460285,
+    "p75": 1444.8167005
   },
   {
     "category_id": 1906,
@@ -3591,13 +3579,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "mp9 | Гипноз (прямо с завода)",
-    "slug": "1a073b55c7fb",
+    "label": "mp9 | Голова кругом (после полевых испытаний)",
+    "slug": "16f7041a832b",
     "lots": 2,
     "sellers": 2,
-    "p25": 1365.7815215,
-    "median": 1365.791734,
-    "p75": 1365.8019465
+    "p25": 3.3732177499999993,
+    "median": 4.0478615,
+    "p75": 4.72250525
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "mp9 | Звёздный защитник (после полевых испытаний)",
+    "slug": "72142147f372",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 5936.15921625,
+    "median": 5963.3797355,
+    "p75": 5990.600254749999
   },
   {
     "category_id": 1906,
@@ -3619,129 +3619,93 @@
     "slug": "25cbc6c34d98",
     "lots": 2,
     "sellers": 2,
-    "p25": 429.59119450000003,
-    "median": 464.500036,
-    "p75": 499.40887749999996
+    "p25": 416.244715,
+    "median": 452.004284,
+    "p75": 487.763853
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "mp9 | Рубиновый ядовитый дротик (после полевых испытаний)",
-    "slug": "070ef93e3767",
+    "label": "mp9 | Сосна (после полевых испытаний)",
+    "slug": "e3c7ce4308bc",
     "lots": 2,
     "sellers": 2,
-    "p25": 113.76919575,
-    "median": 124.99256650000001,
-    "p75": 136.21593725000002
+    "p25": 34.4068225,
+    "median": 66.115071,
+    "p75": 97.8233195
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "p2000 | Городская опасность (после полевых испытаний)",
-    "slug": "38b5e408f5c6",
+    "label": "mp9 | Утечка отходов (немного поношенное)",
+    "slug": "de15f033b896",
     "lots": 2,
     "sellers": 2,
-    "p25": 22.128309750000003,
-    "median": 22.6680245,
-    "p75": 23.20773925
+    "p25": 114.68940975,
+    "median": 178.6456215,
+    "p75": 242.60183325
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "p2000 | Хваткая лента (после полевых испытаний)",
-    "slug": "af7c778cfb9f",
+    "label": "nova | КАРАМЕЛЬНОЕ ЯБЛОКО (немного поношенное)",
+    "slug": "a054c6c34d75",
     "lots": 2,
     "sellers": 2,
-    "p25": 25.09674125,
-    "median": 29.6843175,
-    "p75": 34.271893750000004
+    "p25": 15.500611249999999,
+    "median": 16.968635499999998,
+    "p75": 18.436659749999997
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "p250 | Asiimov (закаленное в боях)",
-    "slug": "2f9f889cf786",
+    "label": "p250 | Franklin (после полевых испытаний)",
+    "slug": "114c3be90c56",
     "lots": 2,
     "sellers": 2,
-    "p25": 1156.30726075,
-    "median": 1159.2114665,
-    "p75": 1162.11567225
+    "p25": 151.78401225,
+    "median": 151.7894095,
+    "p75": 151.79480675000002
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "p250 | Muertos (после полевых испытаний)",
-    "slug": "5a16e59ea9eb",
+    "label": "p250 | Валентность (после полевых испытаний)",
+    "slug": "b346c3be7362",
     "lots": 2,
     "sellers": 2,
-    "p25": 1193.56728625,
-    "median": 1194.3809065,
-    "p75": 1195.19452675
+    "p25": 411.802444,
+    "median": 778.268839,
+    "p75": 1144.7352339999998
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "p250 | Red Tide (после полевых испытаний)",
-    "slug": "2364fe69b809",
+    "label": "p250 | Лучшее вино (закаленное в боях)",
+    "slug": "a584a6eff93e",
     "lots": 2,
     "sellers": 2,
-    "p25": 54.427545499999994,
-    "median": 58.855906,
-    "p75": 63.2842665
+    "p25": 71.51221975,
+    "median": 78.2586555,
+    "p75": 85.00509124999999
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "p250 | Картель (после полевых испытаний)",
-    "slug": "c9fed8c87406",
+    "label": "p250 | Пиксельный камуфляж «Металлический (прямо с завода)",
+    "slug": "5514bb1947cf",
     "lots": 2,
     "sellers": 2,
-    "p25": 905.27516325,
-    "median": 907.6079635,
-    "p75": 909.94076375
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "p250 | КАССЕТА (после полевых испытаний)",
-    "slug": "8669c175fdfb",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 17.929328,
-    "median": 18.587780000000002,
-    "p75": 19.246232
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "p250 | Киберпанцирь (после полевых испытаний)",
-    "slug": "9c8f5d8e5181",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 56.656568,
-    "median": 57.18279,
-    "p75": 57.709012
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "p250 | Северный лес (немного поношенное)",
-    "slug": "b07ba0a39f1b",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 21.58306925,
-    "median": 32.3718415,
-    "p75": 43.160613749999996
+    "p25": 26.4405035,
+    "median": 35.610130999999996,
+    "p75": 44.7797585
   },
   {
     "category_id": 1906,
@@ -3759,25 +3723,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "p250 | Франклин (после полевых испытаний)",
-    "slug": "7f49cdab6d35",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 200.23421625,
-    "median": 223.4419555,
-    "p75": 246.64969475
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "p250 | Франклин (прямо с завода)",
     "slug": "e4a14dd58d77",
     "lots": 2,
     "sellers": 2,
-    "p25": 508.359461,
-    "median": 662.735228,
-    "p75": 817.110995
+    "p25": 516.16792475,
+    "median": 667.9408705,
+    "p75": 819.71381625
   },
   {
     "category_id": 1906,
@@ -3787,9 +3739,33 @@
     "slug": "95748653c1f6",
     "lots": 2,
     "sellers": 2,
-    "p25": 41.74641875,
-    "median": 49.4195405,
-    "p75": 57.09266225
+    "p25": 43.8759995,
+    "median": 50.83926099999999,
+    "p75": 57.802522499999995
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "p90 | Прорыв в вентиляцию (закаленное в боях)",
+    "slug": "fd4cef537a29",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 49.92362524999999,
+    "median": 51.272912500000004,
+    "p75": 52.62219975000001
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "pp-bizon | RMX (после полевых испытаний)",
+    "slug": "2502f8289913",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 28.33503025,
+    "median": 29.6843175,
+    "p75": 31.03360475
   },
   {
     "category_id": 1906,
@@ -3807,7 +3783,19 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "pp-bizon | Чертёж объекта (немного поношенное)",
+    "label": "pp-bizon | Тепловые потоки (после полевых испытаний)",
+    "slug": "58799d59f8f1",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 6.3416495,
+    "median": 9.984725000000001,
+    "p75": 13.627800500000001
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "pp-bizon | ЧЕРТЁЖ ОБЪЕКТА (немного поношенное)",
     "slug": "ec6c80541507",
     "lots": 2,
     "sellers": 2,
@@ -3819,61 +3807,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "sawed-off | Сток (после полевых испытаний)",
+    "slug": "ecd98bf9d4ee",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 2.29378775,
+    "median": 2.4287165,
+    "p75": 2.5636452499999995
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "sawed-off | Стоп-сигнал (прямо с завода)",
     "slug": "4f8383ce120f",
     "lots": 2,
     "sellers": 2,
-    "p25": 15.573472249999998,
-    "median": 24.6703665,
-    "p75": 33.76726075
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "scar-20 | Короткая охра (после полевых испытаний)",
-    "slug": "f169ab6b59bc",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 3.52433775,
-    "median": 4.3501015,
-    "p75": 5.17586525
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "scar-20 | Цинк (после полевых испытаний)",
-    "slug": "f5cb22b99888",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 5.26221975,
-    "median": 7.825865499999999,
-    "p75": 10.38951125
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "sg 553 | Basket Halftone (после полевых испытаний)",
-    "slug": "2530354855e6",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 6.751833,
-    "median": 6.75723,
-    "p75": 6.762626999999999
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "sg 553 | КИБЕРСИЛА (после полевых испытаний)",
-    "slug": "c5be85e0b25a",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 14.205295249999999,
-    "median": 16.1050915,
-    "p75": 18.004887749999998
+    "p25": 16.0025455,
+    "median": 25.528512999999997,
+    "p75": 35.0544805
   },
   {
     "category_id": 1906,
@@ -3903,37 +3855,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "sg 553 | Темнокрыл (после полевых испытаний)",
-    "slug": "90f2ec1915d3",
+    "label": "ssg 08 | Пучина (закаленное в боях)",
+    "slug": "56b8d4436011",
     "lots": 2,
     "sellers": 2,
-    "p25": 62.19150125,
-    "median": 66.6476945,
-    "p75": 71.10388775
+    "p25": 67.19450125,
+    "median": 71.7820775,
+    "p75": 76.36965375
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "tec-9 | Удалённый доступ (закаленное в боях)",
-    "slug": "7cd92b35a69e",
+    "label": "tec-9 | Красный кварц (немного поношенное)",
+    "slug": "9cd1a5db28bc",
     "lots": 2,
     "sellers": 2,
-    "p25": 180.8044805,
-    "median": 199.694501,
-    "p75": 218.5845215
+    "p25": 28.54080625,
+    "median": 33.4196005,
+    "p75": 38.29839475
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "ump-45 | K.O. Factory (немного поношенное)",
-    "slug": "0b6f1c0b94e8",
+    "label": "tec-9 | Красный кварц (после полевых испытаний)",
+    "slug": "9371cf4043f9",
     "lots": 2,
     "sellers": 2,
-    "p25": 696.38329925,
-    "median": 698.1319755,
-    "p75": 699.88065175
+    "p25": 43.716904,
+    "median": 44.256619,
+    "p75": 44.796334
   },
   {
     "category_id": 1906,
@@ -3943,9 +3895,9 @@
     "slug": "b54245a058eb",
     "lots": 2,
     "sellers": 2,
-    "p25": 83.73610775,
-    "median": 115.41578949999999,
-    "p75": 147.09547124999997
+    "p25": 82.31638699999999,
+    "median": 114.469309,
+    "p75": 146.62223099999997
   },
   {
     "category_id": 1906,
@@ -3963,13 +3915,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "usp-s | Sleeping Potion (прямо с завода)",
-    "slug": "46b96c5513c5",
+    "label": "usp-s | Silent Shot с брелоком (закаленное в боях)",
+    "slug": "1135f2a1c181",
     "lots": 2,
     "sellers": 2,
-    "p25": 730.46134825,
-    "median": 746.8777675,
-    "p75": 763.29418675
+    "p25": 60.71792225,
+    "median": 62.0672095,
+    "p75": 63.41649674999999
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "usp-s | Sleeping Potion (после полевых испытаний)",
+    "slug": "c99c929d0c01",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 112.64928675,
+    "median": 113.0378815,
+    "p75": 113.42647625000001
   },
   {
     "category_id": 1906,
@@ -3979,9 +3943,21 @@
     "slug": "159eb45d355c",
     "lots": 2,
     "sellers": 2,
-    "p25": 38.017515,
-    "median": 39.723014,
-    "p75": 41.428513
+    "p25": 39.261557749999994,
+    "median": 40.8618125,
+    "p75": 42.462067250000004
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "usp-s | Бесшумный выстрел (поношенное)",
+    "slug": "3901556bb833",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 44.52647625,
+    "median": 45.8757635,
+    "p75": 47.225050749999994
   },
   {
     "category_id": 1906,
@@ -4011,37 +3987,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "usp-s | Лесные листья (после полевых испытаний)",
-    "slug": "156b94bdbf4f",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 18.892719,
-    "median": 25.911711,
-    "p75": 32.930703
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "usp-s | Неисправность (немного поношенное)",
     "slug": "1fbf10c7fd5f",
     "lots": 2,
     "sellers": 2,
-    "p25": 99.60304825,
-    "median": 113.7260555,
-    "p75": 127.84906275
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "usp-s | Неисправность (поношенное)",
-    "slug": "9725a05396ad",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 100.25880175,
-    "median": 114.1632245,
-    "p75": 128.06764725
+    "p25": 101.12504425,
+    "median": 114.74071950000001,
+    "p75": 128.35639475
   },
   {
     "category_id": 1906,
@@ -4059,6 +4011,18 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "usp-s | Поток информации (закаленное в боях)",
+    "slug": "4cac6f9b3aaf",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 3272.44506125,
+    "median": 3584.8886964999997,
+    "p75": 3897.33233175
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "usp-s | Предатель (после полевых испытаний)",
     "slug": "b767afe0941f",
     "lots": 2,
@@ -4071,13 +4035,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "usp-s | Тропический бриз (после полевых испытаний)",
-    "slug": "c16c1c637935",
+    "label": "xm1014 | Времена года (после полевых испытаний)",
+    "slug": "8d1005775878",
     "lots": 2,
     "sellers": 2,
-    "p25": 33.481212,
-    "median": 33.500102,
-    "p75": 33.518992000000004
+    "p25": 221.8228105,
+    "median": 227.759674,
+    "p75": 233.69653749999998
   },
   {
     "category_id": 1906,
@@ -4087,9 +4051,9 @@
     "slug": "a3e040e2aa64",
     "lots": 2,
     "sellers": 2,
-    "p25": 179.20604375,
-    "median": 194.67096750000002,
-    "p75": 210.13589125000001
+    "p25": 176.9767505,
+    "median": 192.105342,
+    "p75": 207.2339335
   },
   {
     "category_id": 1906,
@@ -4107,49 +4071,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "гидра | Emerald (после полевых испытаний)",
-    "slug": "a5ad3fe2871b",
+    "label": "кукри | Urban Masked (после полевых испытаний)",
+    "slug": "a379eca3d302",
     "lots": 2,
     "sellers": 2,
-    "p25": 3460.39482725,
-    "median": 3469.0863955,
-    "p75": 3477.7779637500003
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "керамбит | Автотроника (после полевых испытаний)",
-    "slug": "1a4a564e9b44",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 84465.376782,
-    "median": 84735.23421600001,
-    "p75": 85005.09165
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "коготь | Северный лес (закаленное в боях)",
-    "slug": "53c5380407cb",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 16116.250254499999,
-    "median": 16677.500285000002,
-    "p75": 17238.7503155
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "кукри | Пиксельный камуфляж «Лес (после полевых испытаний)",
-    "slug": "b1dde0f9df10",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 3663.68706725,
-    "median": 3732.3765784999996,
-    "p75": 3801.0660897499997
+    "p25": 4463.4824335,
+    "median": 4474.6950099999995,
+    "p75": 4485.9075864999995
   },
   {
     "category_id": 1906,
@@ -4162,18 +4090,6 @@
     "p25": 5963.84928725,
     "median": 5990.8350305,
     "p75": 6017.82077375
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "мотоциклетные | Транспорт (после полевых испытаний)",
-    "slug": "644d4ee03db1",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 3241.77954175,
-    "median": 3283.5594095,
-    "p75": 3325.33927725
   },
   {
     "category_id": 1906,
@@ -4203,30 +4119,6 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "наваха | Африканская сетка (после полевых испытаний)",
-    "slug": "2445df4f42a3",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 4317.718941,
-    "median": 4317.718941,
-    "p75": 4317.718941
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "наваха | Пиксельный камуфляж «Лес (поношенное)",
-    "slug": "fc2c9aca5475",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 5667.00610975,
-    "median": 5936.8635435,
-    "p75": 6206.72097725
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "наваха | Ультрафиолет (после полевых испытаний)",
     "slug": "863d8ad20652",
     "lots": 2,
@@ -4239,18 +4131,6 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "нож выживания | Африканская сетка (после полевых испытаний)",
-    "slug": "6149e7f3aaa0",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 4749.490835,
-    "median": 4965.376781999999,
-    "p75": 5181.262729
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "нож выживания | Городская маскировка (после полевых испытаний)",
     "slug": "0e7deb4691ad",
     "lots": 2,
@@ -4258,18 +4138,6 @@
     "p25": 6449.59266775,
     "median": 6638.492871500001,
     "p75": 6827.39307525
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "нож выживания | Пыльник (закаленное в боях)",
-    "slug": "2cf9b0a56fea",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 4161.00004575,
-    "median": 4393.1446335,
-    "p75": 4625.28922125
   },
   {
     "category_id": 1906,
@@ -4315,9 +4183,9 @@
     "slug": "69b85a0d47a1",
     "lots": 2,
     "sellers": 2,
-    "p25": 1173.635775,
-    "median": 1173.635775,
-    "p75": 1173.635775
+    "p25": 1135.776557,
+    "median": 1135.776557,
+    "p75": 1135.776557
   },
   {
     "category_id": 1906,
@@ -4327,9 +4195,9 @@
     "slug": "c3e259c5ba29",
     "lots": 2,
     "sellers": 2,
-    "p25": 1209.602033,
-    "median": 1209.602033,
-    "p75": 1209.602033
+    "p25": 1095.077897,
+    "median": 1095.077897,
+    "p75": 1095.077897
   },
   {
     "category_id": 1906,
@@ -4339,9 +4207,9 @@
     "slug": "6ee4fdea06ae",
     "lots": 2,
     "sellers": 2,
-    "p25": 656.857442,
-    "median": 656.857442,
-    "p75": 656.857442
+    "p25": 654.018001,
+    "median": 654.018001,
+    "p75": 654.018001
   },
   {
     "category_id": 1906,
@@ -4351,9 +4219,9 @@
     "slug": "17b065972c06",
     "lots": 2,
     "sellers": 2,
-    "p25": 1006.108733,
-    "median": 1006.108733,
-    "p75": 1006.108733
+    "p25": 984.339682,
+    "median": 984.339682,
+    "p75": 984.339682
   },
   {
     "category_id": 1906,
@@ -4363,9 +4231,9 @@
     "slug": "e23b8d677aff",
     "lots": 2,
     "sellers": 2,
-    "p25": 787.471746,
-    "median": 787.471746,
-    "p75": 787.471746
+    "p25": 778.953422,
+    "median": 778.953422,
+    "p75": 778.953422
   },
   {
     "category_id": 1906,
@@ -4375,9 +4243,9 @@
     "slug": "4aaf4e82ffdc",
     "lots": 2,
     "sellers": 2,
-    "p25": 775.1675,
-    "median": 775.1675,
-    "p75": 775.1675
+    "p25": 774.221019,
+    "median": 774.221019,
+    "p75": 774.221019
   },
   {
     "category_id": 1906,
@@ -4387,9 +4255,9 @@
     "slug": "f03cef0a1779",
     "lots": 2,
     "sellers": 2,
-    "p25": 982.446722,
-    "median": 982.446722,
-    "p75": 982.446722
+    "p25": 1010.131275,
+    "median": 1014.153817,
+    "p75": 1018.176359
   },
   {
     "category_id": 1906,
@@ -4399,9 +4267,9 @@
     "slug": "6f10b10c2855",
     "lots": 2,
     "sellers": 2,
-    "p25": 1008.948175,
-    "median": 1008.948175,
-    "p75": 1008.948175
+    "p25": 1027.877784,
+    "median": 1027.877784,
+    "p75": 1027.877784
   },
   {
     "category_id": 1906,
@@ -4411,9 +4279,9 @@
     "slug": "bb9fdcaf1e16",
     "lots": 2,
     "sellers": 2,
-    "p25": 1064.790522,
-    "median": 1064.790522,
-    "p75": 1064.790522
+    "p25": 1058.165159,
+    "median": 1058.165159,
+    "p75": 1058.165159
   },
   {
     "category_id": 1906,
@@ -4423,9 +4291,9 @@
     "slug": "cacc0fb90d01",
     "lots": 2,
     "sellers": 2,
-    "p25": 1199.190748,
-    "median": 1199.190748,
-    "p75": 1199.190748
+    "p25": 1195.404826,
+    "median": 1195.404826,
+    "p75": 1195.404826
   },
   {
     "category_id": 1906,
@@ -4435,21 +4303,9 @@
     "slug": "e04342a46ddd",
     "lots": 2,
     "sellers": 2,
-    "p25": 1238.942927,
-    "median": 1238.942927,
-    "p75": 1238.942927
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "прочее | SWAT (прямо с завода)",
-    "slug": "cba1e59e9d07",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 1200.8655804999999,
-    "median": 1268.329939,
-    "p75": 1335.7942975
+    "p25": 1214.334435,
+    "median": 1214.334435,
+    "p75": 1214.334435
   },
   {
     "category_id": 1906,
@@ -4459,9 +4315,9 @@
     "slug": "9c57c3d9943c",
     "lots": 2,
     "sellers": 2,
-    "p25": 671.054649,
-    "median": 671.054649,
-    "p75": 671.054649
+    "p25": 732.575879,
+    "median": 732.575879,
+    "p75": 732.575879
   },
   {
     "category_id": 1906,
@@ -4474,18 +4330,6 @@
     "p25": 725.004035,
     "median": 725.004035,
     "p75": 725.004035
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "прочее | Карманная AWP (прямо с завода)",
-    "slug": "9680c48d33a6",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 38.48167,
-    "median": 61.635438,
-    "p75": 84.78920600000001
   },
   {
     "category_id": 1906,
@@ -4507,9 +4351,9 @@
     "slug": "af7cc400a32d",
     "lots": 2,
     "sellers": 2,
-    "p25": 1065.737002,
-    "median": 1065.737002,
-    "p75": 1065.737002
+    "p25": 1060.05812,
+    "median": 1060.05812,
+    "p75": 1060.05812
   },
   {
     "category_id": 1906,
@@ -4519,9 +4363,9 @@
     "slug": "8c4caee5973c",
     "lots": 2,
     "sellers": 2,
-    "p25": 1888.228526,
-    "median": 1888.228526,
-    "p75": 1888.228526
+    "p25": 1878.763721,
+    "median": 1878.763721,
+    "p75": 1878.763721
   },
   {
     "category_id": 1906,
@@ -4531,9 +4375,9 @@
     "slug": "0fefc6e24878",
     "lots": 2,
     "sellers": 2,
-    "p25": 768.542137,
-    "median": 768.542137,
-    "p75": 768.542137
+    "p25": 753.398449,
+    "median": 753.398449,
+    "p75": 753.398449
   },
   {
     "category_id": 1906,
@@ -4543,9 +4387,9 @@
     "slug": "295ab05ca783",
     "lots": 2,
     "sellers": 2,
-    "p25": 1646.876007,
-    "median": 1646.876007,
-    "p75": 1646.876007
+    "p25": 1590.087179,
+    "median": 1590.087179,
+    "p75": 1590.087179
   },
   {
     "category_id": 1906,
@@ -4555,9 +4399,9 @@
     "slug": "1482c875c0ed",
     "lots": 2,
     "sellers": 2,
-    "p25": 1009.894655,
-    "median": 1009.894655,
-    "p75": 1009.894655
+    "p25": 943.6410225000001,
+    "median": 954.9987880000001,
+    "p75": 966.3565535
   },
   {
     "category_id": 1906,
@@ -4567,9 +4411,9 @@
     "slug": "3ed932fcde49",
     "lots": 2,
     "sellers": 2,
-    "p25": 646.446157,
-    "median": 646.446157,
-    "p75": 646.446157
+    "p25": 583.978446,
+    "median": 585.871407,
+    "p75": 587.764368
   },
   {
     "category_id": 1906,
@@ -4579,9 +4423,9 @@
     "slug": "96fcdd41f991",
     "lots": 2,
     "sellers": 2,
-    "p25": 545.172747,
-    "median": 545.172747,
-    "p75": 545.172747
+    "p25": 529.082579,
+    "median": 529.082579,
+    "p75": 529.082579
   },
   {
     "category_id": 1906,
@@ -4591,9 +4435,9 @@
     "slug": "2c639f9f64ad",
     "lots": 2,
     "sellers": 2,
-    "p25": 548.958669,
-    "median": 548.958669,
-    "p75": 548.958669
+    "p25": 538.54738425,
+    "median": 541.3868255,
+    "p75": 544.2262667499999
   },
   {
     "category_id": 1906,
@@ -4603,9 +4447,9 @@
     "slug": "849f2b60d648",
     "lots": 2,
     "sellers": 2,
-    "p25": 642.660235,
-    "median": 642.660235,
-    "p75": 642.660235
+    "p25": 614.265821,
+    "median": 614.265821,
+    "p75": 614.265821
   },
   {
     "category_id": 1906,
@@ -4615,9 +4459,9 @@
     "slug": "7521e6779817",
     "lots": 2,
     "sellers": 2,
-    "p25": 628.463028,
-    "median": 628.463028,
-    "p75": 628.463028
+    "p25": 617.105262,
+    "median": 617.105262,
+    "p75": 617.105262
   },
   {
     "category_id": 1906,
@@ -4639,9 +4483,9 @@
     "slug": "e7cb9522ab30",
     "lots": 2,
     "sellers": 2,
-    "p25": 760.023813,
-    "median": 760.023813,
-    "p75": 760.023813
+    "p25": 747.719566,
+    "median": 747.719566,
+    "p75": 747.719566
   },
   {
     "category_id": 1906,
@@ -4651,9 +4495,9 @@
     "slug": "3351d98ebb94",
     "lots": 2,
     "sellers": 2,
-    "p25": 1033.556667,
-    "median": 1033.556667,
-    "p75": 1033.556667
+    "p25": 978.6608,
+    "median": 978.6608,
+    "p75": 978.6608
   },
   {
     "category_id": 1906,
@@ -4675,9 +4519,9 @@
     "slug": "8f33ddf1046a",
     "lots": 2,
     "sellers": 2,
-    "p25": 471.347271,
-    "median": 471.347271,
-    "p75": 471.347271
+    "p25": 459.043025,
+    "median": 459.043025,
+    "p75": 459.043025
   },
   {
     "category_id": 1906,
@@ -4687,9 +4531,9 @@
     "slug": "ab7e37c50ebe",
     "lots": 2,
     "sellers": 2,
-    "p25": 626.570067,
-    "median": 626.570067,
-    "p75": 626.570067
+    "p25": 639.820794,
+    "median": 639.820794,
+    "p75": 639.820794
   },
   {
     "category_id": 1906,
@@ -4699,9 +4543,9 @@
     "slug": "b0d1993f76a1",
     "lots": 2,
     "sellers": 2,
-    "p25": 448.63174,
-    "median": 448.63174,
-    "p75": 448.63174
+    "p25": 449.57822,
+    "median": 449.57822,
+    "p75": 449.57822
   },
   {
     "category_id": 1906,
@@ -4711,9 +4555,9 @@
     "slug": "7dbd6e924f72",
     "lots": 2,
     "sellers": 2,
-    "p25": 1456.633434,
-    "median": 1456.633434,
-    "p75": 1456.633434
+    "p25": 1363.878348,
+    "median": 1363.878348,
+    "p75": 1363.878348
   },
   {
     "category_id": 1906,
@@ -4731,13 +4575,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "прочее | Феникс (не покрашено)",
+    "slug": "2621b70df750",
+    "lots": 2,
+    "sellers": 2,
+    "p25": 1659.6205195,
+    "median": 2563.6402239999998,
+    "p75": 3467.6599284999998
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "прочее | Элитный отряд ⚡ Ground Rebel (не покрашено)",
     "slug": "55784e9fd3e6",
     "lots": 2,
     "sellers": 2,
-    "p25": 1021.252421,
-    "median": 1021.252421,
-    "p75": 1021.252421
+    "p25": 966.1199337500001,
+    "median": 976.2945985,
+    "p75": 986.46926325
   },
   {
     "category_id": 1906,
@@ -4747,9 +4603,9 @@
     "slug": "89bb41ee4d8f",
     "lots": 2,
     "sellers": 2,
-    "p25": 861.297222,
-    "median": 861.297222,
-    "p75": 861.297222
+    "p25": 858.457781,
+    "median": 858.457781,
+    "p75": 858.457781
   },
   {
     "category_id": 1906,
@@ -4759,9 +4615,9 @@
     "slug": "2486c844fdb6",
     "lots": 2,
     "sellers": 2,
-    "p25": 631.302469,
-    "median": 631.302469,
-    "p75": 631.302469
+    "p25": 656.857442,
+    "median": 656.857442,
+    "p75": 656.857442
   },
   {
     "category_id": 1906,
@@ -4771,9 +4627,9 @@
     "slug": "c5d29ee79b38",
     "lots": 2,
     "sellers": 2,
-    "p25": 961.624151,
-    "median": 961.624151,
-    "p75": 961.624151
+    "p25": 915.246609,
+    "median": 915.246609,
+    "p75": 915.246609
   },
   {
     "category_id": 1906,
@@ -4807,9 +4663,9 @@
     "slug": "bb216d8e2be1",
     "lots": 2,
     "sellers": 2,
-    "p25": 303.04989850000004,
-    "median": 314.653768,
-    "p75": 326.2576375
+    "p25": 302.78004100000004,
+    "median": 314.114053,
+    "p75": 325.448065
   },
   {
     "category_id": 1906,
@@ -4831,9 +4687,9 @@
     "slug": "eebab7fc04f3",
     "lots": 2,
     "sellers": 2,
-    "p25": 4768.4753055,
-    "median": 4780.454277000001,
-    "p75": 4792.4332485
+    "p25": 4736.94246425,
+    "median": 4754.8448065,
+    "p75": 4772.747148750001
   },
   {
     "category_id": 1906,
@@ -4843,45 +4699,33 @@
     "slug": "10397f4d4cff",
     "lots": 2,
     "sellers": 2,
-    "p25": 3796.00086525,
-    "median": 3811.6013235,
-    "p75": 3827.20178175
+    "p25": 3835.556568,
+    "median": 3837.9717920000003,
+    "p75": 3840.3870159999997
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "тычковые ножи | РУЧНАЯ РОСПИСЬ (после полевых испытаний)",
-    "slug": "fb17cb85516a",
+    "label": "тычковые ножи | Автотроника (после полевых испытаний)",
+    "slug": "d824ae0395dd",
     "lots": 2,
     "sellers": 2,
-    "p25": 4581.82328375,
-    "median": 4763.6459365,
-    "p75": 4945.46858925
+    "p25": 5154.276986,
+    "median": 5235.234216,
+    "p75": 5316.191446
   },
   {
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "тычковые ножи | Черный глянец (поношенное)",
-    "slug": "029618cdad6f",
+    "label": "тычковые ножи | Ультрафиолет (после полевых испытаний)",
+    "slug": "ff1bdb35a0ef",
     "lots": 2,
     "sellers": 2,
-    "p25": 4074.84725025,
-    "median": 4155.8044805,
-    "p75": 4236.76171075
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "фальшион | Автотроника (после полевых испытаний)",
-    "slug": "b5cc1ee6d1ef",
-    "lots": 2,
-    "sellers": 2,
-    "p25": 7476.049389,
-    "median": 7504.0336050000005,
-    "p75": 7532.017821
+    "p25": 4182.79022375,
+    "median": 4587.5763745,
+    "p75": 4992.36252525
   },
   {
     "category_id": 1906,
@@ -4903,9 +4747,9 @@
     "slug": "02bd6b88a8af",
     "lots": 2,
     "sellers": 2,
-    "p25": 5520.6111505,
-    "median": 5644.073625,
-    "p75": 5767.5360995
+    "p25": 5723.004226,
+    "median": 5779.002342,
+    "p75": 5835.000458
   },
   {
     "category_id": 1906,
@@ -4935,13 +4779,37 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Бог червей 🟦 С 1х наклейками (после полевых испытаний)",
-    "slug": "3b58c595857c",
+    "label": "ak-47 | Зимняя зелень с 5 наклейками Sticker (после полевых испытаний)",
+    "slug": "f7b83cbbe643",
     "lots": 2,
     "sellers": 1,
-    "p25": 311.6853365,
-    "median": 315.733198,
-    "p75": 319.78105949999997
+    "p25": 118.73727075,
+    "median": 124.1344195,
+    "p75": 129.53156825
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "ak-47 | Неоновая революция 4 НАКЛЕЙКИ (после полевых испытаний)",
+    "slug": "b3d3853162eb",
+    "lots": 2,
+    "sellers": 1,
+    "p25": 10848.268838749998,
+    "median": 10902.240325499999,
+    "p75": 10956.211812250001
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "ak-47 | Сланец ✔️ Наклейки ✔️ Дешевле ТП ✔️ Без Трейд Бана (после полевых испытаний)",
+    "slug": "748a4ce011bb",
+    "lots": 2,
+    "sellers": 1,
+    "p25": 793.38085575,
+    "median": 1047.0468435,
+    "p75": 1300.7128312500001
   },
   {
     "category_id": 1906,
@@ -4959,30 +4827,6 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "awp | Красная линия ✔️ Наклейки ✔️ Дешевле ТП ✔️ Без Трейд Бана (после полевых испытаний)",
-    "slug": "1d46b3c075eb",
-    "lots": 2,
-    "sellers": 1,
-    "p25": 5154.276985750001,
-    "median": 6422.6069245,
-    "p75": 7690.936863250001
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "awp | Хроматическая аберрация (после полевых испытаний)",
-    "slug": "b520776dcd9f",
-    "lots": 2,
-    "sellers": 1,
-    "p25": 3062.50002525,
-    "median": 3075.0000915,
-    "p75": 3087.50015775
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
     "label": "cz75-auto | Штамп с 1 наклейкой (после полевых испытаний)",
     "slug": "1ebdc89c5d2f",
     "lots": 2,
@@ -4995,13 +4839,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "desert eagle | дигл с красивыми наклейками которые переливаются при солнечном свете (немного поношенное)",
-    "slug": "5043558e3b3e",
+    "label": "desert eagle | Механо-пушка (закаленное в боях)",
+    "slug": "445e2fab7a56",
     "lots": 2,
     "sellers": 1,
-    "p25": 329.2260695,
-    "median": 334.62321799999995,
-    "p75": 340.02036649999997
+    "p25": 477.68570800000003,
+    "median": 480.371599,
+    "p75": 483.05749000000003
   },
   {
     "category_id": 1906,
@@ -5083,9 +4927,21 @@
     "slug": "3b083580aef6",
     "lots": 2,
     "sellers": 1,
-    "p25": 6993.61446025,
-    "median": 7163.2576375,
-    "p75": 7332.90081475
+    "p25": 6943.118737,
+    "median": 7054.882892,
+    "p75": 7166.647047
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
+    "label": "mp9 | Песчаная штриховка 1 НАКЛЕЙКА (после полевых испытаний)",
+    "slug": "f182d245bbdc",
+    "lots": 2,
+    "sellers": 1,
+    "p25": 10.794297,
+    "median": 10.794297,
+    "p75": 10.794297
   },
   {
     "category_id": 1906,
@@ -5115,6 +4971,18 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "ssg 08 | Горячечные грёзы (немного поношенное)",
+    "slug": "a5eeb8ca8eaf",
+    "lots": 2,
+    "sellers": 1,
+    "p25": 133.5794295,
+    "median": 137.627291,
+    "p75": 141.6751525
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "tec-9 | Снежная мгла (после полевых испытаний)",
     "slug": "a206d1bb4c13",
     "lots": 2,
@@ -5127,13 +4995,13 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
-    "label": "usp-s | Горный камуфляж 🟦 С 1х наклейками (после полевых испытаний)",
-    "slug": "f8730269368d",
+    "label": "usp-s | ПК-ЗЛН (поношенное)",
+    "slug": "97faf5f94e2b",
     "lots": 2,
     "sellers": 1,
-    "p25": 53.971487,
-    "median": 53.971487,
-    "p75": 53.971487
+    "p25": 42.907332,
+    "median": 44.796334,
+    "p75": 46.68533599999999
   },
   {
     "category_id": 1906,
@@ -5158,18 +5026,6 @@
     "p25": 982.0112015,
     "median": 1100.478615,
     "p75": 1218.9460285
-  },
-  {
-    "category_id": 1906,
-    "game": "Counter-Strike 2",
-    "section": "Skins",
-    "label": "прочее | NSWC SEAL 🧊 Нашивки: 2 шт. 🧊 НИЖЕ ТП (не покрашено)",
-    "slug": "9a8fcb99fec7",
-    "lots": 2,
-    "sellers": 1,
-    "p25": 1482.06782075,
-    "median": 1512.0759675,
-    "p75": 1542.08411425
   },
   {
     "category_id": 1906,
@@ -5223,13 +5079,25 @@
     "category_id": 1906,
     "game": "Counter-Strike 2",
     "section": "Skins",
+    "label": "прочее | Сабля】💚 за теров🔥 ☑️ 【ВЫДАЧА СРАЗУ (прямо с завода)",
+    "slug": "7c0c04aa19ed",
+    "lots": 2,
+    "sellers": 1,
+    "p25": 963.39103875,
+    "median": 976.8839105,
+    "p75": 990.3767822499999
+  },
+  {
+    "category_id": 1906,
+    "game": "Counter-Strike 2",
+    "section": "Skins",
     "label": "прочее | Сабля🈴♋❤️‍🔥✅️АВТОВЫДАЧА 24/7 (исключительное)",
     "slug": "05565ffb8cb6",
     "lots": 2,
     "sellers": 1,
-    "p25": 661.1507125,
-    "median": 728.615071,
-    "p75": 796.0794295
+    "p25": 685.4378815,
+    "median": 777.1894090000001,
+    "p75": 868.9409365
   },
   {
     "category_id": 1906,
@@ -5249,11 +5117,11 @@
     "section": "Gems",
     "label": "80 гемов",
     "slug": "ad9d7ca4a8ec",
-    "lots": 186,
-    "sellers": 145,
-    "p25": 443.18080425,
-    "median": 548.999633,
-    "p75": 599.255317
+    "lots": 184,
+    "sellers": 147,
+    "p25": 448.49831975000006,
+    "median": 546.6180245,
+    "p75": 594.6264309999999
   },
   {
     "category_id": 967,
@@ -5261,10 +5129,10 @@
     "section": "Gems",
     "label": "170 гемов",
     "slug": "2f82dedd175a",
-    "lots": 178,
-    "sellers": 144,
-    "p25": 884.3847250000001,
-    "median": 1049.781446,
+    "lots": 182,
+    "sellers": 148,
+    "p25": 871.58859475,
+    "median": 1044.801018,
     "p75": 1157.206303
   },
   {
@@ -5273,23 +5141,11 @@
     "section": "Gems",
     "label": "360 гемов",
     "slug": "cc7090b4859a",
-    "lots": 172,
-    "sellers": 138,
-    "p25": 1876.033318,
-    "median": 2086.6171894999998,
-    "p75": 2314.1724995
-  },
-  {
-    "category_id": 967,
-    "game": "Brawl Stars",
-    "section": "Gems",
-    "label": "950 гемов",
-    "slug": "746932ca2151",
-    "lots": 167,
-    "sellers": 136,
-    "p25": 4532.86668,
-    "median": 5107.520163,
-    "p75": 5640.553684
+    "lots": 179,
+    "sellers": 143,
+    "p25": 1764.0733195,
+    "median": 2055.487696,
+    "p75": 2304.623218
   },
   {
     "category_id": 967,
@@ -5297,11 +5153,23 @@
     "section": "Gems",
     "label": "30 гемов",
     "slug": "36207a321000",
-    "lots": 163,
+    "lots": 169,
+    "sellers": 141,
+    "p25": 200.582426,
+    "median": 239.077026,
+    "p75": 274.949084
+  },
+  {
+    "category_id": 967,
+    "game": "Brawl Stars",
+    "section": "Gems",
+    "label": "950 гемов",
+    "slug": "746932ca2151",
+    "lots": 169,
     "sellers": 138,
-    "p25": 199.26659899999999,
-    "median": 241.084646,
-    "p75": 275.43885650000004
+    "p25": 4339.523636,
+    "median": 5059.052138,
+    "p75": 5630.462322
   },
   {
     "category_id": 967,
@@ -5309,10 +5177,10 @@
     "section": "Gems",
     "label": "2000 гемов",
     "slug": "85dbc3e75925",
-    "lots": 161,
-    "sellers": 130,
-    "p25": 8854.493279,
-    "median": 10029.121293,
+    "lots": 159,
+    "sellers": 129,
+    "p25": 7955.7933335,
+    "median": 9950.000407,
     "p75": 11089.893738
   },
   {
@@ -5322,10 +5190,10 @@
     "label": "200 гемов",
     "slug": "813edaeb5c6b",
     "lots": 93,
-    "sellers": 82,
-    "p25": 1041.485673,
-    "median": 1204.276986,
-    "p75": 1350.07402
+    "sellers": 84,
+    "p25": 1044.806517,
+    "median": 1188.990916,
+    "p75": 1352.749491
   },
   {
     "category_id": 967,
@@ -5334,9 +5202,9 @@
     "label": "110 гемов",
     "slug": "bd67c0d42d1d",
     "lots": 88,
-    "sellers": 81,
-    "p25": 658.6429977500001,
-    "median": 723.253939,
+    "sellers": 82,
+    "p25": 612.25079125,
+    "median": 715.8495545000001,
     "p75": 800.3767822499999
   },
   {
@@ -5345,11 +5213,11 @@
     "section": "Gems",
     "label": "4000 гемов",
     "slug": "8dd92200b549",
-    "lots": 80,
-    "sellers": 73,
-    "p25": 18212.19837025,
-    "median": 19507.6319755,
-    "p75": 21995.92668
+    "lots": 81,
+    "sellers": 76,
+    "p25": 17708.997556,
+    "median": 19383.910387,
+    "p75": 22057.316475
   },
   {
     "category_id": 967,
@@ -5357,11 +5225,11 @@
     "section": "Gems",
     "label": "250 гемов",
     "slug": "c3e86c803a78",
-    "lots": 76,
-    "sellers": 70,
-    "p25": 1406.1315867499998,
-    "median": 1539.465214,
-    "p75": 1660.615515
+    "lots": 79,
+    "sellers": 74,
+    "p25": 1346.4927495,
+    "median": 1533.298352,
+    "p75": 1671.536529
   },
   {
     "category_id": 967,
@@ -5369,11 +5237,11 @@
     "section": "Gems",
     "label": "530 гемов",
     "slug": "a8f3ea606608",
-    "lots": 74,
-    "sellers": 67,
-    "p25": 2603.714182,
-    "median": 3015.289063,
-    "p75": 3314.29646625
+    "lots": 78,
+    "sellers": 70,
+    "p25": 2409.59344775,
+    "median": 2980.108228,
+    "p75": 3299.389002
   },
   {
     "category_id": 967,
@@ -5381,11 +5249,11 @@
     "section": "Gems",
     "label": "720 гемов",
     "slug": "40a80a3c495a",
-    "lots": 72,
-    "sellers": 68,
-    "p25": 3492.89614275,
-    "median": 3956.9192875,
-    "p75": 4388.479918749999
+    "lots": 76,
+    "sellers": 71,
+    "p25": 3404.1152079999997,
+    "median": 3853.320756,
+    "p75": 4284.2566195
   },
   {
     "category_id": 967,
@@ -5393,11 +5261,11 @@
     "section": "Gems",
     "label": "1310 гемов",
     "slug": "b1ad870aaddd",
-    "lots": 64,
-    "sellers": 60,
-    "p25": 6515.833366500001,
-    "median": 6928.716904,
-    "p75": 7448.245767
+    "lots": 65,
+    "sellers": 62,
+    "p25": 6371.00563,
+    "median": 6816.922607,
+    "p75": 7368.635438
   },
   {
     "category_id": 967,
@@ -5405,11 +5273,11 @@
     "section": "Gems",
     "label": "90 гемов",
     "slug": "5c9dd7d2dba8",
-    "lots": 30,
-    "sellers": 24,
-    "p25": 114.99277975,
-    "median": 121.852485,
-    "p75": 138.40496950000002
+    "lots": 34,
+    "sellers": 27,
+    "p25": 104.610428,
+    "median": 120.977597,
+    "p75": 136.857757
   },
   {
     "category_id": 967,
@@ -5418,22 +5286,10 @@
     "label": "150 гемов",
     "slug": "8b3e328b6212",
     "lots": 28,
-    "sellers": 22,
-    "p25": 503.968904,
+    "sellers": 23,
+    "p25": 501.0921505,
     "median": 531.3505605,
-    "p75": 582.5547817500001
-  },
-  {
-    "category_id": 967,
-    "game": "Brawl Stars",
-    "section": "Gems",
-    "label": "180 гемов",
-    "slug": "0f94f371c108",
-    "lots": 13,
-    "sellers": 12,
-    "p25": 221.797875,
-    "median": 228.999593,
-    "p75": 242.688762
+    "p75": 561.826008
   },
   {
     "category_id": 967,
@@ -5441,11 +5297,23 @@
     "section": "Gems",
     "label": "300 гемов",
     "slug": "f3fa452f1081",
-    "lots": 13,
-    "sellers": 12,
+    "lots": 17,
+    "sellers": 16,
     "p25": 899.999633,
-    "median": 1054.704684,
+    "median": 1044.806517,
     "p75": 1099.796334
+  },
+  {
+    "category_id": 967,
+    "game": "Brawl Stars",
+    "section": "Gems",
+    "label": "180 гемов",
+    "slug": "0f94f371c108",
+    "lots": 17,
+    "sellers": 15,
+    "p25": 221.797875,
+    "median": 228.999593,
+    "p75": 289.301576
   },
   {
     "category_id": 967,
@@ -5453,23 +5321,11 @@
     "section": "Gems",
     "label": "140 гемов",
     "slug": "6f94971bc67c",
-    "lots": 9,
-    "sellers": 9,
-    "p25": 708.286436,
-    "median": 743.121385,
-    "p75": 769.857434
-  },
-  {
-    "category_id": 967,
-    "game": "Brawl Stars",
-    "section": "Gems",
-    "label": "100 гемов",
-    "slug": "6311237ae8dc",
-    "lots": 9,
-    "sellers": 7,
-    "p25": 241.746232,
-    "median": 249.000489,
-    "p75": 359.698293
+    "lots": 12,
+    "sellers": 12,
+    "p25": 682.47751525,
+    "median": 718.6432179999999,
+    "p75": 763.83497075
   },
   {
     "category_id": 967,
@@ -5477,35 +5333,11 @@
     "section": "Gems",
     "label": "160 гемов",
     "slug": "1664b2498df1",
-    "lots": 7,
-    "sellers": 7,
-    "p25": 815.3220345,
-    "median": 842.202037,
-    "p75": 871.7625875
-  },
-  {
-    "category_id": 967,
-    "game": "Brawl Stars",
-    "section": "Gems",
-    "label": "50 гемов",
-    "slug": "e9ca199286ad",
-    "lots": 7,
-    "sellers": 7,
-    "p25": 195.196855,
-    "median": 228.999593,
-    "p75": 228.999593
-  },
-  {
-    "category_id": 967,
-    "game": "Brawl Stars",
-    "section": "Gems",
-    "label": "60 гемов",
-    "slug": "c6441cae6d67",
-    "lots": 7,
-    "sellers": 7,
-    "p25": 313.7943365,
-    "median": 345.797963,
-    "p75": 422.71209050000004
+    "lots": 11,
+    "sellers": 11,
+    "p25": 812.309572,
+    "median": 836.256538,
+    "p75": 873.870897
   },
   {
     "category_id": 967,
@@ -5513,23 +5345,11 @@
     "section": "Gems",
     "label": "6000 гемов",
     "slug": "cefaacbfc06e",
-    "lots": 7,
-    "sellers": 7,
-    "p25": 35582.6978615,
-    "median": 37348.364236,
-    "p75": 39004.357937
-  },
-  {
-    "category_id": 967,
-    "game": "Brawl Stars",
-    "section": "Gems",
-    "label": "190 гемов",
-    "slug": "253482a51a13",
-    "lots": 6,
-    "sellers": 6,
-    "p25": 576.50083575,
-    "median": 608.999572,
-    "p75": 649.6582175
+    "lots": 10,
+    "sellers": 10,
+    "p25": 34911.891971,
+    "median": 36507.379673999996,
+    "p75": 38910.009925750004
   },
   {
     "category_id": 967,
@@ -5537,11 +5357,59 @@
     "section": "Gems",
     "label": "1 гемов",
     "slug": "816e2a4af161",
-    "lots": 6,
-    "sellers": 5,
-    "p25": 557.07441325,
-    "median": 678.101576,
-    "p75": 2147.1856365000003
+    "lots": 9,
+    "sellers": 8,
+    "p25": 578.603152,
+    "median": 1253.640162,
+    "p75": 2074.215886
+  },
+  {
+    "category_id": 967,
+    "game": "Brawl Stars",
+    "section": "Gems",
+    "label": "50 гемов",
+    "slug": "e9ca199286ad",
+    "lots": 8,
+    "sellers": 8,
+    "p25": 198.85397899999998,
+    "median": 228.999593,
+    "p75": 233.113931
+  },
+  {
+    "category_id": 967,
+    "game": "Brawl Stars",
+    "section": "Gems",
+    "label": "60 гемов",
+    "slug": "c6441cae6d67",
+    "lots": 8,
+    "sellers": 8,
+    "p25": 318.02095725,
+    "median": 353.6998705,
+    "p75": 436.78136425
+  },
+  {
+    "category_id": 967,
+    "game": "Brawl Stars",
+    "section": "Gems",
+    "label": "190 гемов",
+    "slug": "253482a51a13",
+    "lots": 7,
+    "sellers": 7,
+    "p25": 543.5009984999999,
+    "median": 598.999674,
+    "p75": 639.438635
+  },
+  {
+    "category_id": 967,
+    "game": "Brawl Stars",
+    "section": "Gems",
+    "label": "100 гемов",
+    "slug": "6311237ae8dc",
+    "lots": 7,
+    "sellers": 6,
+    "p25": 241.51991950000001,
+    "median": 249.000489,
+    "p75": 448.4672505
   },
   {
     "category_id": 967,
@@ -5549,11 +5417,11 @@
     "section": "Gems",
     "label": "120 гемов",
     "slug": "890ff55e1cd3",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 628.999919,
-    "median": 637.874175,
-    "p75": 644.999756
+    "lots": 6,
+    "sellers": 6,
+    "p25": 621.49958225,
+    "median": 633.437047,
+    "p75": 643.21836075
   },
   {
     "category_id": 967,
@@ -5561,23 +5429,11 @@
     "section": "Gems",
     "label": "95 гемов",
     "slug": "5f69803f0f8e",
-    "lots": 5,
-    "sellers": 5,
-    "p25": 412.423625,
-    "median": 439.918534,
-    "p75": 445.871731
-  },
-  {
-    "category_id": 967,
-    "game": "Brawl Stars",
-    "section": "Gems",
-    "label": "350 гемов",
-    "slug": "4af9d9bdc343",
-    "lots": 5,
-    "sellers": 4,
-    "p25": 653.821561,
-    "median": 653.821561,
-    "p75": 698.999756
+    "lots": 6,
+    "sellers": 6,
+    "p25": 419.29735225,
+    "median": 442.89513250000005,
+    "p75": 448.96985724999996
   },
   {
     "category_id": 967,
@@ -5589,7 +5445,19 @@
     "sellers": 4,
     "p25": 1720.2489685,
     "median": 1989.3109144999999,
-    "p75": 9636.965102
+    "p75": 2104.570565
+  },
+  {
+    "category_id": 967,
+    "game": "Brawl Stars",
+    "section": "Gems",
+    "label": "350 гемов",
+    "slug": "4af9d9bdc343",
+    "lots": 4,
+    "sellers": 3,
+    "p25": 653.821561,
+    "median": 676.4106585,
+    "p75": 774.24974575
   },
   {
     "category_id": 967,
@@ -5664,16 +5532,28 @@
     "p75": 2850.2156824999997
   },
   {
+    "category_id": 967,
+    "game": "Brawl Stars",
+    "section": "Gems",
+    "label": "680 гемов",
+    "slug": "bec839d66948",
+    "lots": 2,
+    "sellers": 1,
+    "p25": 1484.725051,
+    "median": 1484.725051,
+    "p75": 1484.725051
+  },
+  {
     "category_id": 972,
     "game": "Clash of Clans",
     "section": "Gems",
     "label": "500 гемов",
     "slug": "2409c8923b25",
-    "lots": 208,
-    "sellers": 180,
-    "p25": 437.43876800000004,
-    "median": 549.898167,
-    "p75": 590.37928725
+    "lots": 205,
+    "sellers": 176,
+    "p25": 445.406517,
+    "median": 549.672994,
+    "p75": 597.889923
   },
   {
     "category_id": 972,
@@ -5681,11 +5561,11 @@
     "section": "Gems",
     "label": "1200 гемов",
     "slug": "54c84426b48d",
-    "lots": 202,
-    "sellers": 179,
-    "p25": 891.30860775,
-    "median": 1060.772444,
-    "p75": 1157.206303
+    "lots": 200,
+    "sellers": 177,
+    "p25": 895.2307115,
+    "median": 1047.0751,
+    "p75": 1173.41043775
   },
   {
     "category_id": 972,
@@ -5693,23 +5573,11 @@
     "section": "Gems",
     "label": "2500 гемов",
     "slug": "2d4055f80869",
-    "lots": 198,
-    "sellers": 171,
-    "p25": 1567.9029225000002,
-    "median": 2060.958925,
-    "p75": 2265.3004475000002
-  },
-  {
-    "category_id": 972,
-    "game": "Clash of Clans",
-    "section": "Gems",
-    "label": "6500 гемов",
-    "slug": "6dceba35461a",
-    "lots": 185,
-    "sellers": 166,
-    "p25": 4289.205703,
-    "median": 5110.488513,
-    "p75": 5498.98167
+    "lots": 199,
+    "sellers": 170,
+    "p25": 1763.8362315,
+    "median": 2069.893686,
+    "p75": 2277.985822
   },
   {
     "category_id": 972,
@@ -5717,11 +5585,23 @@
     "section": "Gems",
     "label": "80 гемов",
     "slug": "ad9d7ca4a8ec",
-    "lots": 185,
-    "sellers": 160,
-    "p25": 103.184229,
-    "median": 125.376782,
-    "p75": 164.96945
+    "lots": 190,
+    "sellers": 163,
+    "p25": 99.45018350000001,
+    "median": 125.370399,
+    "p75": 167.81180225
+  },
+  {
+    "category_id": 972,
+    "game": "Clash of Clans",
+    "section": "Gems",
+    "label": "6500 гемов",
+    "slug": "6dceba35461a",
+    "lots": 188,
+    "sellers": 165,
+    "p25": 4535.3239,
+    "median": 5110.741497,
+    "p75": 5605.120540000001
   },
   {
     "category_id": 972,
@@ -5729,35 +5609,11 @@
     "section": "Gems",
     "label": "14000 гемов",
     "slug": "7f3cf5e59ee8",
-    "lots": 179,
-    "sellers": 157,
-    "p25": 8850.5292,
-    "median": 10029.121293,
+    "lots": 177,
+    "sellers": 153,
+    "p25": 9161.216566,
+    "median": 10118.126273,
     "p75": 11089.893738
-  },
-  {
-    "category_id": 972,
-    "game": "Clash of Clans",
-    "section": "Gems",
-    "label": "3700 гемов",
-    "slug": "cfce698abbed",
-    "lots": 104,
-    "sellers": 99,
-    "p25": 1735.809455,
-    "median": 2893.015758,
-    "p75": 3242.5460285
-  },
-  {
-    "category_id": 972,
-    "game": "Clash of Clans",
-    "section": "Gems",
-    "label": "160 гемов",
-    "slug": "1664b2498df1",
-    "lots": 96,
-    "sellers": 88,
-    "p25": 180.91649675,
-    "median": 224.491769,
-    "p75": 284.22677350000004
   },
   {
     "category_id": 972,
@@ -5765,35 +5621,35 @@
     "section": "Gems",
     "label": "1700 гемов",
     "slug": "d32e79a94244",
-    "lots": 90,
-    "sellers": 88,
-    "p25": 1277.076904,
-    "median": 1539.3996255,
-    "p75": 1686.86927125
+    "lots": 97,
+    "sellers": 95,
+    "p25": 1319.755601,
+    "median": 1539.714868,
+    "p75": 1687.527655
   },
   {
     "category_id": 972,
     "game": "Clash of Clans",
     "section": "Gems",
-    "label": "28000 гемов",
-    "slug": "3cacc3cc4e9f",
-    "lots": 87,
-    "sellers": 79,
-    "p25": 10752.375232499999,
-    "median": 19286.771717,
-    "p75": 21433.6182205
+    "label": "160 гемов",
+    "slug": "1664b2498df1",
+    "lots": 97,
+    "sellers": 90,
+    "p25": 186.965377,
+    "median": 225.260285,
+    "p75": 282.856619
   },
   {
     "category_id": 972,
     "game": "Clash of Clans",
     "section": "Gems",
-    "label": "240 гемов",
-    "slug": "33a2de79f205",
-    "lots": 86,
-    "sellers": 83,
-    "p25": 269.450102,
-    "median": 321.61079,
-    "p75": 356.35215925
+    "label": "3700 гемов",
+    "slug": "cfce698abbed",
+    "lots": 96,
+    "sellers": 91,
+    "p25": 2308.35504,
+    "median": 3024.4294705,
+    "p75": 3250.184114
   },
   {
     "category_id": 972,
@@ -5801,11 +5657,35 @@
     "section": "Gems",
     "label": "9000 гемов",
     "slug": "9e2c42c13c4a",
-    "lots": 84,
-    "sellers": 78,
-    "p25": 5689.5976565,
-    "median": 6750.5629690000005,
-    "p75": 7286.1507125
+    "lots": 89,
+    "sellers": 82,
+    "p25": 5786.031515,
+    "median": 6750.370101,
+    "p75": 7232.539394
+  },
+  {
+    "category_id": 972,
+    "game": "Clash of Clans",
+    "section": "Gems",
+    "label": "240 гемов",
+    "slug": "33a2de79f205",
+    "lots": 85,
+    "sellers": 83,
+    "p25": 281.82831,
+    "median": 328.839104,
+    "p75": 355.585051
+  },
+  {
+    "category_id": 972,
+    "game": "Clash of Clans",
+    "section": "Gems",
+    "label": "28000 гемов",
+    "slug": "3cacc3cc4e9f",
+    "lots": 83,
+    "sellers": 74,
+    "p25": 15766.630064500001,
+    "median": 19466.395112,
+    "p75": 21826.5406895
   },
   {
     "category_id": 972,
@@ -5813,11 +5693,23 @@
     "section": "Gems",
     "label": "10000 гемов",
     "slug": "7d8dc909b71c",
-    "lots": 70,
-    "sellers": 65,
-    "p25": 5281.808233,
-    "median": 7714.708687,
-    "p75": 8283.186283750001
+    "lots": 75,
+    "sellers": 69,
+    "p25": 6009.0453245,
+    "median": 7714.515819,
+    "p75": 8257.873601
+  },
+  {
+    "category_id": 972,
+    "game": "Clash of Clans",
+    "section": "Gems",
+    "label": "1000 гемов",
+    "slug": "d9cebbe72d14",
+    "lots": 10,
+    "sellers": 9,
+    "p25": 515.5117182500001,
+    "median": 553.538493,
+    "p75": 610.68123625
   },
   {
     "category_id": 972,
@@ -5835,25 +5727,25 @@
     "category_id": 972,
     "game": "Clash of Clans",
     "section": "Gems",
-    "label": "1000 гемов",
-    "slug": "d9cebbe72d14",
-    "lots": 7,
-    "sellers": 7,
-    "p25": 549.4489,
-    "median": 557.178819,
-    "p75": 599.9940405
+    "label": "2000 гемов",
+    "slug": "85dbc3e75925",
+    "lots": 9,
+    "sellers": 8,
+    "p25": 997.126098,
+    "median": 1108.989374,
+    "p75": 1113.268839
   },
   {
     "category_id": 972,
     "game": "Clash of Clans",
     "section": "Gems",
-    "label": "2000 гемов",
-    "slug": "85dbc3e75925",
-    "lots": 6,
+    "label": "200 гемов",
+    "slug": "813edaeb5c6b",
+    "lots": 7,
     "sellers": 6,
-    "p25": 1040.23105025,
-    "median": 1109.8918355,
-    "p75": 1112.6502034999999
+    "p25": 215.802097,
+    "median": 241.955193,
+    "p75": 329.933401
   },
   {
     "category_id": 972,
@@ -5863,21 +5755,9 @@
     "slug": "92ea29c0fc27",
     "lots": 5,
     "sellers": 5,
-    "p25": 1735.809455,
-    "median": 1793.66977,
-    "p75": 1912.699796
-  },
-  {
-    "category_id": 972,
-    "game": "Clash of Clans",
-    "section": "Gems",
-    "label": "200 гемов",
-    "slug": "813edaeb5c6b",
-    "lots": 4,
-    "sellers": 4,
-    "p25": 239.32671,
-    "median": 285.9470465,
-    "p75": 343.8880335
+    "p25": 1793.66977,
+    "median": 1912.699796,
+    "p75": 1986.791976
   },
   {
     "category_id": 972,
@@ -5919,13 +5799,13 @@
     "category_id": 972,
     "game": "Clash of Clans",
     "section": "Gems",
-    "label": "42000 гемов",
-    "slug": "31f76550a469",
-    "lots": 3,
+    "label": "10 гемов",
+    "slug": "21b30b1b0770",
+    "lots": 2,
     "sellers": 2,
-    "p25": 25654.5056945,
-    "median": 47459.72422,
-    "p75": 67125.098474
+    "p25": 33.934931,
+    "median": 58.202652,
+    "p75": 82.47037300000001
   },
   {
     "category_id": 972,
@@ -5943,13 +5823,13 @@
     "category_id": 972,
     "game": "Clash of Clans",
     "section": "Gems",
-    "label": "15000 гемов",
-    "slug": "072e53d728cb",
+    "label": "10200 гемов",
+    "slug": "dd1444da90c7",
     "lots": 2,
     "sellers": 2,
-    "p25": 9598.59305475,
-    "median": 9698.4510385,
-    "p75": 9798.30902225
+    "p25": 7355.087315500001,
+    "median": 7561.498460000001,
+    "p75": 7767.909604500001
   },
   {
     "category_id": 972,
@@ -5967,13 +5847,13 @@
     "category_id": 972,
     "game": "Clash of Clans",
     "section": "Gems",
-    "label": "7000 гемов",
-    "slug": "d72a6133781b",
+    "label": "42000 гемов",
+    "slug": "31f76550a469",
     "lots": 2,
-    "sellers": 2,
-    "p25": 4817.37787575,
-    "median": 4861.2797515,
-    "p75": 4905.18162725
+    "sellers": 1,
+    "p25": 57292.411346999994,
+    "median": 67125.098474,
+    "p75": 76957.785601
   },
   {
     "category_id": 401,
@@ -6077,11 +5957,11 @@
     "section": "Accounts",
     "label": "AR 45+ · прокачанный · без примогемов",
     "slug": "7e2d313d7b57",
-    "lots": 1392,
-    "sellers": 900,
+    "lots": 1397,
+    "sellers": 899,
     "p25": 2249.05188,
-    "median": 4485.245912,
-    "p75": 12219.959267
+    "median": 4482.03145,
+    "p75": 12830.95723
   },
   {
     "category_id": 696,
@@ -6089,11 +5969,11 @@
     "section": "Accounts",
     "label": "AR 45+ · нероленный · 10 000+ прим.",
     "slug": "49dc2f5bb054",
-    "lots": 581,
+    "lots": 589,
     "sellers": 74,
-    "p25": 1869.63055,
+    "p25": 1875.102806,
     "median": 2321.792261,
-    "p75": 3299.389002
+    "p75": 3300.0
   },
   {
     "category_id": 696,
@@ -6101,10 +5981,10 @@
     "section": "Accounts",
     "label": "AR 1–24 · стартовый · без примогемов",
     "slug": "8c6adb86e8c5",
-    "lots": 395,
-    "sellers": 134,
-    "p25": 160.692464,
-    "median": 758.85947,
+    "lots": 375,
+    "sellers": 124,
+    "p25": 159.4295315,
+    "median": 857.189854,
     "p75": 2443.991853
   },
   {
@@ -6114,10 +5994,10 @@
     "label": "AR 45+ · стартовый · без примогемов",
     "slug": "3c669df6ac3f",
     "lots": 270,
-    "sellers": 122,
-    "p25": 1143.2566195,
-    "median": 1998.999593,
-    "p75": 3299.29185325
+    "sellers": 120,
+    "p25": 1132.75551175,
+    "median": 2006.663951,
+    "p75": 3315.9581155
   },
   {
     "category_id": 696,
@@ -6125,11 +6005,11 @@
     "section": "Accounts",
     "label": "AR 45+ · прокачанный · 1–4 999 прим.",
     "slug": "edfd104b0a76",
-    "lots": 224,
-    "sellers": 196,
-    "p25": 2821.196315,
-    "median": 5853.60225,
-    "p75": 13000.50611025
+    "lots": 210,
+    "sellers": 181,
+    "p25": 2474.54175125,
+    "median": 5180.620500999999,
+    "p75": 12219.959267
   },
   {
     "category_id": 696,
@@ -6137,11 +6017,11 @@
     "section": "Accounts",
     "label": "AR 35–44 · стартовый · без примогемов",
     "slug": "18a781507802",
-    "lots": 210,
-    "sellers": 109,
+    "lots": 205,
+    "sellers": 104,
     "p25": 399.0,
     "median": 610.997963,
-    "p75": 1221.995927
+    "p75": 1234.215886
   },
   {
     "category_id": 696,
@@ -6149,11 +6029,11 @@
     "section": "Accounts",
     "label": "AR 25–34 · стартовый · без примогемов",
     "slug": "ca52c1b02210",
-    "lots": 186,
+    "lots": 185,
     "sellers": 95,
-    "p25": 306.62474575,
-    "median": 513.6843175,
-    "p75": 999.592668
+    "p25": 254.175153,
+    "median": 488.798371,
+    "p75": 977.596741
   },
   {
     "category_id": 696,
@@ -6161,9 +6041,9 @@
     "section": "Accounts",
     "label": "AR 45+ · нероленный · без примогемов",
     "slug": "3cb0c0ec1230",
-    "lots": 159,
-    "sellers": 68,
-    "p25": 1466.395112,
+    "lots": 154,
+    "sellers": 64,
+    "p25": 1506.873727,
     "median": 2443.991853,
     "p75": 4887.983707
   },
@@ -6173,11 +6053,11 @@
     "section": "Accounts",
     "label": "AR 35–44 · прокачанный · без примогемов",
     "slug": "67f345984f56",
-    "lots": 62,
+    "lots": 63,
     "sellers": 44,
-    "p25": 331.64999975,
-    "median": 573.264602,
-    "p75": 1221.6904279999999
+    "p25": 337.189613,
+    "median": 534.672171,
+    "p75": 1221.995927
   },
   {
     "category_id": 696,
@@ -6185,11 +6065,11 @@
     "section": "Accounts",
     "label": "AR 25–34 · прокачанный · без примогемов",
     "slug": "d4f0ee92e7e4",
-    "lots": 54,
-    "sellers": 28,
-    "p25": 242.1462645,
-    "median": 610.386965,
-    "p75": 880.8223525000001
+    "lots": 55,
+    "sellers": 27,
+    "p25": 244.292529,
+    "median": 488.798371,
+    "p75": 856.2935015
   },
   {
     "category_id": 696,
@@ -6197,23 +6077,11 @@
     "section": "Accounts",
     "label": "AR 45+ · стартовый · 10 000+ прим.",
     "slug": "42aef1fc2434",
-    "lots": 53,
+    "lots": 52,
     "sellers": 12,
-    "p25": 3275.558697,
+    "p25": 3013.842428,
     "median": 3643.05688,
     "p75": 4285.949271
-  },
-  {
-    "category_id": 696,
-    "game": "Genshin Impact",
-    "section": "Accounts",
-    "label": "AR 25–34 · нероленный · 10 000+ прим.",
-    "slug": "d63221ec61ea",
-    "lots": 38,
-    "sellers": 16,
-    "p25": 251.654481,
-    "median": 374.5002035,
-    "p75": 459.0
   },
   {
     "category_id": 696,
@@ -6231,11 +6099,23 @@
     "category_id": 696,
     "game": "Genshin Impact",
     "section": "Accounts",
+    "label": "AR 25–34 · нероленный · 10 000+ прим.",
+    "slug": "d63221ec61ea",
+    "lots": 33,
+    "sellers": 16,
+    "p25": 229.999185,
+    "median": 369.0,
+    "p75": 459.0
+  },
+  {
+    "category_id": 696,
+    "game": "Genshin Impact",
+    "section": "Accounts",
     "label": "AR 35–44 · нероленный · без примогемов",
     "slug": "94d32af3b3a6",
     "lots": 29,
     "sellers": 16,
-    "p25": 488.798371,
+    "p25": 384.928717,
     "median": 4350.305499,
     "p75": 5181.262729
   },
@@ -6243,11 +6123,23 @@
     "category_id": 696,
     "game": "Genshin Impact",
     "section": "Accounts",
+    "label": "AR 25–34 · нероленный · без примогемов",
+    "slug": "43b953e48825",
+    "lots": 27,
+    "sellers": 15,
+    "p25": 205.27698550000002,
+    "median": 399.0,
+    "p75": 4118.126273
+  },
+  {
+    "category_id": 696,
+    "game": "Genshin Impact",
+    "section": "Accounts",
     "label": "AR 45+ · прокачанный · 10 000+ прим.",
     "slug": "79666c920c27",
-    "lots": 25,
-    "sellers": 22,
-    "p25": 4399.185336,
+    "lots": 23,
+    "sellers": 21,
+    "p25": 4368.8187425,
     "median": 10714.873176,
     "p75": 18329.9389
   },
@@ -6255,25 +6147,13 @@
     "category_id": 696,
     "game": "Genshin Impact",
     "section": "Accounts",
-    "label": "AR 25–34 · нероленный · без примогемов",
-    "slug": "43b953e48825",
-    "lots": 23,
-    "sellers": 13,
-    "p25": 188.7983705,
-    "median": 366.598778,
-    "p75": 4655.804481
-  },
-  {
-    "category_id": 696,
-    "game": "Genshin Impact",
-    "section": "Accounts",
     "label": "AR 45+ · стартовый · 1–4 999 прим.",
     "slug": "87594bff0f4d",
-    "lots": 21,
-    "sellers": 12,
-    "p25": 1136.456212,
+    "lots": 22,
+    "sellers": 13,
+    "p25": 1108.9613035,
     "median": 2138.492872,
-    "p75": 3360.488798
+    "p75": 3226.54984975
   },
   {
     "category_id": 696,
@@ -6291,25 +6171,25 @@
     "category_id": 696,
     "game": "Genshin Impact",
     "section": "Accounts",
-    "label": "AR 25–34 · стартовый · 1–4 999 прим.",
-    "slug": "41055ac8551c",
-    "lots": 16,
-    "sellers": 15,
-    "p25": 204.68431775000002,
-    "median": 662.2301425,
-    "p75": 1374.74541775
-  },
-  {
-    "category_id": 696,
-    "game": "Genshin Impact",
-    "section": "Accounts",
     "label": "AR 45+ · прокачанный · 5 000–9 999 прим.",
     "slug": "ede55dbfd390",
     "lots": 15,
     "sellers": 15,
     "p25": 4067.613421,
     "median": 13441.955193,
-    "p75": 22934.8324435
+    "p75": 20601.4335755
+  },
+  {
+    "category_id": 696,
+    "game": "Genshin Impact",
+    "section": "Accounts",
+    "label": "AR 25–34 · стартовый · 1–4 999 прим.",
+    "slug": "41055ac8551c",
+    "lots": 15,
+    "sellers": 14,
+    "p25": 189.4093685,
+    "median": 525.458248,
+    "p75": 1452.240604
   },
   {
     "category_id": 696,
@@ -6329,11 +6209,11 @@
     "section": "Accounts",
     "label": "AR 45+ · нероленный · 1–4 999 прим.",
     "slug": "7bb8291474ac",
-    "lots": 12,
-    "sellers": 10,
-    "p25": 2352.3421585,
-    "median": 4906.3136455,
-    "p75": 10997.046843
+    "lots": 11,
+    "sellers": 9,
+    "p25": 2438.696334,
+    "median": 6146.639511,
+    "p75": 10998.574338
   },
   {
     "category_id": 696,
@@ -6341,11 +6221,23 @@
     "section": "Accounts",
     "label": "AR 1–24 · прокачанный · без примогемов",
     "slug": "27fff7594ffd",
-    "lots": 8,
+    "lots": 9,
+    "sellers": 6,
+    "p25": 183.299389,
+    "median": 427.698574,
+    "p75": 603.191451
+  },
+  {
+    "category_id": 696,
+    "game": "Genshin Impact",
+    "section": "Accounts",
+    "label": "AR 1–24 · нероленный · без примогемов",
+    "slug": "68214cbd7163",
+    "lots": 6,
     "sellers": 5,
-    "p25": 182.99389,
-    "median": 366.59877800000004,
-    "p75": 495.548907
+    "p25": 116.089613,
+    "median": 119.14460299999999,
+    "p75": 397.1486765
   },
   {
     "category_id": 696,
@@ -6353,11 +6245,11 @@
     "section": "Accounts",
     "label": "AR 35–44 · прокачанный · 1–4 999 прим.",
     "slug": "41a1923c50e2",
-    "lots": 6,
-    "sellers": 6,
-    "p25": 1018.27393075,
-    "median": 1435.845214,
-    "p75": 2046.8431772499998
+    "lots": 5,
+    "sellers": 5,
+    "p25": 930.0,
+    "median": 1283.095723,
+    "p75": 1588.594705
   },
   {
     "category_id": 696,
@@ -6387,6 +6279,18 @@
     "category_id": 696,
     "game": "Genshin Impact",
     "section": "Accounts",
+    "label": "AR 35–44 · нероленный · 1–4 999 прим.",
+    "slug": "fbde7cac5bbb",
+    "lots": 4,
+    "sellers": 4,
+    "p25": 888.6965375,
+    "median": 1101.6235135000002,
+    "p75": 1374.736696
+  },
+  {
+    "category_id": 696,
+    "game": "Genshin Impact",
+    "section": "Accounts",
     "label": "AR 1–24 · нероленный · 5 000–9 999 прим.",
     "slug": "1ab4f6367dcd",
     "lots": 4,
@@ -6394,18 +6298,6 @@
     "p25": 128.99389,
     "median": 138.9959265,
     "p75": 166.738289
-  },
-  {
-    "category_id": 696,
-    "game": "Genshin Impact",
-    "section": "Accounts",
-    "label": "AR 1–24 · нероленный · без примогемов",
-    "slug": "68214cbd7163",
-    "lots": 4,
-    "sellers": 3,
-    "p25": 102.34215875000001,
-    "median": 116.089613,
-    "p75": 209.26680249999998
   },
   {
     "category_id": 696,
@@ -6447,13 +6339,13 @@
     "category_id": 696,
     "game": "Genshin Impact",
     "section": "Accounts",
-    "label": "AR 35–44 · нероленный · 1–4 999 прим.",
-    "slug": "fbde7cac5bbb",
+    "label": "AR 25–34 · нероленный · 1–4 999 прим.",
+    "slug": "6748561b2251",
     "lots": 3,
-    "sellers": 3,
-    "p25": 1101.6235135000002,
-    "median": 1221.984298,
-    "p75": 1527.489094
+    "sellers": 2,
+    "p25": 306.720978,
+    "median": 338.492872,
+    "p75": 474.74541750000003
   },
   {
     "category_id": 696,
@@ -6478,18 +6370,6 @@
     "p25": 6671.259513499999,
     "median": 8520.826098,
     "p75": 10370.3926825
-  },
-  {
-    "category_id": 696,
-    "game": "Genshin Impact",
-    "section": "Accounts",
-    "label": "AR 25–34 · нероленный · 1–4 999 прим.",
-    "slug": "6748561b2251",
-    "lots": 2,
-    "sellers": 1,
-    "p25": 290.835031,
-    "median": 306.720978,
-    "p75": 322.606925
   },
   {
     "category_id": 696,
