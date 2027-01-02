@@ -1,0 +1,16 @@
+{
+  "key": "desert eagle|heat treated|поношенное",
+  "label": "desert eagle | Heat Treated (поношенное)",
+  "history": [
+    {
+      "ts": "2027-01-02T08:57:07+00:00",
+      "lots": 2,
+      "sellers": 2,
+      "min": 177.026477,
+      "p25": 2561.486762,
+      "median": 4945.947047,
+      "p75": 7330.407332,
+      "max": 9714.867617
+    }
+  ]
+}
